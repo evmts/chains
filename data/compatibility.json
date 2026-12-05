@@ -3,6 +3,10 @@
   "shortNames": {
     "2201": "stable",
     "7890": "pcn",
+    "33002": "zero-interop",
+    "33004": "zero-private",
+    "43002": "zero-interop-testnet",
+    "43004": "zero-private-testnet",
     "612044": "tcross",
     "612055": "cross",
     "531050204": "sophon-testnet"

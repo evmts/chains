@@ -2,6 +2,12 @@
   "name": "@tevm/chains",
   "version": "0.0.2",
   "description": "Blockchain chain constants for TypeScript, Zig and Go",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/evmts/chains.git"
+  },
+  "homepage": "https://github.com/evmts/chains#readme",
   "main": "src/chains.js",
   "module": "src/chains.js",
   "types": "src/chains.d.ts",
@@ -16,10 +22,13 @@
     "src/chains.js",
     "src/chains.d.ts",
     "src/chains.ts",
-    "LICENSE.chainlist"
+    "LICENSE",
+    "LICENSE.chainlist",
+    "LICENSE.ethereum-lists"
   ],
   "scripts": {
     "update-chainlist": "bun scripts/update-chainlist.ts",
+    "update-ethereum-lists": "bun scripts/update-ethereum-lists.ts",
     "generate": "bun scripts/generate.ts",
     "check:generated": "bun run generate --check",
     "lint": "prettier --check README.md CLAUDE.md index.ts package.json \"tsconfig*.json\" .github/workflows scripts tests",

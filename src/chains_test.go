@@ -7,17 +7,41 @@ import (
 	"github.com/evmts/chains/src"
 )
 
-func TestFlareLookup(t *testing.T) {
-	flare := chains.GetChainByID(chains.ChainIDFLR14)
-	if flare == nil || flare.Name != "Flare Mainnet" || flare.NativeCurrency.Symbol != "FLR" {
-		t.Fatalf("unexpected Flare entry: %#v", flare)
+func TestCanonicalAndOverlayLookups(t *testing.T) {
+	cases := []struct {
+		id     uint64
+		name   string
+		symbol string
+	}{
+		{chains.ChainIDETH1, "Ethereum Mainnet", "ETH"},
+		{chains.ChainIDOETH10, "OP Mainnet", "ETH"},
+		{chains.ChainIDFLR14, "Flare Mainnet", "FLR"},
+		{chains.ChainIDUNICHAIN130, "Unichain", "ETH"},
+		{chains.ChainIDMONAD143, "Monad", "MON"},
+		{chains.ChainIDHYPER_EVM999, "HyperEVM", "HYPE"},
+		{chains.ChainIDMEGAETH4326, "MegaETH", "ETH"},
+		{chains.ChainIDBASE8453, "Base", "ETH"},
+		{chains.ChainIDARB142161, "Arbitrum One", "ETH"},
+		{chains.ChainIDBERACHAIN80094, "Berachain", "BERA"},
+	}
+	for _, tc := range cases {
+		got := chains.GetChainByID(tc.id)
+		if got == nil || got.Name != tc.name || got.NativeCurrency.Symbol != tc.symbol {
+			t.Fatalf("unexpected entry for %d: %#v", tc.id, got)
+		}
+	}
+	if chains.ChainIDZERO_INTEROP33002 != chains.ChainIDZERO_EVM33002 {
+		t.Fatal("compatibility alias ChainIDZERO_INTEROP33002 diverged")
+	}
+	if chains.ChainIDCROSS612055 != chains.ChainIDONE612055 {
+		t.Fatal("compatibility alias ChainIDCROSS612055 diverged")
 	}
 	if chains.GetChainByID(0) != nil || chains.GetChainByID(math.MaxUint64) != nil {
 		t.Fatal("found a chain for an unregistered ID")
 	}
 }
 
-func TestRegistryRoundTrip(t *testing.T) {
+func TestRegistryRoundTripAndBinarySearchBoundaries(t *testing.T) {
 	if len(chains.ChainByID) != len(chains.AllChains) {
 		t.Fatal("chain map and registry sizes differ")
 	}
@@ -27,6 +51,16 @@ func TestRegistryRoundTrip(t *testing.T) {
 		}
 		if chains.ChainByID[chain.ChainID] != &chains.AllChains[i] || chains.GetChainByID(chain.ChainID) != &chains.AllChains[i] {
 			t.Fatalf("lookup result differs from registry entry for chain %d", chain.ChainID)
+		}
+		if chain.ChainID > 1 && (i == 0 || chains.AllChains[i-1].ChainID != chain.ChainID-1) {
+			if chains.GetChainByID(chain.ChainID-1) != nil {
+				t.Fatalf("binary search found unregistered neighbor %d", chain.ChainID-1)
+			}
+		}
+		if chain.ChainID < math.MaxUint64 && (i+1 == len(chains.AllChains) || chains.AllChains[i+1].ChainID != chain.ChainID+1) {
+			if chains.GetChainByID(chain.ChainID+1) != nil {
+				t.Fatalf("binary search found unregistered neighbor %d", chain.ChainID+1)
+			}
 		}
 	}
 }

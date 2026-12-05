@@ -212,3 +212,22 @@ export function normalizeRegistryEntry(
     throw new Error(`Chain ID does not match ${file}`);
   return chain;
 }
+
+export function normalizeEthereumListsEntry(
+  value: unknown,
+  file: string,
+): ChainData {
+  const data = record(value);
+  if (data.chain === undefined) data.chain = data.shortName;
+  if (Array.isArray(data.rpc)) {
+    data.rpc = data.rpc
+      .map((rpc: unknown) => (typeof rpc === "string" ? rpc : record(rpc).url))
+      .filter(
+        (rpc): rpc is string => typeof rpc !== "string" || !rpc.includes("${"),
+      );
+  }
+  const chain = validateChain(data);
+  if (file !== `eip155-${chain.chainId}.json`)
+    throw new Error(`Chain ID does not match ${file}`);
+  return chain;
+}

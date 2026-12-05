@@ -1,6 +1,6 @@
 # chains
 
-Chain IDs, RPC URLs, native currencies and explorers from the [DefiLlama Chainlist additional registry](https://github.com/DefiLlama/chainlist/tree/main/constants/additionalChainRegistry), available as TypeScript, Zig and Go constants. Lookups use local data and do not contact RPC endpoints.
+Chain IDs, RPC URLs, native currencies and explorers from [ethereum-lists/chains](https://github.com/ethereum-lists/chains) overlaid with the [DefiLlama Chainlist additional registry](https://github.com/DefiLlama/chainlist/tree/main/constants/additionalChainRegistry), available as TypeScript, Zig and Go constants. Lookups use local data and do not contact RPC endpoints.
 
 ## TypeScript and JavaScript
 
@@ -10,19 +10,22 @@ bun add @tevm/chains
 
 ```ts
 import {
+  CHAIN_ID_BASE8453,
+  CHAIN_ID_ETH1,
   CHAIN_ID_FLR14,
   allChains,
   chainById,
   getChainById,
 } from "@tevm/chains";
 
-const flare = getChainById(CHAIN_ID_FLR14);
-console.log(flare?.nativeCurrency.symbol); // FLR
-console.log(chainById[14]?.name); // Flare Mainnet
+const ethereum = getChainById(CHAIN_ID_ETH1);
+console.log(ethereum?.nativeCurrency.symbol); // ETH
+console.log(chainById[CHAIN_ID_BASE8453]?.name); // Base
+console.log(getChainById(CHAIN_ID_FLR14)?.name); // Flare Mainnet
 console.log(allChains.length);
 ```
 
-`getChainById` returns `undefined` for an unknown ID. The package ships ESM and TypeScript declarations.
+`getChainById` performs an `O(1)` lookup in `chainById` and returns `undefined` for unknown or invalid IDs. The package ships ESM and TypeScript declarations.
 
 ## Zig
 
@@ -41,10 +44,11 @@ exe.root_module.addImport("chains", chains_dep.module("chains"));
 
 ```zig
 const chains = @import("chains");
+const ethereum = chains.getChainById(chains.chains.CHAIN_ID_ETH_1);
 const flare = chains.getChainById(chains.chains.CHAIN_ID_FLR_14);
 ```
 
-`getChainById` returns `null` for an unknown ID. `chains.all_chains` holds the full registry in chain ID order.
+`getChainById` uses `O(log n)` binary search and returns `null` for an unknown ID. `chains.all_chains` holds the full registry in chain ID order.
 
 ## Go
 
@@ -57,20 +61,21 @@ go get github.com/evmts/chains/src@main
 ```go
 import "github.com/evmts/chains/src"
 
+ethereum := chains.GetChainByID(chains.ChainIDETH1)
 flare := chains.GetChainByID(chains.ChainIDFLR14)
 ```
 
-`GetChainByID` returns `nil` for an unknown ID. `AllChains` is the ordered registry and `ChainByID` is its ID index.
+`GetChainByID` uses `O(log n)` binary search and returns `nil` for an unknown ID. `AllChains` is the ordered registry and `ChainByID` is its ID index.
 
-## Data source and compatibility
+## Data sources and compatibility
 
-[data/chainlist.json](data/chainlist.json) records the source commit and the registry snapshot. [data/compatibility.json](data/compatibility.json) retains records removed since the first release and aliases for renamed constants. Retained records use their historical metadata. The upstream license is included in [LICENSE.chainlist](LICENSE.chainlist).
+[data/ethereum-lists.json](data/ethereum-lists.json) records the pinned `ethereum-lists/chains` commit and base registry snapshot (with `${...}` API-key template RPC URLs stripped). [data/chainlist.json](data/chainlist.json) records the pinned DefiLlama Chainlist commit and additional registry snapshot, which overlays `ethereum-lists/chains` on shared chain IDs (such as HyperEVM `999`, Monad `143`, and MegaETH `4326`). [data/compatibility.json](data/compatibility.json) retains records removed since the first release and aliases for renamed constants. Upstream licenses are included in [LICENSE.ethereum-lists](LICENSE.ethereum-lists) and [LICENSE.chainlist](LICENSE.chainlist); this repository is licensed under [LICENSE](LICENSE).
 
-TypeScript preserves upstream metadata and all RPC URL schemes. Zig and Go expose HTTP and HTTPS RPC URLs and use the chain ID when upstream omits the network ID. The snapshot uses `shortName` when upstream omits `chain` and reads `url` from structured RPC entries. Treat all exported chain records and collections as read-only.
+TypeScript preserves upstream metadata and all non-template RPC URL schemes. Zig and Go expose HTTP and HTTPS RPC URLs and use the chain ID when upstream omits the network ID. The snapshot uses `shortName` when upstream omits `chain` and reads `url` from structured RPC entries. Treat all exported chain records and collections as read-only.
 
 ## Development
 
-Install Bun 1.4.1, Zig 0.15.2 and Go 1.23.4. CI uses these versions. The checked-in snapshot makes ordinary builds and generation independent of the current upstream repository.
+Install Bun 1.4.1, Zig 0.15.2 and Go 1.23.4. CI uses these versions. The checked-in snapshots make ordinary builds and generation independent of the upstream repositories.
 
 ```sh
 bun install --frozen-lockfile
@@ -99,12 +104,13 @@ go test ./src -run '^$' -bench '^BenchmarkLookup$' -benchtime 200ms
 
 The benchmarks exercise successful and unsuccessful lookups. CI checks their results and reports timings without machine-specific thresholds.
 
-### Refresh the snapshot
+### Refresh the snapshots
 
 ```sh
+bun run update-ethereum-lists <full-ethereum-lists-chains-commit-sha>
 bun run update-chainlist <full-DefiLlama-chainlist-commit-sha>
 bun run generate
 bun run check:generated
 ```
 
-Review the source revision and generated changes together. `generate` rebuilds the TypeScript, JavaScript, declarations, Zig and Go files. `check:generated` reports any differences without modifying those files.
+Review the source revisions and generated changes together. If an upstream refresh removes a chain ID or renames a `shortName`, preserve the old record or alias in [data/compatibility.json](data/compatibility.json) before regenerating. `generate` rebuilds the TypeScript, JavaScript, declarations, Zig and Go files. `check:generated` reports any differences without modifying those files.

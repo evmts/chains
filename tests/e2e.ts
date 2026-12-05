@@ -38,9 +38,12 @@ try {
   await Bun.write(
     join(consumer, "index.ts"),
     `
-import { allChains, chainById, CHAIN_ID_FLR14, getChainById, type Chain } from "@tevm/chains";
+import { allChains, chainById, CHAIN_ID_BASE8453, CHAIN_ID_ETH1, CHAIN_ID_FLR14, getChainById, type Chain } from "@tevm/chains";
 const chain: Chain | undefined = getChainById(CHAIN_ID_FLR14);
+const eth: Chain | undefined = getChainById(CHAIN_ID_ETH1);
+const base: Chain | undefined = getChainById(CHAIN_ID_BASE8453);
 if (chain?.nativeCurrency.symbol !== "FLR" || chainById[14] !== chain ||
+    eth?.name !== "Ethereum Mainnet" || base?.name !== "Base" ||
     allChains.length !== ${allChains.length} || getChainById(Number.MAX_SAFE_INTEGER) !== undefined) {
   throw new Error("Installed package returned unexpected chain data");
 }

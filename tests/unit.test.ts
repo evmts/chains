@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import * as chains from "../index";
 import {
+  normalizeEthereumListsEntry,
   normalizeRegistryEntry,
   parseSnapshot,
   readRegistryEntry,
@@ -22,10 +23,73 @@ test("exports refreshed chain data through the TypeScript entry point", () => {
   expect(chains.getChainById(0)).toBeUndefined();
 });
 
+test("exports canonical EVM mainnets and testnets from ethereum-lists and DefiLlama overlay", () => {
+  const expected: Array<[number, string, string]> = [
+    [chains.CHAIN_ID_ETH1, "Ethereum Mainnet", "ETH"],
+    [chains.CHAIN_ID_OETH10, "OP Mainnet", "ETH"],
+    [chains.CHAIN_ID_BNB56, "BNB Smart Chain Mainnet", "BNB"],
+    [chains.CHAIN_ID_GNO100, "Gnosis", "XDAI"],
+    [chains.CHAIN_ID_UNICHAIN130, "Unichain", "ETH"],
+    [chains.CHAIN_ID_POL137, "Polygon Mainnet", "POL"],
+    [chains.CHAIN_ID_MONAD143, "Monad", "MON"],
+    [chains.CHAIN_ID_SONIC146, "Sonic Mainnet", "S"],
+    [chains.CHAIN_ID_LENS232, "Lens", "GHO"],
+    [chains.CHAIN_ID_FRAX252, "Fraxtal", "FRAX"],
+    [chains.CHAIN_ID_ZKSYNC324, "zkSync Mainnet", "ETH"],
+    [chains.CHAIN_ID_WC480, "World Chain", "ETH"],
+    [chains.CHAIN_ID_HYPER_EVM999, "HyperEVM", "HYPE"],
+    [chains.CHAIN_ID_SEI1329, "Sei Network", "SEI"],
+    [chains.CHAIN_ID_SONEIUM1868, "Soneium", "ETH"],
+    [chains.CHAIN_ID_ABSTRACT2741, "Abstract", "ETH"],
+    [chains.CHAIN_ID_TEMPO_PRESTO4217, "Tempo Mainnet", "USD"],
+    [chains.CHAIN_ID_MEGAETH4326, "MegaETH", "ETH"],
+    [chains.CHAIN_ID_MANTLE5000, "Mantle", "MNT"],
+    [chains.CHAIN_ID_BASE8453, "Base", "ETH"],
+    [chains.CHAIN_ID_HOLESKY17000, "Holesky", "ETH"],
+    [chains.CHAIN_ID_MODE34443, "Mode", "ETH"],
+    [chains.CHAIN_ID_ARB142161, "Arbitrum One", "ETH"],
+    [chains.CHAIN_ID_CELO42220, "Celo Mainnet", "CELO"],
+    [chains.CHAIN_ID_AVAX43114, "Avalanche C-Chain", "AVAX"],
+    [chains.CHAIN_ID_INK57073, "Ink", "ETH"],
+    [chains.CHAIN_ID_LINEA59144, "Linea", "ETH"],
+    [chains.CHAIN_ID_BERACHAIN80094, "Berachain", "BERA"],
+    [chains.CHAIN_ID_BLASTMAINNET81457, "Blast", "ETH"],
+    [chains.CHAIN_ID_BASESEP84532, "Base Sepolia Testnet", "ETH"],
+    [chains.CHAIN_ID_PLUME_MAINNET98866, "Plume Mainnet", "PLUME"],
+    [chains.CHAIN_ID_TKO_MAINNET167000, "Taiko", "ETH"],
+    [chains.CHAIN_ID_ARB_SEP421614, "Arbitrum Sepolia", "ETH"],
+    [chains.CHAIN_ID_SCR534352, "Scroll", "ETH"],
+    [chains.CHAIN_ID_HOE560048, "Ethereum Hoodi", "ETH"],
+    [chains.CHAIN_ID_KATANA747474, "katana", "ETH"],
+    [chains.CHAIN_ID_ZORA7777777, "Zora", "ETH"],
+    [chains.CHAIN_ID_SEP11155111, "Ethereum Sepolia", "ETH"],
+    [chains.CHAIN_ID_OPSEP11155420, "OP Sepolia Testnet", "ETH"],
+  ];
+
+  for (const [id, name, symbol] of expected) {
+    const chain = chains.getChainById(id);
+    expect(chain).toBeDefined();
+    expect(chain?.name).toBe(name);
+    expect(chain?.nativeCurrency.symbol).toBe(symbol);
+    expect(chains.chainById[id]).toBe(chain);
+  }
+});
+
 test("keeps published identifiers for renamed and removed entries", () => {
   expect(chains.cross612055).toBe(chains.one612055);
   expect(chains.CHAIN_ID_CROSS612055).toBe(chains.CHAIN_ID_ONE612055);
+  expect(chains.zeroInterop33002).toBe(chains.zeroEvm33002);
+  expect(chains.CHAIN_ID_ZERO_INTEROP33002).toBe(chains.CHAIN_ID_ZERO_EVM33002);
+  expect(chains.zeroPrivate33004).toBe(chains.zeroPayments33004);
+  expect(chains.zeroInteropTestnet43002).toBe(chains.zeroEvmTestnet43002);
+  expect(chains.zeroPrivateTestnet43004).toBe(chains.zeroPaymentsTestnet43004);
   expect(chains.getChainById(chains.CHAIN_ID_ALPEN2892)).toBe(chains.alpen2892);
+  expect(chains.getChainById(chains.CHAIN_ID_MEMENTO_TESTNET2129)).toBe(
+    chains.mementoTestnet2129,
+  );
+  expect(chains.getChainById(chains.CHAIN_ID_MEMENTO_MAINNET51888)).toBe(
+    chains.mementoMainnet51888,
+  );
 });
 
 test("reads literal upstream data with comments and a default export", () => {
@@ -46,7 +110,7 @@ test("reads literal upstream data with comments and a default export", () => {
   }
 });
 
-test("normalizes missing chain labels and RPC objects", () => {
+test("normalizes missing chain labels, RPC objects, and ethereum-lists template RPCs", () => {
   const entry = {
     ...flare(),
     chain: undefined,
@@ -57,6 +121,26 @@ test("normalizes missing chain labels and RPC objects", () => {
     rpc: ["https://example.com"],
   });
   expect(() => normalizeRegistryEntry(entry, "chainid-15.js")).toThrow(
+    "Chain ID does not match",
+  );
+
+  const ethEntry = {
+    ...flare(),
+    chain: undefined,
+    rpc: [
+      "https://mainnet.infura.io/v3/${INFURA_API_KEY}",
+      "https://rpc.example.org",
+      { url: "https://eth-mainnet.g.alchemy.com/v2/${ALCHEMY_API_KEY}" },
+      { url: "https://public.example.org" },
+    ],
+  };
+  expect(normalizeEthereumListsEntry(ethEntry, "eip155-14.json")).toMatchObject(
+    {
+      chain: "flr",
+      rpc: ["https://rpc.example.org", "https://public.example.org"],
+    },
+  );
+  expect(() => normalizeEthereumListsEntry(ethEntry, "eip155-15.json")).toThrow(
     "Chain ID does not match",
   );
 });

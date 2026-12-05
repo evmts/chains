@@ -7,11 +7,15 @@ import compatibility from "../data/compatibility.json";
 import { type ChainData, parseSnapshot } from "./chainlist";
 
 const root = join(import.meta.dir, "..");
+const ethereumLists = parseSnapshot(
+  await Bun.file(join(root, "data/ethereum-lists.json")).json(),
+);
 const snapshot = parseSnapshot(
   await Bun.file(join(root, "data/chainlist.json")).json(),
 );
 const legacy = parseSnapshot(compatibility);
 const byId = new Map(legacy.chains.map((chain) => [chain.chainId, chain]));
+for (const chain of ethereumLists.chains) byId.set(chain.chainId, chain);
 for (const chain of snapshot.chains) byId.set(chain.chainId, chain);
 const chains = Array.from(byId.values()).sort(
   (left, right) => left.chainId - right.chainId,
@@ -34,7 +38,9 @@ function httpRpcs(chain: ChainData): string[] {
 function generateZigCode(chains: ChainData[]): string {
   const zig: string[] = [];
 
-  zig.push("// This file is auto-generated from DefiLlama/chainlist");
+  zig.push(
+    "// This file is auto-generated from ethereum-lists/chains and DefiLlama/chainlist",
+  );
   zig.push("// Do not edit manually - run `bun run generate` to regenerate");
   zig.push("");
   // Generate NativeCurrency struct
@@ -174,7 +180,9 @@ function generateZigCode(chains: ChainData[]): string {
 function generateTypeScriptCode(chains: ChainData[]): string {
   const ts: string[] = [];
 
-  ts.push("// This file is auto-generated from DefiLlama/chainlist");
+  ts.push(
+    "// This file is auto-generated from ethereum-lists/chains and DefiLlama/chainlist",
+  );
   ts.push("// Do not edit manually - run `bun run generate` to regenerate");
   ts.push("");
 
@@ -255,18 +263,21 @@ function generateTypeScriptCode(chains: ChainData[]): string {
   ts.push("];");
   ts.push("");
 
-  // Generate lookup function
-  ts.push("export function getChainById(chainId: number): Chain | undefined {");
-  ts.push("  return allChains.find((chain) => chain.chainId === chainId);");
-  ts.push("}");
-  ts.push("");
-
   // Generate chain ID to chain map
   ts.push(
     "export const chainById: Record<number, Chain> = Object.fromEntries(",
   );
   ts.push("  allChains.map((chain) => [chain.chainId, chain])");
   ts.push(");");
+  ts.push("");
+
+  // Generate O(1) lookup function
+  ts.push("export function getChainById(chainId: number): Chain | undefined {");
+  ts.push(
+    "  if (!Number.isSafeInteger(chainId) || chainId <= 0) return undefined;",
+  );
+  ts.push("  return chainById[chainId];");
+  ts.push("}");
 
   return ts.join("\n");
 }
@@ -328,7 +339,9 @@ function sanitizeForGo(name: string, chainId?: number): string {
 function generateGoCode(chains: ChainData[]): string {
   const go: string[] = [];
 
-  go.push("// This file is auto-generated from DefiLlama/chainlist");
+  go.push(
+    "// This file is auto-generated from ethereum-lists/chains and DefiLlama/chainlist",
+  );
   go.push("// Do not edit manually - run `bun run generate` to regenerate");
   go.push("");
   go.push("package chains");
@@ -459,12 +472,19 @@ function generateGoCode(chains: ChainData[]): string {
   go.push("}");
   go.push("");
 
-  // Generate lookup function
+  // Generate lookup function (O(log n) binary search on strictly sorted AllChains)
   go.push("// GetChainByID returns a chain by its chain ID");
   go.push("func GetChainByID(chainID uint64) *Chain {");
-  go.push("\tfor i := range AllChains {");
-  go.push("\t\tif AllChains[i].ChainID == chainID {");
-  go.push("\t\t\treturn &AllChains[i]");
+  go.push("\tlow, high := 0, len(AllChains)");
+  go.push("\tfor low < high {");
+  go.push("\t\tmid := low + (high-low)/2");
+  go.push("\t\tif AllChains[mid].ChainID == chainID {");
+  go.push("\t\t\treturn &AllChains[mid]");
+  go.push("\t\t}");
+  go.push("\t\tif AllChains[mid].ChainID < chainID {");
+  go.push("\t\t\tlow = mid + 1");
+  go.push("\t\t} else {");
+  go.push("\t\t\thigh = mid");
   go.push("\t\t}");
   go.push("\t}");
   go.push("\treturn nil");
@@ -556,7 +576,7 @@ try {
   if (stale.length)
     throw new Error(`Run bun run generate to refresh: ${stale.join(", ")}`);
   console.log(
-    `${check ? "Verified" : "Generated"} ${chains.length} chain constants from ${snapshot.revision}`,
+    `${check ? "Verified" : "Generated"} ${chains.length} chain constants from ethereum-lists@${ethereumLists.revision.slice(0, 12)} + chainlist@${snapshot.revision.slice(0, 12)}`,
   );
 } finally {
   await rm(scratch, { recursive: true, force: true });

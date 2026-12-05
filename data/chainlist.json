@@ -1,5 +1,5 @@
 {
-  "revision": "1fbe519b1c89105aab2b1f4bc8c8a79bdfc4f79a",
+  "revision": "ff9bbf58dc8c3485bd001a7b2ede5cadd604225c",
   "chains": [
     {
       "name": "Quai Mainnet",
@@ -646,7 +646,7 @@
       "name": "VirBiCoin",
       "chain": "VBC",
       "rpc": [
-        "https://rpc.digitalregion.jp"
+        "https://rpc.virbicoin.com"
       ],
       "faucets": [],
       "nativeCurrency": {
@@ -654,7 +654,7 @@
         "symbol": "VBC",
         "decimals": 18
       },
-      "infoURL": "https://vbc.digitalregion.jp",
+      "infoURL": "https://www.virbicoin.com",
       "shortName": "virbicoin",
       "chainId": 329,
       "networkId": 329,
@@ -662,7 +662,7 @@
       "explorers": [
         {
           "name": "VirBiCoin Explorer",
-          "url": "https://explorer.digitalregion.jp",
+          "url": "https://explorer.virbicoin.com",
           "icon": "vbc",
           "standard": "EIP3091"
         }
@@ -3663,31 +3663,6 @@
       ]
     },
     {
-      "name": "Memento Testnet",
-      "chain": "Memento",
-      "rpc": [
-        "https://rpc.memento.zeeve.online"
-      ],
-      "faucets": [
-        "https://faucet.memento.zeeve.online"
-      ],
-      "nativeCurrency": {
-        "name": "Ether",
-        "symbol": "ETH",
-        "decimals": 18
-      },
-      "features": [
-        {
-          "name": "EIP155"
-        }
-      ],
-      "infoURL": "https://mementoblockchain.com/zk-chain",
-      "shortName": "memento-testnet",
-      "chainId": 2129,
-      "networkId": 2129,
-      "explorers": []
-    },
-    {
       "name": "Morph Tachyon",
       "chain": "Morph Tachyon",
       "rpc": [
@@ -6326,16 +6301,21 @@
           "name": "EIP1559"
         }
       ],
-      "infoURL": "https://docs.anubispace.org",
+      "infoURL": "https://anubischain.ai",
       "shortName": "anubi",
       "chainId": 6714,
       "networkId": 6714,
       "icon": "https://browser.anubispace.org/images/anubis_icon_800.png",
       "explorers": [
         {
-          "name": "browser",
+          "name": "Blockscout",
           "url": "https://browser.anubispace.org",
           "icon": "https://browser.anubispace.org/images/anubis_icon_800.png",
+          "standard": "EIP3091"
+        },
+        {
+          "name": "AnubisScan",
+          "url": "https://anubisscan.io",
           "standard": "EIP3091"
         }
       ]
@@ -6407,6 +6387,38 @@
         {
           "name": "LUST Explorer",
           "url": "https://explorer.lustchain.org/",
+          "standard": "EIP3091"
+        }
+      ]
+    },
+    {
+      "name": "LinkLooot Mainnet",
+      "chain": "LLTC",
+      "rpc": [
+        "https://rpc.linklooot.com"
+      ],
+      "faucets": [],
+      "nativeCurrency": {
+        "name": "LinkLooot",
+        "symbol": "LLTC",
+        "decimals": 18
+      },
+      "features": [
+        {
+          "name": "EIP155"
+        },
+        {
+          "name": "EIP1559"
+        }
+      ],
+      "infoURL": "https://linklooot.com",
+      "shortName": "lltc",
+      "chainId": 7011,
+      "networkId": 7011,
+      "explorers": [
+        {
+          "name": "LinkLooot BlockScan",
+          "url": "https://scan.linklooot.com",
           "standard": "EIP3091"
         }
       ]
@@ -6835,6 +6847,32 @@
       "status": "active"
     },
     {
+      "name": "NVNM Chain Mainnet",
+      "chain": "NVNM",
+      "icon": "nvnm",
+      "rpc": [
+        "https://rpc.nvnm.mainnet.nvnmchain.io",
+        "wss://rpc.nvnm.mainnet.nvnmchain.io"
+      ],
+      "nativeCurrency": {
+        "name": "NVNM USD",
+        "symbol": "nUSD",
+        "decimals": 6
+      },
+      "infoURL": "https://www.nvnmchain.io",
+      "shortName": "nvnm-chain-mainnet",
+      "chainId": 7872,
+      "networkId": 7872,
+      "explorers": [
+        {
+          "name": "NVNM Scan",
+          "url": "https://scan.nvnm.mainnet.nvnmchain.io",
+          "standard": "EIP3091"
+        }
+      ],
+      "status": "active"
+    },
+    {
       "name": "Panchain Mainnet",
       "chain": "PC",
       "rpc": [
@@ -7162,6 +7200,39 @@
         {
           "name": "Warden Labs",
           "url": "https://explorer.wardenprotocol.org"
+        }
+      ]
+    },
+    {
+      "name": "Azore Mainnet",
+      "chain": "AZE",
+      "rpc": [
+        "https://rpc-mainnet.azore.technology"
+      ],
+      "features": [
+        {
+          "name": "EIP155"
+        },
+        {
+          "name": "EIP1559"
+        }
+      ],
+      "faucets": [],
+      "nativeCurrency": {
+        "name": "Azore",
+        "symbol": "AZE",
+        "decimals": 18
+      },
+      "infoURL": "https://azorescan.com",
+      "shortName": "aze",
+      "chainId": 8800,
+      "networkId": 8800,
+      "explorers": [
+        {
+          "name": "Azorescan",
+          "url": "https://azorescan.com",
+          "icon": "blockscout",
+          "standard": "EIP3091"
         }
       ]
     },
@@ -7550,6 +7621,36 @@
         {
           "name": "Oklink",
           "url": "https://www.oklink.com/ethw/"
+        }
+      ]
+    },
+    {
+      "name": "DaimoX One",
+      "chain": "DMX",
+      "rpc": [
+        "https://api.daimox.network/rpc"
+      ],
+      "faucets": [],
+      "nativeCurrency": {
+        "name": "Daimo",
+        "symbol": "DMX",
+        "decimals": 18
+      },
+      "features": [
+        {
+          "name": "EIP155"
+        }
+      ],
+      "infoURL": "https://daimox.network",
+      "shortName": "daimox",
+      "chainId": 10002,
+      "networkId": 10002,
+      "icon": "daimox",
+      "explorers": [
+        {
+          "name": "DaimoX Explorer",
+          "url": "https://explorer.daimox.network",
+          "standard": "EIP3091"
         }
       ]
     },
@@ -8841,6 +8942,39 @@
       ]
     },
     {
+      "name": "BAV Testnet",
+      "chain": "BAV",
+      "rpc": [
+        "https://bav-scan.infobabe09.workers.dev/rpc"
+      ],
+      "faucets": [
+        "https://bav-scan.infobabe09.workers.dev"
+      ],
+      "nativeCurrency": {
+        "name": "BABE",
+        "symbol": "BABE",
+        "decimals": 18
+      },
+      "features": [
+        {
+          "name": "EIP155"
+        }
+      ],
+      "infoURL": "https://bav-scan.infobabe09.workers.dev",
+      "shortName": "bav-testnet",
+      "chainId": 19890,
+      "networkId": 19890,
+      "icon": "bav",
+      "explorers": [
+        {
+          "name": "BAV Scan",
+          "url": "https://bav-scan.infobabe09.workers.dev",
+          "icon": "bav",
+          "standard": "EIP3091"
+        }
+      ]
+    },
+    {
       "name": "MON CHAIN",
       "chain": "MON",
       "rpc": [
@@ -9485,6 +9619,37 @@
       ]
     },
     {
+      "name": "Gensyn Testnet",
+      "chain": "Gensyn",
+      "rpc": [
+        "https://rpc.testnet.gensyn.ai"
+      ],
+      "faucets": [],
+      "nativeCurrency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "infoURL": "https://gensyn.network/",
+      "shortName": "gensyn-testnet",
+      "chainId": 28482,
+      "networkId": 28482,
+      "icon": "gensyn-testnet",
+      "explorers": [
+        {
+          "name": "Gensyn Testnet Explorer",
+          "url": "https://explorer.testnet.gensyn.ai",
+          "standard": "EIP3091"
+        }
+      ],
+      "parent": {
+        "type": "L2",
+        "chain": "eip155-11155111",
+        "bridges": []
+      },
+      "status": "active"
+    },
+    {
       "name": "Incentiv Testnet",
       "chain": "TCENT",
       "rpc": [
@@ -9846,7 +10011,7 @@
       ]
     },
     {
-      "name": "Zero Beacon",
+      "name": "Zero [Beacon Chain]",
       "chain": "ZERO",
       "rpc": [],
       "faucets": [],
@@ -9862,7 +10027,7 @@
       "explorers": []
     },
     {
-      "name": "Zero System Zone",
+      "name": "Zero [System Zone]",
       "chain": "ZERO",
       "rpc": [],
       "faucets": [],
@@ -9878,9 +10043,11 @@
       "explorers": []
     },
     {
-      "name": "Zero Interop Zone",
+      "name": "Zero [EVM Zone]",
       "chain": "ZERO",
-      "rpc": [],
+      "rpc": [
+        "https://public.evm.zero.layerzero.network"
+      ],
       "faucets": [],
       "nativeCurrency": {
         "name": "ZRO",
@@ -9888,15 +10055,23 @@
         "decimals": 18
       },
       "infoURL": "https://layerzero.network",
-      "shortName": "zero-interop",
+      "shortName": "zero-evm",
       "chainId": 33002,
       "networkId": 33002,
-      "explorers": []
+      "explorers": [
+        {
+          "name": "Zero EVM Zone Explorer",
+          "url": "https://explorer.evm.zero.layerzero.network",
+          "standard": "EIP3091"
+        }
+      ]
     },
     {
-      "name": "LayerZero ATLAS",
+      "name": "Zero [ATLAS]",
       "chain": "ZERO",
-      "rpc": [],
+      "rpc": [
+        "https://api.atlas.layerzero.network/zone-rpc"
+      ],
       "faucets": [],
       "nativeCurrency": {
         "name": "ZRO",
@@ -9907,10 +10082,16 @@
       "shortName": "zero-atlas",
       "chainId": 33003,
       "networkId": 33003,
-      "explorers": []
+      "explorers": [
+        {
+          "name": "Zero ATLAS Explorer",
+          "url": "https://explorer.atlas.layerzero.network",
+          "standard": "EIP3091"
+        }
+      ]
     },
     {
-      "name": "Zero Private Zone",
+      "name": "Zero [Payments Zone]",
       "chain": "ZERO",
       "rpc": [],
       "faucets": [],
@@ -9920,7 +10101,7 @@
         "decimals": 18
       },
       "infoURL": "https://layerzero.network",
-      "shortName": "zero-private",
+      "shortName": "zero-payments",
       "chainId": 33004,
       "networkId": 33004,
       "explorers": []
@@ -10474,7 +10655,7 @@
       "status": "active"
     },
     {
-      "name": "Zero Beacon Testnet",
+      "name": "Zero [Beacon Chain] Testnet",
       "chain": "ZERO",
       "rpc": [],
       "faucets": [],
@@ -10490,7 +10671,7 @@
       "explorers": []
     },
     {
-      "name": "Zero System Zone Testnet",
+      "name": "Zero [System Zone] Testnet",
       "chain": "ZERO",
       "rpc": [],
       "faucets": [],
@@ -10506,9 +10687,11 @@
       "explorers": []
     },
     {
-      "name": "Zero Interop Zone Testnet",
+      "name": "Zero [EVM Zone] Testnet",
       "chain": "ZERO",
-      "rpc": [],
+      "rpc": [
+        "https://public.testnet.evm.zero.layerzero.network"
+      ],
       "faucets": [],
       "nativeCurrency": {
         "name": "ZRO",
@@ -10516,13 +10699,19 @@
         "decimals": 18
       },
       "infoURL": "https://layerzero.network",
-      "shortName": "zero-interop-testnet",
+      "shortName": "zero-evm-testnet",
       "chainId": 43002,
       "networkId": 43002,
-      "explorers": []
+      "explorers": [
+        {
+          "name": "Zero EVM Zone Testnet Explorer",
+          "url": "https://testnet.explorer.evm.zero.layerzero.network",
+          "standard": "EIP3091"
+        }
+      ]
     },
     {
-      "name": "LayerZero ATLAS Testnet",
+      "name": "Zero [ATLAS] Testnet",
       "chain": "ZERO",
       "rpc": [],
       "faucets": [],
@@ -10535,10 +10724,16 @@
       "shortName": "zero-atlas-testnet",
       "chainId": 43003,
       "networkId": 43003,
-      "explorers": []
+      "explorers": [
+        {
+          "name": "Zero ATLAS Testnet Explorer",
+          "url": "https://testnet.explorer.atlas.layerzero.network",
+          "standard": "EIP3091"
+        }
+      ]
     },
     {
-      "name": "Zero Private Zone Testnet",
+      "name": "Zero [Payments Zone] Testnet",
       "chain": "ZERO",
       "rpc": [],
       "faucets": [],
@@ -10548,7 +10743,7 @@
         "decimals": 18
       },
       "infoURL": "https://layerzero.network",
-      "shortName": "zero-private-testnet",
+      "shortName": "zero-payments-testnet",
       "chainId": 43004,
       "networkId": 43004,
       "explorers": []
@@ -10764,29 +10959,6 @@
           "standard": "EIP3091"
         }
       ]
-    },
-    {
-      "name": "Memento Mainnet",
-      "chain": "Memento",
-      "rpc": [
-        "https://rpc.mementoblockchain.com"
-      ],
-      "faucets": [],
-      "nativeCurrency": {
-        "name": "Ether",
-        "symbol": "ETH",
-        "decimals": 18
-      },
-      "features": [
-        {
-          "name": "EIP155"
-        }
-      ],
-      "infoURL": "",
-      "shortName": "memento-mainnet",
-      "chainId": 51888,
-      "networkId": 51888,
-      "explorers": []
     },
     {
       "name": "LazAI Mainnet",
@@ -11761,6 +11933,42 @@
       ]
     },
     {
+      "name": "Azore Testnet Floripa",
+      "chain": "AZE",
+      "rpc": [
+        "https://rpc-testnet.azore.technology"
+      ],
+      "features": [
+        {
+          "name": "EIP155"
+        },
+        {
+          "name": "EIP1559"
+        }
+      ],
+      "faucets": [
+        "https://faucet.azorescan.com"
+      ],
+      "nativeCurrency": {
+        "name": "Azore",
+        "symbol": "AZE",
+        "decimals": 18
+      },
+      "infoURL": "https://azorescan.com",
+      "shortName": "aze-floripa",
+      "chainId": 88001,
+      "networkId": 88001,
+      "slip44": 1,
+      "explorers": [
+        {
+          "name": "Azorescan Floripa",
+          "url": "https://floripa.azorescan.com",
+          "icon": "blockscout",
+          "standard": "EIP3091"
+        }
+      ]
+    },
+    {
       "name": "PLUS Mainnet",
       "chain": "PLUS",
       "icon": "plus",
@@ -11785,6 +11993,31 @@
           "standard": "EIP3091"
         }
       ]
+    },
+    {
+      "name": "Memento Testnet",
+      "chain": "Memento",
+      "rpc": [],
+      "faucets": [],
+      "nativeCurrency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "features": [
+        {
+          "name": "EIP155"
+        }
+      ],
+      "infoURL": "https://mementoblockchain.com",
+      "shortName": "memento-sepolia",
+      "chainId": 88288,
+      "networkId": 88288,
+      "explorers": [],
+      "parent": {
+        "type": "L2",
+        "chain": "eip155-11155111"
+      }
     },
     {
       "name": "PropTech Mainnet",
@@ -14258,7 +14491,8 @@
         "https://rpc-testnet.galdrionscan.com"
       ],
       "faucets": [
-        "https://galdrionscan.com/faucet"
+        "https://galdrion.com/pioneer/",
+        "https://testnet.galdrionscan.com/#/faucet"
       ],
       "nativeCurrency": {
         "name": "Testnet Galdrion",
@@ -14280,7 +14514,7 @@
       "explorers": [
         {
           "name": "GaldrionScan Testnet",
-          "url": "https://galdrionscan.com",
+          "url": "https://testnet.galdrionscan.com",
           "icon": "https://galdrionscan.com/logo.png",
           "standard": "EIP3091"
         }
@@ -14376,6 +14610,41 @@
           "standard": "EIP3091"
         }
       ],
+      "status": "active"
+    },
+    {
+      "name": "Gensyn Mainnet",
+      "chain": "Gensyn",
+      "rpc": [
+        "https://rpc-gensyn-mainnet.t.conduit.xyz"
+      ],
+      "faucets": [],
+      "nativeCurrency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "infoURL": "https://gensyn.network/",
+      "shortName": "gensyn-mainnet",
+      "chainId": 685689,
+      "networkId": 685689,
+      "icon": "gensyn",
+      "explorers": [
+        {
+          "name": "Gensyn Mainnet Explorer",
+          "url": "https://explorer-gensyn-mainnet.t.conduit.xyz",
+          "standard": "EIP3091"
+        }
+      ],
+      "parent": {
+        "type": "L2",
+        "chain": "eip155-1",
+        "bridges": [
+          {
+            "url": "https://stargate.finance/bridge"
+          }
+        ]
+      },
       "status": "active"
     },
     {
@@ -16489,6 +16758,35 @@
       }
     },
     {
+      "name": "SPCX Chain Mainnet",
+      "chain": "SPCX",
+      "rpc": [
+        "https://rpc.spcxchain.network"
+      ],
+      "faucets": [],
+      "nativeCurrency": {
+        "name": "SPCX",
+        "symbol": "SPCX",
+        "decimals": 18
+      },
+      "features": [
+        {
+          "name": "EIP155"
+        }
+      ],
+      "infoURL": "https://spcxchain.network",
+      "shortName": "spcx",
+      "chainId": 46630022,
+      "networkId": 46630022,
+      "explorers": [
+        {
+          "name": "SPCX Chain Explorer",
+          "url": "https://explorer.spcxchain.network",
+          "standard": "EIP3091"
+        }
+      ]
+    },
+    {
       "name": "Unipoly Chain Mainnet",
       "chain": "UNP",
       "rpc": [
@@ -17070,6 +17368,31 @@
           "standard": "EIP3091"
         }
       ]
+    },
+    {
+      "name": "Memento Mainnet",
+      "chain": "Memento",
+      "rpc": [],
+      "faucets": [],
+      "nativeCurrency": {
+        "name": "Ether",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "features": [
+        {
+          "name": "EIP155"
+        }
+      ],
+      "infoURL": "https://mementoblockchain.com",
+      "shortName": "memento",
+      "chainId": 886229927,
+      "networkId": 886229927,
+      "explorers": [],
+      "parent": {
+        "type": "L2",
+        "chain": "eip155-1"
+      }
     },
     {
       "name": "Mirasmanda",
