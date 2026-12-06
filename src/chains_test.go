@@ -78,6 +78,34 @@ func FuzzGetChainByID(f *testing.F) {
 	})
 }
 
+// TestLookupParityGate is the zero-tolerance gate for the benchmarks: the binary
+// search, the map index and a linear scan must agree on every registered ID, on
+// both neighbors of every registered ID, and on the benchmark's miss IDs.
+func TestLookupParityGate(t *testing.T) {
+	linear := func(id uint64) *chains.Chain {
+		for i := range chains.AllChains {
+			if chains.AllChains[i].ChainID == id {
+				return &chains.AllChains[i]
+			}
+		}
+		return nil
+	}
+	checked := 0
+	for i, chain := range chains.AllChains {
+		for _, id := range []uint64{chain.ChainID - 1, chain.ChainID, chain.ChainID + 1, math.MaxUint64 - uint64(i)} {
+			want := linear(id)
+			if got := chains.GetChainByID(id); got != want {
+				t.Fatalf("GetChainByID(%d) = %p, linear scan = %p", id, got, want)
+			}
+			if got := chains.ChainByID[id]; got != want {
+				t.Fatalf("ChainByID[%d] = %p, linear scan = %p", id, got, want)
+			}
+			checked++
+		}
+	}
+	t.Logf("parity gate: %d lookups x 3 paths, 0 divergences", checked)
+}
+
 var lookupResult *chains.Chain
 
 func BenchmarkLookup(b *testing.B) {
@@ -88,6 +116,15 @@ func BenchmarkLookup(b *testing.B) {
 		}
 		if lookupResult == nil {
 			b.Fatal("hit benchmark returned no chain")
+		}
+	})
+	b.Run("MapHit", func(b *testing.B) {
+		b.ReportAllocs()
+		for i := 0; i < b.N; i++ {
+			lookupResult = chains.ChainByID[chains.AllChains[i%len(chains.AllChains)].ChainID]
+		}
+		if lookupResult == nil {
+			b.Fatal("map hit benchmark returned no chain")
 		}
 	})
 	b.Run("Miss", func(b *testing.B) {

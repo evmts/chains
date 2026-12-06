@@ -1,0 +1,64 @@
+name: Formal Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  smt:
+    name: SMT-LIB2 proofs, source pins and registry audit (Z3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Z3
+        run: sudo apt-get update && sudo apt-get install -y z3
+      - name: Verify pins, proof files, registry tables and every theorem
+        run: python3 verify/smt/run_smt_suite.py --check
+      - name: Prove the suite fails closed on mutated pins, sources, theorems and tables
+        run: python3 verify/smt/run_smt_suite.py --self-test
+
+  lean:
+    name: Lean 4 kernel proofs and axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Lean proof hygiene (zero sorry, admit, native_decide, axiom)
+        run: |
+          ! grep -REn --include='*.lean' --exclude-dir=.lake '(^|[^A-Za-z_.])(sorry|admit|native_decide)([^A-Za-z_]|$)|^[[:space:]]*axiom[[:space:]]' formal
+      - name: Install elan and the pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and kernel-check the proofs, the axiom audit, and the oracle
+        working-directory: formal
+        run: |
+          lake build 2>&1 | tee "$RUNNER_TEMP/lake.log"
+          grep -q 'ChainsFormal audit: .* 0 sorryAx dependencies' "$RUNNER_TEMP/lake.log"
+
+  safety-audit:
+    name: SAFETY.md zero-drift audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Linter regression tests
+        run: python3 scripts/check-safety-audit.py --self-test
+      - name: SAFETY.md must match the sources exactly
+        run: python3 scripts/check-safety-audit.py --stats

@@ -48,8 +48,14 @@ jobs:
           bun run lint
           bun run typecheck
           zig fmt --check build.zig build.zig.zon src/*.zig
-          test -z "$(gofmt -l src/*.go)"
+          test -z "$(gofmt -l src/*.go cmd)"
           go vet ./...
+      - name: Safety audit (SAFETY.md zero drift)
+        run: |
+          python3 scripts/check-safety-audit.py --self-test
+          python3 scripts/check-safety-audit.py --stats
+      - name: SMT source pins, proof files and registry tables
+        run: python3 verify/smt/run_smt_suite.py --check-pins
       - name: Build
         run: |
           bun run build
@@ -85,30 +91,15 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Install elan and Lean toolchain
+      - name: Lean proof hygiene (zero sorry, admit, native_decide, axiom)
+        run: |
+          ! grep -REn --include='*.lean' --exclude-dir=.lake '(^|[^A-Za-z_.])(sorry|admit|native_decide)([^A-Za-z_]|$)|^[[:space:]]*axiom[[:space:]]' formal
+      - name: Install elan and the pinned Lean toolchain
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build formal proofs and assert zero sorry/axioms
+      - name: Build and kernel-check the proofs, the axiom audit, and the oracle
+        working-directory: formal
         run: |
-          cd formal
-          lake build
-          ! grep -En '^[[:space:]]*axiom[[:space:]]' ChainsFormal.lean
-          axioms=$(lake env lean --stdin <<'EOF'
-          import ChainsFormal
-          #print axioms ChainsFormal.strictlySorted_unique_ids
-          #print axioms ChainsFormal.lookupLinear_bijection
-          #print axioms ChainsFormal.getChainByIdSafe_eq_lookupLinear
-          #print axioms ChainsFormal.binarySearch_sound
-          #print axioms ChainsFormal.binarySearch_complete
-          #print axioms ChainsFormal.binarySearch_eq_lookupLinear
-          #print axioms ChainsFormal.isSafeRpc_false_of_template
-          #print axioms ChainsFormal.stripTemplateRpcs_sound
-          #print axioms ChainsFormal.stripTemplateRpcs_complete
-          #print axioms ChainsFormal.stripTemplateRpcs_idempotent
-          #print axioms ChainsFormal.mergeOverlay_preserves_sorted
-          #print axioms ChainsFormal.resolveAlias_preserves_canonical
-          EOF
-          )
-          printf '%s\n' "$axioms"
-          ! printf '%s\n' "$axioms" | grep -q 'sorryAx'
+          lake build 2>&1 | tee "$RUNNER_TEMP/lake.log"
+          grep -q 'ChainsFormal audit: .* 0 sorryAx dependencies' "$RUNNER_TEMP/lake.log"

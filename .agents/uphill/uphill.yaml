@@ -1,0 +1,89 @@
+# .agents/uphill/uphill.yaml — Continuous metrics and hill climbing for evmts/chains.
+# Scripts run from the repository root and append metric lines to $UPHILL_METRICS.
+
+verification:
+  title: Verification
+  description: Lean 4 proofs, SMT-LIB2 proofs, and source pins for the registry and lookup invariants.
+  run: bun .agents/uphill/metrics/verification.ts
+  # Every Lean file in formal/ must be free of `sorry`, `admit`, `native_decide`, and `axiom` declarations.
+  lean-no-sorry:
+    description: Never commit `sorry`, `admit`, `native_decide`, or `axiom` declarations in formal/**/*.lean; close every proof.
+    weight: 2
+  # Count of declared Lean theorems in formal/.
+  lean-theorems:
+    description: Add Lean 4 theorems in formal/ChainsFormal/ for registry, lookup, merge, and parity invariants.
+    better: higher
+    poor: 40
+  # Count of source-pinned SMT-LIB2 proofs committed in verify/smt/proofs/.
+  smt-proofs:
+    description: Add bit-precise SMT-LIB2 proofs in verify/smt/run_smt_suite.py for generated lookup code and validators.
+    better: higher
+    poor: 6
+  # Count of production source spans hashed in verify/smt/model_pins.json.
+  smt-source-pins:
+    description: Pin every source span an SMT theorem models in verify/smt/model_pins.json so drift fails CI.
+    better: higher
+    poor: 6
+  # Pins and committed .smt2 files must match the current sources and models.
+  smt-pin-drift:
+    description: Keep verify/smt/model_pins.json and verify/smt/proofs/ in sync with the sources; re-review the model, then run --update-pins.
+    weight: 2
+
+safety:
+  title: Safety Audit
+  description: SAFETY.md coverage of every network, filesystem, subprocess, parsing, cast, and mutable-export boundary.
+  run: bun .agents/uphill/metrics/safety.ts
+  # scripts/check-safety-audit.py must report zero drift between SAFETY.md and the sources.
+  safety-audit-drift:
+    description: Keep SAFETY.md in exact sync with the sources; every new boundary needs a registry row with evidence and an argument.
+    weight: 2
+  # Share (%) of audited scopes backed by a formal proof, a fuzzer, or a test rather than an argument alone.
+  safety-evidence-coverage:
+    description: Back every audited scope in SAFETY.md with a [FV], [FUZZ], or [TEST] artifact instead of an argument alone.
+    better: higher
+    poor: 60
+  # No RPC URL in any data snapshot may carry a `${...}` API-key placeholder.
+  no-template-rpcs:
+    description: Never let a `${...}` template RPC URL into data/*.json; strip it during snapshot ingestion.
+    weight: 2
+  # Production TypeScript must not evaluate code dynamically.
+  no-dynamic-code:
+    description: Never use eval, new Function, or dynamic import() in index.ts or scripts/*.ts; parse upstream data as literals.
+    weight: 2
+
+testing:
+  title: Testing & Fuzzing
+  description: Test, fuzz, and benchmark coverage across TypeScript, Zig, and Go.
+  run: bun .agents/uphill/metrics/testing.ts
+  # Count of TypeScript `test(` blocks under tests/.
+  ts-tests:
+    description: Add focused bun tests under tests/ for every validator, normalizer, and lookup behavior.
+    better: higher
+    poor: 8
+  # Count of fuzz targets across TypeScript, Zig, Go, and the differential oracle.
+  fuzz-targets:
+    description: Add fuzz targets for new parsing or lookup code in tests/fuzz.test.ts, src/fuzz.zig, src/chains_test.go, or tests/differential.ts.
+    better: higher
+    poor: 4
+  # Each language must keep a lookup benchmark with a parity gate.
+  bench-parity-gate:
+    description: Keep a zero-tolerance parity gate in every lookup benchmark (bench/run.ts, src/bench.zig, src/chains_test.go).
+    weight: 2
+
+footprint:
+  title: Footprint
+  description: Size of hand-written sources, so the generator and validators stay reviewable.
+  run: bun .agents/uphill/metrics/footprint.ts
+  # Line count per hand-written source file.
+  file-lines:
+    description: Keep hand-written sources focused; split a script that grows past 700 lines.
+    poor: 1400
+
+documentation:
+  title: Documentation
+  description: Link integrity of root Markdown files and docs/.
+  run: bun .agents/uphill/metrics/documentation.ts
+  # Every relative link in a Markdown file must resolve to a file in the repository.
+  broken-links:
+    description: Fix broken relative links in root Markdown files and docs/**/*.md.
+    weight: 2

@@ -1,0 +1,68 @@
+# Each measurement's `baseline`, the size, count, or check `uphill --update` accepted, and its
+# `target`. Edit a target here, and each run reports what changed since the baseline.
+
+verification:
+  lean-no-sorry:
+    "*": { baseline: pass }
+  lean-theorems: { baseline: 77, target: 60 }
+  smt-proofs: { baseline: 13, target: 12 }
+  smt-source-pins: { baseline: 15, target: 12 }
+  smt-pin-drift:
+    "*": { baseline: pass }
+
+safety:
+  safety-audit-drift:
+    "*": { baseline: pass }
+  safety-evidence-coverage: { baseline: 100, target: 90 }
+  no-template-rpcs:
+    "*": { baseline: pass }
+  no-dynamic-code:
+    "*": { baseline: pass }
+
+testing:
+  ts-tests: { baseline: 14, target: 14 }
+  fuzz-targets: { baseline: 8, target: 8 }
+  bench-parity-gate:
+    "*": { baseline: pass }
+
+footprint:
+  file-lines:
+    "*": { target: 700 }
+    bench/run.ts: { baseline: 391 }
+    build.zig: { baseline: 192 }
+    cmd/chains-lookup/main.go: { baseline: 68 }
+    formal/ChainsFormal.lean: { baseline: 31 }
+    formal/ChainsFormal/Alias.lean: { baseline: 33 }
+    formal/ChainsFormal/Audit.lean: { baseline: 83 }
+    formal/ChainsFormal/BinarySearch.lean: { baseline: 218 }
+    formal/ChainsFormal/Lookup.lean: { baseline: 140 }
+    formal/ChainsFormal/Merge.lean: { baseline: 239 }
+    formal/ChainsFormal/Parity.lean: { baseline: 140 }
+    formal/ChainsFormal/Registry.lean: { baseline: 141 }
+    formal/ChainsFormal/TemplateRpc.lean: { baseline: 111 }
+    formal/ChainsFormal/TsGuard.lean: { baseline: 88 }
+    formal/ChainsFormal/Witness.lean: { baseline: 122 }
+    formal/ChainsOracle.lean: { baseline: 95 }
+    index.ts: { baseline: 2 }
+    scripts/chainlist.ts: { baseline: 246 }
+    scripts/check-safety-audit.py: { baseline: 733 }
+    scripts/generate.ts: { baseline: 589 }
+    scripts/update-chainlist.ts: { baseline: 66 }
+    scripts/update-ethereum-lists.ts: { baseline: 73 }
+    src/bench.zig: { baseline: 97 }
+    src/chains_test.go: { baseline: 140 }
+    src/fuzz.zig: { baseline: 124 }
+    src/lookup_cli.zig: { baseline: 42 }
+    src/main.zig: { baseline: 16 }
+    src/root.zig: { baseline: 80 }
+    tests/bench.ts: { baseline: 25 }
+    tests/differential.ts: { baseline: 263 }
+    tests/e2e.ts: { baseline: 75 }
+    tests/fuzz.test.ts: { baseline: 273 }
+    tests/property.test.ts: { baseline: 69 }
+    tests/unit.test.ts: { baseline: 205 }
+    verify/smt/run_smt_suite.py: { baseline: 1044 }
+
+documentation:
+  broken-links:
+    "*": { baseline: pass }

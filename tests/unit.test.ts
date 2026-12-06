@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import * as chains from "../index";
 import {
+  assertNoTemplateRpcs,
   normalizeEthereumListsEntry,
   normalizeRegistryEntry,
   parseSnapshot,
@@ -143,6 +144,38 @@ test("normalizes missing chain labels, RPC objects, and ethereum-lists template 
   expect(() => normalizeEthereumListsEntry(ethEntry, "eip155-15.json")).toThrow(
     "Chain ID does not match",
   );
+});
+
+test("strips template RPCs from the DefiLlama overlay and refuses to generate from one", () => {
+  // Regression: the overlay path kept `${...}` RPCs, and the overlay wins on shared
+  // chain IDs, so it could reintroduce a template the ethereum-lists path had stripped.
+  const overlay = {
+    ...flare(),
+    rpc: [
+      "https://rpc.ankr.com/flare/${ANKR_API_KEY}",
+      { url: "https://flare.example.org/${KEY}" },
+      "https://flare-api.flare.network/ext/C/rpc",
+      { url: "wss://flare.example.org/ws" },
+    ],
+  };
+  expect(normalizeRegistryEntry(overlay, "chainid-14.js").rpc).toEqual([
+    "https://flare-api.flare.network/ext/C/rpc",
+    "wss://flare.example.org/ws",
+  ]);
+  // Malformed entries still fail closed instead of being filtered away.
+  expect(() =>
+    normalizeRegistryEntry({ ...flare(), rpc: [42] }, "chainid-14.js"),
+  ).toThrow("Expected an object");
+  expect(() =>
+    normalizeRegistryEntry({ ...flare(), rpc: [{ url: 42 }] }, "chainid-14.js"),
+  ).toThrow("Expected an array of RPC URLs");
+
+  expect(() => assertNoTemplateRpcs(chains.allChains)).not.toThrow();
+  expect(() =>
+    assertNoTemplateRpcs([
+      { ...flare(), rpc: ["https://ok.example", "https://x.example/${KEY}"] },
+    ]),
+  ).toThrow("Template RPC https://x.example/${KEY} in chain 14");
 });
 
 test("rejects invalid catalogs and records", () => {

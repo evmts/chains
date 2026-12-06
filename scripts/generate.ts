@@ -4,7 +4,11 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import compatibility from "../data/compatibility.json";
-import { type ChainData, parseSnapshot } from "./chainlist";
+import {
+  assertNoTemplateRpcs,
+  type ChainData,
+  parseSnapshot,
+} from "./chainlist";
 
 const root = join(import.meta.dir, "..");
 const ethereumLists = parseSnapshot(
@@ -20,6 +24,7 @@ for (const chain of snapshot.chains) byId.set(chain.chainId, chain);
 const chains = Array.from(byId.values()).sort(
   (left, right) => left.chainId - right.chainId,
 );
+assertNoTemplateRpcs(chains);
 const aliases = Object.entries(compatibility.shortNames).flatMap(
   ([id, oldName]) => {
     const chain = byId.get(Number(id));

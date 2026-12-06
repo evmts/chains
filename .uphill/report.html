@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Hill climb report</title>
+<style>
+:root{--bg:#fff;--fg:#212121;--muted:#5f6368;--line:#e0e0e0;--soft:#f5f5f5;--focus:#1a73e8;--good:#0c6;--good-fg:#008800;--good-bg:#e5f9ee;--average:#fa3;--average-fg:#c33300;--average-bg:#fff3e0;--poor:#f33;--poor-fg:#c00;--poor-bg:#ffebee;--none:#9e9e9e;--none-fg:#5f6368;--none-bg:#eee}
+@media (prefers-color-scheme:dark){:root{--bg:#202124;--fg:#e8eaed;--muted:#9aa0a6;--line:#3c4043;--soft:#2a2b2e;--focus:#8ab4f8;--good-fg:#0c6;--good-bg:rgba(0,204,102,.15);--average-fg:#ffa400;--average-bg:rgba(255,164,0,.15);--poor-fg:#ff4e42;--poor-bg:rgba(255,78,66,.15);--none-fg:#9aa0a6;--none-bg:#3c4043}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 20px 64px}
+h1{font-size:22px;margin:0 0 16px}
+h2{font-size:18px;margin:0 0 8px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.muted{color:var(--muted)}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600}
+.compare{margin-bottom:20px}
+.compare td{text-align:center}
+.compare thead th:not(:first-child){text-align:center}
+.chip{display:inline-block;min-width:36px;padding:1px 8px;border-radius:10px;font-weight:600;font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.chip.good{background:var(--good-bg);color:var(--good-fg)}
+.chip.average{background:var(--average-bg);color:var(--average-fg)}
+.chip.poor,.chip.failed{background:var(--poor-bg);color:var(--poor-fg)}
+.chip.none{background:var(--none-bg);color:var(--none-fg)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+.tabs button{font:inherit;font-weight:600;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--focus)}
+.tabs button:hover{color:var(--fg)}
+.gauges{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;padding:12px 0 8px}
+.gauge{position:relative;display:flex;flex-direction:column;align-items:center;min-width:104px;text-decoration:none;border-radius:8px;padding:4px}
+.gauge svg{width:88px;height:88px}
+.gauge .track{fill:var(--bg);stroke:var(--soft);stroke-width:8}
+.gauge.good .track{fill:var(--good-bg)}.gauge.average .track{fill:var(--average-bg)}.gauge.poor .track{fill:var(--poor-bg)}
+.gauge .arc{fill:none;stroke-width:8;stroke-linecap:round;stroke:var(--none);animation:fill .8s ease-out}
+.gauge.good .arc{stroke:var(--good)}.gauge.average .arc{stroke:var(--average)}.gauge.poor .arc{stroke:var(--poor)}
+.gauge-score{position:absolute;top:4px;left:0;right:0;height:88px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.gauge.good .gauge-score{color:var(--good-fg)}.gauge.average .gauge-score{color:var(--average-fg)}.gauge.poor .gauge-score{color:var(--poor-fg)}.gauge.none .gauge-score{color:var(--none-fg)}
+.gauge-label{margin-top:6px;font-weight:600;text-align:center;white-space:nowrap}
+.gauge.large{min-width:0;padding:0}
+.gauge.large svg{width:112px;height:112px}
+.gauge.large .gauge-score{top:0;height:112px;font-size:34px}
+@keyframes fill{from{stroke-dasharray:0 100}}
+@media (prefers-reduced-motion:reduce){.gauge .arc{animation:none}.tip{transition:none}}
+.scale{display:flex;justify-content:center;gap:20px;font-size:13px;color:var(--muted);padding:4px 0 20px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.scale>span{display:inline-flex;align-items:center;gap:6px}
+.block{margin:0 0 32px}
+.category{margin:0 0 48px;padding-top:8px}
+.category-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px}
+.category-head h2{font-size:22px;font-weight:500;margin:10px 0 4px}
+.category-head p{max-width:640px;margin:0}
+.group-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 6px;margin-top:20px}
+.group-head h3{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.expand{font:inherit;font-size:13px;color:var(--focus);background:none;border:0;padding:2px 4px;cursor:pointer}
+.expand:hover{text-decoration:underline}
+.note{font-size:13px;margin:8px 0 0}
+.grid{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.metric{border-bottom:1px solid var(--line);padding:14px 0 12px}
+.metric-head{display:flex;align-items:center;gap:10px}
+.metric-title{font-weight:500;overflow-wrap:anywhere}
+.metric-score{margin-left:auto;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.metric-value{font-size:28px;line-height:1.25;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.good.metric-value,.good.metric-score,.value.good{color:var(--good-fg)}
+.average.metric-value,.average.metric-score,.value.average{color:var(--average-fg)}
+.poor.metric-value,.poor.metric-score,.value.poor{color:var(--poor-fg)}
+.none.metric-score{color:var(--none-fg)}
+.metric-at{font-size:13px;overflow-wrap:anywhere}
+.trend{--band:var(--muted);margin:10px 7px 2px}
+.trend.good{--band:var(--good)}.trend.average{--band:var(--average)}.trend.poor{--band:var(--poor)}
+.category-head .trend{width:min(100%,440px);margin:14px auto 0}
+.plot{position:relative;height:52px;border-radius:4px;cursor:crosshair;touch-action:pan-y}
+.category-head .plot{height:72px}
+.plot:focus-visible{outline-offset:6px}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot .line{fill:none;stroke:var(--band);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.plot .target{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;opacity:.7;vector-effect:non-scaling-stroke}
+.target-label{position:absolute;right:8px;transform:translateY(-100%);padding-bottom:1px;font-size:10px;line-height:1.2;color:var(--muted);letter-spacing:.02em}
+.target-label.below{transform:none;padding:1px 0 0}
+.dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--band);box-shadow:0 0 0 2px var(--bg)}
+.guide{position:absolute;top:0;bottom:0;width:1px;margin-left:-.5px;background:var(--muted);opacity:0;pointer-events:none}
+.dot.hover{opacity:0;pointer-events:none}
+.tip{position:absolute;bottom:calc(100% + 6px);display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);padding:4px 9px;border-radius:6px;background:var(--fg);color:var(--bg);font-size:12px;line-height:1.35;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:1}
+.tip b{font-weight:600;font-variant-numeric:tabular-nums}.tip span{opacity:.75}
+.trend.active .guide{opacity:.45}.trend.active .dot.hover,.trend.active .tip{opacity:1}.trend.active .dot.now{opacity:.35}
+.trend figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:12px;color:var(--muted)}
+.change{font-weight:600;font-variant-numeric:tabular-nums}.change.better{color:var(--good-fg)}.change.worse{color:var(--poor-fg)}
+.trend-defs{position:absolute;width:0;height:0}
+.trend-defs stop{stop-color:var(--muted)}.trend-defs stop+stop{stop-opacity:0}
+.trend-defs stop:first-child{stop-opacity:.22}
+#trend-good stop{stop-color:var(--good)}#trend-average stop{stop-color:var(--average)}#trend-poor stop{stop-color:var(--poor)}
+.bar{position:relative;height:6px;border-radius:3px;margin:12px 7px 8px;background:linear-gradient(to right,color-mix(in srgb,var(--good) 40%,transparent) 0 33.33%,color-mix(in srgb,var(--average) 40%,transparent) 33.33% 66.67%,color-mix(in srgb,var(--poor) 40%,transparent) 66.67%)}
+.bar.higher{background:linear-gradient(to right,color-mix(in srgb,var(--poor) 40%,transparent) 0 33.33%,color-mix(in srgb,var(--average) 40%,transparent) 33.33% 66.67%,color-mix(in srgb,var(--good) 40%,transparent) 66.67%)}
+.tick{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--fg)}
+.marker{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--bg);background:var(--none)}
+.marker.good{background:var(--good)}.marker.average{background:var(--average)}.marker.poor{background:var(--poor)}
+.ratio{height:6px;border-radius:3px;margin:12px 0 8px;background:var(--poor);overflow:hidden}
+.ratio>span{display:block;height:100%;background:var(--good)}
+.metric-foot{font-size:13px;color:var(--muted)}
+.metric-description{display:none;margin:8px 0 0;font-size:14px;color:var(--muted)}
+.why{margin:4px 0 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.category.expanded .metric-description{display:block}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:1px 4px;border-radius:4px}
+.shape{display:inline-block;flex:none;width:12px;height:12px;background:var(--none);border-radius:50%}
+.shape.good{background:var(--good)}
+.shape.average{background:var(--average);border-radius:0}
+.shape.poor{width:0;height:0;background:none;border-radius:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid var(--poor)}
+.audits{list-style:none;margin:0;padding:0}
+.skipped{columns:2 220px;margin:0;padding:10px 4px;list-style:none;color:var(--muted);font-size:13px;line-height:1.8}
+.audits>li{border-bottom:1px solid var(--line)}
+summary.audit{display:grid;grid-template-columns:14px minmax(0,1fr) auto 16px;align-items:center;gap:4px 12px;padding:11px 4px;cursor:pointer;list-style:none}
+summary.audit::-webkit-details-marker,.passed>summary::-webkit-details-marker{display:none}
+summary.audit::after,.passed>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);justify-self:center}
+details[open]>summary.audit::after,.passed[open]>summary::after{transform:rotate(-135deg)}
+summary.audit:hover,.passed>summary:hover{background:var(--soft)}
+.audit-title{font-weight:500;overflow-wrap:anywhere}
+.audit-summary{font-size:14px;color:var(--muted);text-align:right}
+.passed>summary{display:flex;align-items:center;gap:8px;padding:11px 4px;cursor:pointer;list-style:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.passed>summary::after{margin-left:auto}
+.items{margin:0 0 12px;font-size:14px}
+.items td:first-child{white-space:normal;overflow-wrap:anywhere}
+.items .value{text-align:right;font-variant-numeric:tabular-nums}
+.items th:nth-child(2){text-align:right}
+.cell-bar{width:160px}
+.cell-bar .bar{margin:0 7px}
+.more{font-size:14px}
+.opportunities,.changes{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.opportunities>li,.changes>li{border-bottom:1px solid var(--line)}
+.opportunities li,.changes li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 4px}
+.opportunities li{grid-template-columns:44px 120px minmax(0,1fr) auto}
+.gain{font-weight:600;color:var(--good-fg);font-variant-numeric:tabular-nums}
+.bar-gain{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar-gain span{display:block;height:100%;background:var(--good)}
+.what{overflow-wrap:anywhere}
+.to{font-variant-numeric:tabular-nums;white-space:nowrap}
+.failure{color:var(--poor-fg);font-weight:600}
+pre{background:var(--soft);padding:12px;border-radius:6px;overflow-x:auto;font-size:13px}
+@media (max-width:600px){
+main{padding:16px 12px 48px}
+.gauges{gap:8px 12px}
+.gauge{min-width:84px}.gauge svg{width:68px;height:68px}.gauge-score{height:68px;font-size:20px}.gauge-label{font-size:14px}
+.gauge.large svg{width:96px;height:96px}.gauge.large .gauge-score{height:96px;font-size:30px}
+.grid{grid-template-columns:minmax(0,1fr)}
+summary.audit{grid-template-columns:14px minmax(0,1fr) 16px}
+summary.audit::after{grid-column:3;grid-row:1}
+.audit-summary{grid-column:2;text-align:left}
+.cell-bar{display:none}
+.opportunities li{grid-template-columns:44px minmax(0,1fr)}
+.opportunities .bar-gain{display:none}
+.opportunities .to,.changes .to{grid-column:2;white-space:normal}
+}
+</style>
+<noscript><style>[role=tabpanel][hidden]{display:block}.tabs,.expand{display:none}.metric-description{display:block}</style></noscript>
+</head>
+<body>
+<main>
+<h1>Hill climb report</h1>
+<section class="panel">
+<nav class="gauges" aria-label="Categories">
+<a class="gauge good" href="#s0-verification"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="98 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">98</span><span class="gauge-label">Verification</span></a>
+<a class="gauge good" href="#s0-safety"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="99 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">99</span><span class="gauge-label">Safety Audit</span></a>
+<a class="gauge good" href="#s0-testing"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="95 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">95</span><span class="gauge-label">Testing &amp; Fuzzing</span></a>
+<a class="gauge good" href="#s0-footprint"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="99 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">99</span><span class="gauge-label">Footprint</span></a>
+<a class="gauge good" href="#s0-documentation"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">100</span><span class="gauge-label">Documentation</span></a>
+</nav>
+<div class="scale"><span><span class="shape poor" aria-hidden="true"></span>0–49</span><span><span class="shape average" aria-hidden="true"></span>50–89</span><span><span class="shape good" aria-hidden="true"></span>90–100</span></div>
+<section class="block">
+<h2>Changes since the baseline</h2>
+<p class="muted">No changes.</p>
+</section>
+<section class="category" id="s0-verification">
+<header class="category-head"><div class="gauge large good"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="98 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">98</span></div><h2>Verification</h2>
+<p class="muted">Lean 4 proofs, SMT-LIB2 proofs, and source pins for the registry and lookup invariants.</p>
+</header>
+<div class="group-head"><h3>Metrics</h3><button class="expand" type="button" aria-controls="s0-verification-metrics" aria-expanded="false">Expand view</button></div>
+<ul class="grid" id="s0-verification-metrics">
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Lean no sorry</span><span class="metric-score good">100</span></div><div class="metric-value good">12 of 12 pass</div><div class="ratio" aria-hidden="true"><span style="width:100.0%"></span></div><div class="metric-foot"></div><p class="metric-description">Never commit <code>sorry</code>, <code>admit</code>, <code>native_decide</code>, or <code>axiom</code> declarations in formal/**/*.lean; close every proof.</p></li>
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Lean theorems</span><span class="metric-score good">98</span></div><div class="metric-value good">77</div><div class="bar higher" aria-hidden="true"><span class="tick" style="left:66.7%"></span><span class="marker good" style="left:85.6%"></span></div><div class="metric-foot">Target 60</div><p class="metric-description">Add Lean 4 theorems in formal/ChainsFormal/ for registry, lookup, merge, and parity invariants.</p></li>
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Smt proofs</span><span class="metric-score good">92</span></div><div class="metric-value good">13</div><div class="bar higher" aria-hidden="true"><span class="tick" style="left:66.7%"></span><span class="marker good" style="left:72.2%"></span></div><div class="metric-foot">Target 12</div><p class="metric-description">Add bit-precise SMT-LIB2 proofs in verify/smt/run_smt_suite.py for generated lookup code and validators.</p></li>
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Smt source pins</span><span class="metric-score good">95</span></div><div class="metric-value good">15</div><div class="bar higher" aria-hidden="true"><span class="tick" style="left:66.7%"></span><span class="marker good" style="left:83.3%"></span></div><div class="metric-foot">Target 12</div><p class="metric-description">Pin every source span an SMT theorem models in verify/smt/model_pins.json so drift fails CI.</p></li>
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Smt pin drift</span><span class="metric-score good">100</span></div><div class="metric-value good">1 of 1 pass</div><div class="ratio" aria-hidden="true"><span style="width:100.0%"></span></div><div class="metric-foot"></div><p class="metric-description">Keep verify/smt/model_pins.json and verify/smt/proofs/ in sync with the sources; re-review the model, then run --update-pins.</p></li>
+</ul>
+<div class="group-head"><h3>Items</h3></div>
+<details class="passed"><summary>Passed <span class="muted">(2)</span></summary>
+<ul class="audits">
+<li><details><summary class="audit"><span class="shape good" aria-hidden="true"></span><span class="audit-title">Lean no sorry</span><span class="audit-summary">All 12 pass</span></summary>
+<div class="scroll"><table class="items">
+<thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>formal/ChainsFormal.lean</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>formal/ChainsFormal/Alias.lean</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>formal/ChainsFormal/Audit.lean</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>formal/ChainsFormal/BinarySearch.lean</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>formal/ChainsFormal/Lookup.lean</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>formal/ChainsFormal/Merge.lean</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>formal/ChainsFormal/Parity.lean</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>formal/ChainsFormal/Registry.lean</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>formal/ChainsFormal/TemplateRpc.lean</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>formal/ChainsFormal/TsGuard.lean</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>formal/ChainsFormal/Witness.lean</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>formal/ChainsOracle.lean</td><td><span class="chip good">pass</span></td></tr>
+</tbody>
+</table></div>
+</details></li>
+<li><details><summary class="audit"><span class="shape good" aria-hidden="true"></span><span class="audit-title">Smt pin drift</span><span class="audit-summary">All 1 pass</span></summary>
+<div class="scroll"><table class="items">
+<thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>verify/smt/model_pins.json</td><td><span class="chip good">pass</span></td></tr>
+</tbody>
+</table></div>
+</details></li>
+</ul>
+</details>
+</section>
+<section class="category" id="s0-safety">
+<header class="category-head"><div class="gauge large good"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="99 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">99</span></div><h2>Safety Audit</h2>
+<p class="muted">SAFETY.md coverage of every network, filesystem, subprocess, parsing, cast, and mutable-export boundary.</p>
+</header>
+<div class="group-head"><h3>Metrics</h3><button class="expand" type="button" aria-controls="s0-safety-metrics" aria-expanded="false">Expand view</button></div>
+<ul class="grid" id="s0-safety-metrics">
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Safety audit drift</span><span class="metric-score good">100</span></div><div class="metric-value good">1 of 1 pass</div><div class="ratio" aria-hidden="true"><span style="width:100.0%"></span></div><div class="metric-foot"></div><p class="metric-description">Keep SAFETY.md in exact sync with the sources; every new boundary needs a registry row with evidence and an argument.</p></li>
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Safety evidence coverage</span><span class="metric-score good">94</span></div><div class="metric-value good">100</div><div class="bar higher" aria-hidden="true"><span class="tick" style="left:66.7%"></span><span class="marker good" style="left:74.1%"></span></div><div class="metric-foot">Target 90</div><p class="metric-description">Back every audited scope in SAFETY.md with a [FV], [FUZZ], or [TEST] artifact instead of an argument alone.</p></li>
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">No template rpcs</span><span class="metric-score good">100</span></div><div class="metric-value good">3 of 3 pass</div><div class="ratio" aria-hidden="true"><span style="width:100.0%"></span></div><div class="metric-foot"></div><p class="metric-description">Never let a <code>${...}</code> template RPC URL into data/*.json; strip it during snapshot ingestion.</p></li>
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">No dynamic code</span><span class="metric-score good">100</span></div><div class="metric-value good">5 of 5 pass</div><div class="ratio" aria-hidden="true"><span style="width:100.0%"></span></div><div class="metric-foot"></div><p class="metric-description">Never use eval, new Function, or dynamic import() in index.ts or scripts/*.ts; parse upstream data as literals.</p></li>
+</ul>
+<div class="group-head"><h3>Items</h3></div>
+<details class="passed"><summary>Passed <span class="muted">(3)</span></summary>
+<ul class="audits">
+<li><details><summary class="audit"><span class="shape good" aria-hidden="true"></span><span class="audit-title">Safety audit drift</span><span class="audit-summary">All 1 pass</span></summary>
+<div class="scroll"><table class="items">
+<thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>SAFETY.md</td><td><span class="chip good">pass</span></td></tr>
+</tbody>
+</table></div>
+</details></li>
+<li><details><summary class="audit"><span class="shape good" aria-hidden="true"></span><span class="audit-title">No template rpcs</span><span class="audit-summary">All 3 pass</span></summary>
+<div class="scroll"><table class="items">
+<thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>data/chainlist.json</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>data/compatibility.json</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>data/ethereum-lists.json</td><td><span class="chip good">pass</span></td></tr>
+</tbody>
+</table></div>
+</details></li>
+<li><details><summary class="audit"><span class="shape good" aria-hidden="true"></span><span class="audit-title">No dynamic code</span><span class="audit-summary">All 5 pass</span></summary>
+<div class="scroll"><table class="items">
+<thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>index.ts</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>scripts/chainlist.ts</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>scripts/generate.ts</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>scripts/update-chainlist.ts</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>scripts/update-ethereum-lists.ts</td><td><span class="chip good">pass</span></td></tr>
+</tbody>
+</table></div>
+</details></li>
+</ul>
+</details>
+</section>
+<section class="category" id="s0-testing">
+<header class="category-head"><div class="gauge large good"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="95 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">95</span></div><h2>Testing &amp; Fuzzing</h2>
+<p class="muted">Test, fuzz, and benchmark coverage across TypeScript, Zig, and Go.</p>
+</header>
+<div class="group-head"><h3>Metrics</h3><button class="expand" type="button" aria-controls="s0-testing-metrics" aria-expanded="false">Expand view</button></div>
+<ul class="grid" id="s0-testing-metrics">
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Ts tests</span><span class="metric-score good">90</span></div><div class="metric-value good">14</div><div class="bar higher" aria-hidden="true"><span class="tick" style="left:66.7%"></span><span class="marker good" style="left:66.7%"></span></div><div class="metric-foot">Target 14</div><p class="metric-description">Add focused bun tests under tests/ for every validator, normalizer, and lookup behavior.</p></li>
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Fuzz targets</span><span class="metric-score good">90</span></div><div class="metric-value good">8</div><div class="bar higher" aria-hidden="true"><span class="tick" style="left:66.7%"></span><span class="marker good" style="left:66.7%"></span></div><div class="metric-foot">Target 8</div><p class="metric-description">Add fuzz targets for new parsing or lookup code in tests/fuzz.test.ts, src/fuzz.zig, src/chains_test.go, or tests/differential.ts.</p></li>
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Bench parity gate</span><span class="metric-score good">100</span></div><div class="metric-value good">3 of 3 pass</div><div class="ratio" aria-hidden="true"><span style="width:100.0%"></span></div><div class="metric-foot"></div><p class="metric-description">Keep a zero-tolerance parity gate in every lookup benchmark (bench/run.ts, src/bench.zig, src/chains_test.go).</p></li>
+</ul>
+<div class="group-head"><h3>Items</h3></div>
+<details class="passed"><summary>Passed <span class="muted">(1)</span></summary>
+<ul class="audits">
+<li><details><summary class="audit"><span class="shape good" aria-hidden="true"></span><span class="audit-title">Bench parity gate</span><span class="audit-summary">All 3 pass</span></summary>
+<div class="scroll"><table class="items">
+<thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>bench/run.ts</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>src/bench.zig</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>src/chains_test.go</td><td><span class="chip good">pass</span></td></tr>
+</tbody>
+</table></div>
+</details></li>
+</ul>
+</details>
+</section>
+<section class="category" id="s0-footprint">
+<header class="category-head"><div class="gauge large good"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="99 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">99</span></div><h2>Footprint</h2>
+<p class="muted">Size of hand-written sources, so the generator and validators stay reviewable.</p>
+</header>
+<div class="group-head"><h3>Metrics</h3><button class="expand" type="button" aria-controls="s0-footprint-metrics" aria-expanded="false">Expand view</button></div>
+<ul class="grid" id="s0-footprint-metrics">
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">File lines</span><span class="metric-score good">99</span></div><div class="metric-value good">391</div><div class="metric-at muted">p90 of 34 items, at <code>bench/run.ts</code></div><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:18.6%"></span></div><div class="metric-foot">Target 700</div><p class="metric-description">Keep hand-written sources focused; split a script that grows past 700 lines.</p></li>
+</ul>
+<div class="group-head"><h3>Items</h3></div>
+<ul class="audits">
+<li><details><summary class="audit"><span class="shape good" aria-hidden="true"></span><span class="audit-title">File lines</span><span class="audit-summary">2 of 34 miss their target</span></summary>
+<div class="scroll"><table class="items">
+<thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Target</th><th class="cell-bar" scope="col"><span class="hidden">Against target</span></th></tr></thead>
+<tbody>
+<tr><td>verify/smt/run_smt_suite.py</td><td class="value average">1044</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker average" style="left:49.7%"></span></div></td></tr>
+<tr><td>scripts/check-safety-audit.py</td><td class="value average">733</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker average" style="left:34.9%"></span></div></td></tr>
+<tr><td>scripts/generate.ts</td><td class="value good">589</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:28.0%"></span></div></td></tr>
+<tr><td>bench/run.ts</td><td class="value good">391</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:18.6%"></span></div></td></tr>
+<tr><td>tests/fuzz.test.ts</td><td class="value good">273</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:13.0%"></span></div></td></tr>
+<tr><td>tests/differential.ts</td><td class="value good">263</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:12.5%"></span></div></td></tr>
+<tr><td>scripts/chainlist.ts</td><td class="value good">246</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:11.7%"></span></div></td></tr>
+<tr><td>formal/ChainsFormal/Merge.lean</td><td class="value good">239</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:11.4%"></span></div></td></tr>
+<tr><td>formal/ChainsFormal/BinarySearch.lean</td><td class="value good">218</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:10.4%"></span></div></td></tr>
+<tr><td>tests/unit.test.ts</td><td class="value good">205</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:9.8%"></span></div></td></tr>
+<tr><td>build.zig</td><td class="value good">192</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:9.1%"></span></div></td></tr>
+<tr><td>formal/ChainsFormal/Registry.lean</td><td class="value good">141</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:6.7%"></span></div></td></tr>
+<tr><td>formal/ChainsFormal/Lookup.lean</td><td class="value good">140</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:6.7%"></span></div></td></tr>
+<tr><td>formal/ChainsFormal/Parity.lean</td><td class="value good">140</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:6.7%"></span></div></td></tr>
+<tr><td>src/chains_test.go</td><td class="value good">140</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:6.7%"></span></div></td></tr>
+<tr><td>src/fuzz.zig</td><td class="value good">124</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:5.9%"></span></div></td></tr>
+<tr><td>formal/ChainsFormal/Witness.lean</td><td class="value good">122</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:5.8%"></span></div></td></tr>
+<tr><td>formal/ChainsFormal/TemplateRpc.lean</td><td class="value good">111</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:5.3%"></span></div></td></tr>
+<tr><td>src/bench.zig</td><td class="value good">97</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:4.6%"></span></div></td></tr>
+<tr><td>formal/ChainsOracle.lean</td><td class="value good">95</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:4.5%"></span></div></td></tr>
+<tr><td>formal/ChainsFormal/TsGuard.lean</td><td class="value good">88</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:4.2%"></span></div></td></tr>
+<tr><td>formal/ChainsFormal/Audit.lean</td><td class="value good">83</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:4.0%"></span></div></td></tr>
+<tr><td>src/root.zig</td><td class="value good">80</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:3.8%"></span></div></td></tr>
+<tr><td>tests/e2e.ts</td><td class="value good">75</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:3.6%"></span></div></td></tr>
+<tr><td>scripts/update-ethereum-lists.ts</td><td class="value good">73</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:3.5%"></span></div></td></tr>
+<tr><td>tests/property.test.ts</td><td class="value good">69</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:3.3%"></span></div></td></tr>
+<tr><td>cmd/chains-lookup/main.go</td><td class="value good">68</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:3.2%"></span></div></td></tr>
+<tr><td>scripts/update-chainlist.ts</td><td class="value good">66</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:3.1%"></span></div></td></tr>
+<tr><td>src/lookup_cli.zig</td><td class="value good">42</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:2.0%"></span></div></td></tr>
+<tr><td>formal/ChainsFormal/Alias.lean</td><td class="value good">33</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:1.6%"></span></div></td></tr>
+<tr><td>formal/ChainsFormal.lean</td><td class="value good">31</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:1.5%"></span></div></td></tr>
+<tr><td>tests/bench.ts</td><td class="value good">25</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:1.2%"></span></div></td></tr>
+<tr><td>src/main.zig</td><td class="value good">16</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:0.8%"></span></div></td></tr>
+<tr><td>index.ts</td><td class="value good">2</td><td>700</td><td class="cell-bar"><div class="bar lower" aria-hidden="true"><span class="tick" style="left:33.3%"></span><span class="marker good" style="left:0.1%"></span></div></td></tr>
+</tbody>
+</table></div>
+</details></li>
+</ul>
+</section>
+<section class="category" id="s0-documentation">
+<header class="category-head"><div class="gauge large good"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"/></svg><span class="gauge-score">100</span></div><h2>Documentation</h2>
+<p class="muted">Link integrity of root Markdown files and docs/.</p>
+</header>
+<div class="group-head"><h3>Metrics</h3><button class="expand" type="button" aria-controls="s0-documentation-metrics" aria-expanded="false">Expand view</button></div>
+<ul class="grid" id="s0-documentation-metrics">
+<li class="metric"><div class="metric-head"><span class="shape good" aria-hidden="true"></span><span class="metric-title">Broken links</span><span class="metric-score good">100</span></div><div class="metric-value good">5 of 5 pass</div><div class="ratio" aria-hidden="true"><span style="width:100.0%"></span></div><div class="metric-foot"></div><p class="metric-description">Fix broken relative links in root Markdown files and docs/**/*.md.</p></li>
+</ul>
+<div class="group-head"><h3>Items</h3></div>
+<details class="passed"><summary>Passed <span class="muted">(1)</span></summary>
+<ul class="audits">
+<li><details><summary class="audit"><span class="shape good" aria-hidden="true"></span><span class="audit-title">Broken links</span><span class="audit-summary">All 5 pass</span></summary>
+<div class="scroll"><table class="items">
+<thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>AGENTS.md</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>CLAUDE.md</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>README.md</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>SAFETY.md</td><td><span class="chip good">pass</span></td></tr>
+<tr><td>docs/architecture.md</td><td><span class="chip good">pass</span></td></tr>
+</tbody>
+</table></div>
+</details></li>
+</ul>
+</details>
+</section>
+</section>
+</main>
+<script>
+const tabs = [...document.querySelectorAll('[role=tab]')]
+const select = (tab) => {
+  for (const other of tabs) {
+    const selected = other === tab
+    other.setAttribute('aria-selected', String(selected))
+    other.tabIndex = selected ? 0 : -1
+    document.getElementById(other.getAttribute('aria-controls')).hidden = !selected
+  }
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => select(tab))
+  tab.addEventListener('keydown', (event) => {
+    const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key]
+    if (next === undefined) return
+    const target = tabs[(next + tabs.length) % tabs.length]
+    select(target)
+    target.focus()
+    event.preventDefault()
+  })
+})
+for (const button of document.querySelectorAll('.expand')) {
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') !== 'true'
+    button.setAttribute('aria-expanded', String(expanded))
+    button.textContent = expanded ? 'Collapse view' : 'Expand view'
+    button.closest('.category').classList.toggle('expanded', expanded)
+  })
+}
+for (const plot of document.querySelectorAll('.plot')) {
+  const points = JSON.parse(plot.dataset.points)
+  const chart = plot.closest('.trend')
+  const [guide, dot, tip] = ['.guide', '.hover', '.tip'].map((selector) => plot.querySelector(selector))
+  let index = points.length - 1
+  const show = (next) => {
+    index = Math.max(0, Math.min(points.length - 1, next))
+    const [x, y, label, value] = points[index]
+    guide.style.left = dot.style.left = x + '%'
+    dot.style.top = y + '%'
+    tip.firstChild.textContent = value
+    tip.lastChild.textContent = label
+    chart.classList.add('active')
+    const width = plot.clientWidth
+    const half = tip.offsetWidth / 2
+    tip.style.left = Math.min(Math.max((x / 100) * width, half), width - half) + 'px'
+  }
+  const hide = () => chart.classList.remove('active')
+  plot.addEventListener('pointermove', (event) => {
+    const box = plot.getBoundingClientRect()
+    show(Math.round(((event.clientX - box.left) / box.width) * (points.length - 1)))
+  })
+  plot.addEventListener('pointerleave', () => document.activeElement === plot || hide())
+  plot.addEventListener('focus', () => show(index))
+  plot.addEventListener('blur', hide)
+  plot.addEventListener('keydown', (event) => {
+    const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: points.length - 1 }[event.key]
+    if (next === undefined) return
+    show(next)
+    event.preventDefault()
+  })
+}
+</script>
+</body>
+</html>

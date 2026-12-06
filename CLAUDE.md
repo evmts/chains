@@ -32,5 +32,7 @@ This project generates blockchain network constants from [ethereum-lists/chains]
 - Bun: `bun run lint`, `bun run typecheck`, `bun run check:generated`, `bun run build`, `bun run test`, `bun run test:property`, `bun run test:fuzz`, `bun run test:e2e`, `bun run bench`.
 - Zig: `zig fmt --check build.zig build.zig.zon src/*.zig`, `zig build`, `zig build test`, `zig build fuzz`, `zig build run`, `zig build bench`.
 - Go: `test -z "$(gofmt -l src/*.go)"`, `go vet ./...`, `go build ./...`, `go test ./...`.
-- Formal verification: `cd formal && lake build` (Lean 4, zero `sorry`, zero custom axioms).
+- Formal verification: `cd formal && lake build` (Lean 4.35.0, zero `sorry`, zero custom axioms) and `python3 verify/smt/run_smt_suite.py --check` (Z3, source-pinned).
+- Differential oracle: `bun run test:differential` (Lean model vs TypeScript vs Zig vs Go).
+- Safety audit: `python3 scripts/check-safety-audit.py` (`SAFETY.md` must match the sources exactly).
 - See `AGENTS.md`, `docs/architecture.md`, and `README.md` for full verification, fuzzing, and benchmark commands.

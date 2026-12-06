@@ -2,11 +2,12 @@
 
 [![CI](https://github.com/evmts/chains/actions/workflows/ci.yml/badge.svg)](https://github.com/evmts/chains/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Formal Verification](https://github.com/evmts/chains/actions/workflows/verify.yml/badge.svg)](https://github.com/evmts/chains/actions/workflows/verify.yml)
 [![Formal Verification: Lean 4](<https://img.shields.io/badge/Formal-Lean%204%20(0%20sorry)-brightgreen.svg>)](formal/ChainsFormal.lean)
 
 Chain IDs, RPC URLs, native currencies and explorers from [ethereum-lists/chains](https://github.com/ethereum-lists/chains) overlaid with the [DefiLlama Chainlist additional registry](https://github.com/DefiLlama/chainlist/tree/main/constants/additionalChainRegistry), available as TypeScript, Zig and Go constants. Lookups use local data and do not contact RPC endpoints.
 
-See [docs/architecture.md](docs/architecture.md) for the data pipeline, merge precedence, backwards-compatibility aliases, and lookup guarantees, and [AGENTS.md](AGENTS.md) for maintainer/agent conventions.
+See [docs/architecture.md](docs/architecture.md) for the data pipeline, merge precedence, backwards-compatibility aliases, and lookup guarantees, [SAFETY.md](SAFETY.md) for the safety audit, and [AGENTS.md](AGENTS.md) for maintainer/agent conventions.
 
 ## TypeScript and JavaScript
 
@@ -81,7 +82,7 @@ TypeScript preserves upstream metadata and all non-template RPC URL schemes. Zig
 
 ## Development
 
-Install Bun 1.4.1, Zig 0.15.2 and Go 1.23.4. CI uses these versions. The checked-in snapshots make ordinary builds and generation independent of the upstream repositories.
+Install Bun 1.4.1, Zig 0.15.2 and Go 1.23.4. CI uses these versions. The formal checks also need Lean 4.35.0 (through `elan`), Z3 and Python 3. The checked-in snapshots make ordinary builds and generation independent of the upstream repositories.
 
 ```sh
 bun install --frozen-lockfile
@@ -107,24 +108,97 @@ bun run test:e2e # Installs and typechecks the packed npm package in a fresh pro
 zig build run    # Runs the Zig example against the public module.
 ```
 
-### Formal Verification (Lean 4)
+### Verification, testing, safety audit and benchmarks
 
-[`formal/ChainsFormal.lean`](formal/ChainsFormal.lean) mechanically proves chain-ID uniqueness, lookup bijection, exact Go/Zig half-open binary-search soundness and completeness, `${...}` template-RPC rejection soundness, overlay merge strict ordering, and compatibility alias resolution soundness (0 `sorry`, 0 custom axioms, `-DwarningAsError=true`):
+Every number in this table was produced by one run of the listed command in a 4-vCPU Linux x86-64 container on 2026-12-06 (Bun 1.4.4, Zig 0.15.2, Go 1.26.10, Lean 4.35.0, Z3 4.8.12).
+
+| Layer                 | Command                                           | Result                                                                                                                                                                           |
+| --------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lean 4 proofs         | `cd formal && lake build`                         | 77 theorems in 10 modules; build-time audit checks 104 theorem constants: 0 `sorry`, axioms limited to `propext`, `Classical.choice`, `Quot.sound`                               |
+| SMT proofs (Z3)       | `python3 verify/smt/run_smt_suite.py --check`     | 17 theorems `unsat` (13 source-pinned, 4 over the shipped 3,262-ID table), 16 vacuity checks `sat`, 15 source pins, ID tables identical across TS, JS, Zig, Go and `data/*.json` |
+| SMT fail-closed test  | `python3 verify/smt/run_smt_suite.py --self-test` | 16 of 16 mutation checks pass (mutated pin, drifted source, overflowing midpoint, vacuous hypotheses, duplicate ID, unsorted table, solver error)                                |
+| Differential oracle   | `bun run test:differential`                       | 200,000 queries x 4 implementations (Lean model, TypeScript, Zig, Go): 43,405 hits, 156,595 misses, 0 divergences                                                                |
+| TypeScript tests      | `bun run test`, `test:property`, `test:fuzz`      | 7 unit, 3 property and 4 fuzz tests pass                                                                                                                                         |
+| Zig fuzz              | `zig build fuzz`                                  | 25,000 adversarial `u64` probes and 3,262 exhaustive registry checks against a linear scan                                                                                       |
+| Go tests and fuzz     | `go test ./...`                                   | Registry round trip, three-path parity gate, `FuzzGetChainByID` over a 3,264-entry seed corpus                                                                                   |
+| Safety audit          | `python3 scripts/check-safety-audit.py --stats`   | 15 production files, 41 audited scopes, 136 operations, 0 drift against [SAFETY.md](SAFETY.md)                                                                                   |
+| Benchmark parity gate | `bun run bench`, `zig build bench`                | TypeScript: 6,533 lookups x 4 paths, 0 divergences, at most 12 binary-search probes (bound 12). Zig: 6,524 lookups against a linear scan, 0 divergences                          |
+
+#### Formal verification
+
+[`formal/ChainsFormal/`](formal/ChainsFormal) holds the Lean 4 library; [`formal/ChainsFormal.lean`](formal/ChainsFormal.lean) lists the modules. It proves, for every registry and every chain ID:
+
+- chain-ID uniqueness from strict ordering, and the lift from adjacent-pair ordering to pairwise ordering (`Registry`);
+- soundness, completeness and uniqueness of the reference index lookup (`Lookup`);
+- soundness and completeness of the exact Zig/Go half-open binary search, its equality with the index, an overflow-free midpoint, and a probe bound of `k` for fewer than `2^k` chains (`BinarySearch`);
+- that the TypeScript guard-plus-index lookup equals the Zig/Go binary search on every unsigned chain ID (`TsGuard`, `Parity`);
+- that the three-layer merge is strictly sorted, that the overlay wins on shared IDs, and that every merged record comes from a layer (`Merge`, `Parity`);
+- soundness, completeness and idempotence of `${...}` template-RPC stripping, and that the HTTP(S) filter keeps the result template-free (`TemplateRpc`);
+- concrete hits, misses and overlays derived from the general theorems, so none of them is vacuous (`Witness`).
+
+`Audit.lean` runs at build time and fails `lake build` if any theorem depends on `sorryAx` or a non-standard axiom, or if a headline theorem is renamed or removed.
+
+[`verify/smt/run_smt_suite.py`](verify/smt/run_smt_suite.py) generates one SMT-LIB2 file per theorem into [`verify/smt/proofs/`](verify/smt/proofs) and solves it with Z3. The proofs are bit-precise: 64-bit vectors for the Zig `usize` and Go `int` index arithmetic, IEEE-754 binary64 for JavaScript numbers. [`verify/smt/model_pins.json`](verify/smt/model_pins.json) hashes the exact source span of every modeled function in `scripts/generate.ts`, `scripts/chainlist.ts` and `src/chains.*`; editing one fails the suite until the model is re-reviewed and `--update-pins` is run. Four more theorems are regenerated on every run over the chain-ID table extracted from the shipped sources, and discharge the hypotheses of the Lean theorems (strictly increasing, positive, within the safe-integer range) on that table.
 
 ```sh
 cd formal && lake build
+python3 verify/smt/run_smt_suite.py --check
+python3 verify/smt/run_smt_suite.py --self-test
 ```
 
-### Benchmarks
+#### Differential oracle
+
+`lake build` also compiles the verified merge and lookup into the `chains_oracle` executable. [`tests/differential.ts`](tests/differential.ts) feeds one seeded query stream (every registered ID and its neighbors, bit flips, the `2^53` boundary, random `u64`) to the oracle, to TypeScript, to the Zig driver and to the Go driver, and fails on any difference.
 
 ```sh
-bun run bench        # TS O(1) lookup across all 3,262 chains (hit/miss/alias, p50/p95/p99, ops/sec)
+cd formal && lake build && cd ..
+bun run test:differential
+DIFF_QUERIES=2000000 DIFF_SEED=7 bun run test:differential
+```
+
+#### Safety audit
+
+[SAFETY.md](SAFETY.md) lists every network, filesystem, subprocess, parsing, cast, index and mutable-export boundary in production code with its evidence and a written argument. [`scripts/check-safety-audit.py`](scripts/check-safety-audit.py) rescans the sources and fails on any difference.
+
+```sh
+python3 scripts/check-safety-audit.py --self-test
+python3 scripts/check-safety-audit.py --stats
+```
+
+#### Benchmarks
+
+```sh
+bun run bench        # TS: parity gate, cold pass, interleaved warm samples, scaling table
 bun run bench -- --smoke
-zig build bench      # Zig O(log n) binary search benchmark
+zig build bench      # Zig: parity gate, interleaved hit/miss batches
 go test ./src -run '^$' -bench '^BenchmarkLookup$' -benchtime 200ms
 ```
 
-The benchmarks exercise successful, unsuccessful, and compatibility-alias lookups with warmup and percentile latency reporting. CI checks their results and reports timings without machine-specific thresholds.
+Each benchmark first runs a parity gate and aborts on any disagreement between lookup paths. Timings are reported, never gated, because thresholds are machine-specific. One run in the container described above:
+
+| TypeScript workload (ns/op) |  cold |   min |   p50 |   p95 |   p99 |  IQR |
+| --------------------------- | ----: | ----: | ----: | ----: | ----: | ---: |
+| hit (all 3,262 chains)      | 77.40 |  9.44 | 10.70 | 18.79 | 19.90 | 2.51 |
+| miss (3,262 unknown IDs)    | 73.47 | 25.01 | 28.20 | 45.10 | 47.94 | 7.47 |
+| alias (9 compat aliases)    | 75.56 | 11.97 | 12.47 | 22.98 | 25.83 | 3.74 |
+
+| Registry prefix | Index p50 (ns/op) | Binary search p50 (ns/op) | Mean probes | Max probes | Probe bound |
+| --------------: | ----------------: | ------------------------: | ----------: | ---------: | ----------: |
+|              64 |              1.79 |                     44.33 |        5.13 |          7 |           7 |
+|             256 |              1.65 |                     73.51 |        7.04 |          9 |           9 |
+|           1,024 |              2.59 |                    116.89 |        9.01 |         11 |          11 |
+|           3,262 |             10.80 |                    146.04 |       10.75 |         12 |          12 |
+
+| Zig workload (ns/op) | min |  p50 |  p95 |  p99 | IQR |
+| -------------------- | --: | ---: | ---: | ---: | --: |
+| hit                  | 8.7 | 14.8 | 30.5 | 34.1 | 8.9 |
+| miss                 | 8.3 |  9.0 | 12.4 | 13.1 | 1.3 |
+
+The index does one keyed read at every registry size; its cost rises with the memory footprint of the index, not with a probe count. The binary search probe count is exact and matches the proved bound.
+
+#### Continuous checks
+
+[`ci.yml`](.github/workflows/ci.yml) runs lint, generation, tests, short fuzzing, benchmarks, the safety audit and the Lean build. [`verify.yml`](.github/workflows/verify.yml) runs the SMT suite with its fail-closed self-test, the Lean build and the safety audit. [`fuzz.yml`](.github/workflows/fuzz.yml) runs the fuzzers and the differential oracle on every push and a deeper campaign nightly. [`uphill.yml`](.github/workflows/uphill.yml) scores the metrics in [`.agents/uphill/uphill.yaml`](.agents/uphill/uphill.yaml) against their baselines.
 
 ### Refresh the snapshots
 

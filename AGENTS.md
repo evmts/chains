@@ -1,5 +1,7 @@
 # AGENTS.md
 
+Follow the [Uphill rules](.agents/uphill/rules.md), which `uphill rules --write` rewrites from each metric's description: @.agents/uphill/rules.md
+
 Engineering guide for autonomous agents and maintainers working on `evmts/chains` (`@tevm/chains`).
 
 ## VCS & Workspace Rules
@@ -25,7 +27,8 @@ See [docs/architecture.md](docs/architecture.md) for the complete dataflow, merg
 - **Bun**: `1.4.1` (all TS scripts, tests, fuzzing, benchmarks, formatting).
 - **Zig**: `0.15.2` (`zig fmt`, `zig build`, `zig build test`, `zig build fuzz`, `zig build bench`).
 - **Go**: `1.23.4+` (`gofmt`, `go vet`, `go test`, Go native fuzzing & benchmarks).
-- **Lean 4**: `leanprover/lean4:v4.32.0` (`formal/` formal verification proofs, `-DwarningAsError=true`, zero `sorry`, zero custom axioms).
+- **Lean 4**: `leanprover/lean4:v4.35.0` (`formal/` proofs and the `chains_oracle` executable, `-DwarningAsError=true`, zero `sorry`, zero custom axioms, enforced at build time by `formal/ChainsFormal/Audit.lean`).
+- **Z3** and **Python 3** (standard library only): `verify/smt/run_smt_suite.py` and `scripts/check-safety-audit.py`.
 
 ## Verification Commands
 
@@ -40,7 +43,7 @@ bun run typecheck
 bun run build
 zig fmt --check build.zig build.zig.zon src/*.zig
 zig build
-test -z "$(gofmt -l src/*.go)"
+test -z "$(gofmt -l src/*.go cmd)"
 go vet ./...
 go build ./...
 
@@ -57,10 +60,19 @@ bun run test:fuzz
 zig build fuzz
 go test ./src -run '^$' -fuzz '^FuzzGetChainByID$' -fuzztime 5s -parallel 2
 
-# 4. Formal verification (Lean 4 — 0 sorry, 0 custom axioms)
+# 4. Formal verification (Lean 4: 0 sorry, 0 custom axioms; SMT: source-pinned, fail-closed)
 cd formal && lake build && cd ..
+python3 verify/smt/run_smt_suite.py --check
+python3 verify/smt/run_smt_suite.py --self-test
 
-# 5. Benchmarks
+# 5. Differential oracle (Lean model vs TypeScript vs Zig vs Go; needs step 4's lake build)
+bun run test:differential
+
+# 6. Safety audit (SAFETY.md must match the sources with zero drift)
+python3 scripts/check-safety-audit.py --self-test
+python3 scripts/check-safety-audit.py --stats
+
+# 7. Benchmarks (each starts with a zero-tolerance parity gate)
 bun run bench
 zig build bench
 go test ./src -run '^$' -bench '^BenchmarkLookup$' -benchtime 200ms
@@ -70,5 +82,8 @@ go test ./src -run '^$' -bench '^BenchmarkLookup$' -benchtime 200ms
 
 - Format all Markdown, JSON, YAML, and TypeScript files via Prettier (`bunx prettier --write ...`) so `bun run lint` passes cleanly.
 - Format all Zig files via `zig fmt` and all Go files via `gofmt`.
-- Never weaken formal proofs with `sorry` or custom `axiom` declarations.
+- Never weaken formal proofs with `sorry`, `admit`, `native_decide`, or custom `axiom` declarations.
+- **SMT pins**: a change to any lookup emitter in `scripts/generate.ts`, to the generated lookup functions, or to the validators in `scripts/chainlist.ts` fails `verify/smt/run_smt_suite.py` until you re-review the SMT model of that function and run `python3 verify/smt/run_smt_suite.py --update-pins` (which also rewrites `verify/smt/proofs/`). A snapshot refresh alone does not move a pin; the registry-instance proofs are regenerated from `src/chains.*` on every run.
+- **Safety audit**: a change that adds or removes a network, filesystem, subprocess, parsing, cast, index, or `throw` operation in a production file fails `scripts/check-safety-audit.py` until the matching row in `SAFETY.md` is updated. Run `python3 scripts/check-safety-audit.py --emit-table` for the current rows. New production files go in `SCAN_FILES` or `EXCLUDED_FILES` in the linter.
+- **Uphill**: `uphill` scores the metrics in `.agents/uphill/uphill.yaml` against `.agents/uphill/uphill.baseline.yaml`; `uphill --update` accepts new baselines and `uphill rules --write` regenerates `.agents/uphill/rules.md`.
 - Preserve `.smithers/workflows/*` and `.smithers/factory.json` integrity.

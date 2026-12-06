@@ -41,3 +41,9 @@ zig-out/
 # Lean 4 / Lake build artifacts
 .lake/
 formal/.lake/
+
+# SMT registry-instance proofs (regenerated from src/chains.* on every run)
+verify/smt/proofs/registry/
+
+# Python caches
+__pycache__/

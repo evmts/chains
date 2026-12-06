@@ -196,17 +196,23 @@ export function readRegistryEntry(source: string, file: string): unknown {
   return literalValue(declaration.initializer);
 }
 
+// Unwraps structured `{ url }` RPC entries and drops every RPC URL that carries a
+// `${...}` API-key placeholder. An entry that is neither a string nor an object
+// throws here; a non-string `url` is kept so `validateChain` rejects it instead of
+// this filter hiding it.
+function sanitizeRpcs(rpcs: unknown[]): unknown[] {
+  return rpcs
+    .map((rpc: unknown) => (typeof rpc === "string" ? rpc : record(rpc).url))
+    .filter((rpc) => typeof rpc !== "string" || !rpc.includes("${"));
+}
+
 export function normalizeRegistryEntry(
   value: unknown,
   file: string,
 ): ChainData {
   const data = record(value);
   if (data.chain === undefined) data.chain = data.shortName;
-  if (Array.isArray(data.rpc)) {
-    data.rpc = data.rpc.map((rpc: unknown) =>
-      typeof rpc === "string" ? rpc : record(rpc).url,
-    );
-  }
+  if (Array.isArray(data.rpc)) data.rpc = sanitizeRpcs(data.rpc);
   const chain = validateChain(data);
   if (file !== `chainid-${chain.chainId}.js`)
     throw new Error(`Chain ID does not match ${file}`);
@@ -219,15 +225,21 @@ export function normalizeEthereumListsEntry(
 ): ChainData {
   const data = record(value);
   if (data.chain === undefined) data.chain = data.shortName;
-  if (Array.isArray(data.rpc)) {
-    data.rpc = data.rpc
-      .map((rpc: unknown) => (typeof rpc === "string" ? rpc : record(rpc).url))
-      .filter(
-        (rpc): rpc is string => typeof rpc !== "string" || !rpc.includes("${"),
-      );
-  }
+  if (Array.isArray(data.rpc)) data.rpc = sanitizeRpcs(data.rpc);
   const chain = validateChain(data);
   if (file !== `eip155-${chain.chainId}.json`)
     throw new Error(`Chain ID does not match ${file}`);
   return chain;
+}
+
+// Generation-time guard: no layer, including hand-edited compatibility records,
+// may hand a `${...}` template RPC to the code generators.
+export function assertNoTemplateRpcs(chains: readonly ChainData[]): void {
+  for (const chain of chains) {
+    const template = chain.rpc.find((rpc) => rpc.includes("${"));
+    if (template !== undefined)
+      throw new Error(
+        `Template RPC ${template} in chain ${chain.chainId}; strip it from the snapshot`,
+      );
+  }
 }

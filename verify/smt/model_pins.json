@@ -1,0 +1,17 @@
+{
+  "scripts/chainlist.ts::assertUint": "2fac8f9b7473db83",
+  "scripts/chainlist.ts::normalizeEthereumListsEntry": "543a993bd14919c1",
+  "scripts/chainlist.ts::parseSnapshot": "19ba237d93ab5944",
+  "scripts/chainlist.ts::validateChain": "fc8db9d396e5e954",
+  "scripts/generate.ts::emit:go:GetChainByID": "f74abf0596a65e85",
+  "scripts/generate.ts::emit:ts:getChainById": "a4a6f00da419195f",
+  "scripts/generate.ts::emit:zig:getChainById": "b740b4e35aff3cd4",
+  "scripts/generate.ts::httpRpcs": "9e71f480769a4647",
+  "scripts/generate.ts::merge-and-sort": "85cdcb8d9a622d1b",
+  "src/chains.go::ChainByID": "949c9da5be539e49",
+  "src/chains.go::GetChainByID": "744a68b1bb2d5d8f",
+  "src/chains.js::getChainById": "2514e20c418af673",
+  "src/chains.ts::chainById": "a94b1056d600bdf2",
+  "src/chains.ts::getChainById": "91ddc9ca8d3046a2",
+  "src/chains.zig::getChainById": "6f568474ba7f83b5"
+}

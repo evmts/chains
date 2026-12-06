@@ -1,0 +1,81 @@
+name: Continuous Fuzzing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Nightly deep campaign at 03:00 UTC
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      go_fuzz_seconds:
+        description: Go native fuzzing duration in seconds
+        required: false
+        default: "120"
+      differential_queries:
+        description: Differential oracle query count
+        required: false
+        default: "2000000"
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    name: TypeScript, Zig, Go and Lean differential fuzzing
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # Short on push and pull_request, deep on the nightly schedule and manual runs.
+      FUZZ_ITERATIONS: ${{ github.event_name == 'schedule' && '200000' || github.event_name == 'workflow_dispatch' && '200000' || '20000' }}
+      GO_FUZZ_SECONDS: ${{ inputs.go_fuzz_seconds || (github.event_name == 'schedule' && '300' || '20') }}
+      DIFF_QUERIES: ${{ inputs.differential_queries || (github.event_name == 'schedule' && '2000000' || '200000') }}
+      # A fresh seed per run widens coverage over time; the seed is printed for replay.
+      FUZZ_SEED: ${{ github.run_id }}
+      DIFF_SEED: ${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - name: Install Zig 0.15.2
+        run: |
+          cd "$RUNNER_TEMP"
+          archive=zig-x86_64-linux-0.15.2.tar.xz
+          download() {
+            curl --fail --silent --show-error --location --connect-timeout 10 --max-time 45 \
+              --output "$archive" "$1/$archive" &&
+              printf '%s  %s\n' 02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239 "$archive" | sha256sum --check
+          }
+          download https://zig.mirror.mschae23.de/zig ||
+            download https://zigmirror.hryx.net/zig ||
+            download https://ziglang.org/download/0.15.2
+          tar -xf "$archive"
+          echo "$RUNNER_TEMP/${archive%.tar.xz}" >> "$GITHUB_PATH"
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Install elan and the pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: bun install --frozen-lockfile
+      - name: TypeScript fuzz (lookup, slugs, template RPCs, literal parser)
+        run: bun run test:fuzz
+      - name: Zig corpus fuzz and adversarial u64 probes
+        run: zig build fuzz
+      - name: Go native fuzzing
+        run: go test ./src -run '^$' -fuzz '^FuzzGetChainByID$' -fuzztime "${GO_FUZZ_SECONDS}s" -parallel 2
+      - name: Build the Lean oracle
+        working-directory: formal
+        run: lake build chains_oracle
+      - name: Differential oracle (Lean model vs TypeScript vs Zig vs Go)
+        run: bun run test:differential

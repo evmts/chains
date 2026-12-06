@@ -1,0 +1,688 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "verification",
+      "title": "Verification",
+      "subject": null,
+      "description": "Lean 4 proofs, SMT-LIB2 proofs, and source pins for the registry and lookup invariants.",
+      "score": 98,
+      "rounds": 1,
+      "metrics": [
+        {
+          "name": "lean-no-sorry",
+          "title": "Lean no sorry",
+          "description": "Never commit `sorry`, `admit`, `native_decide`, or `axiom` declarations in formal/**/*.lean; close every proof.",
+          "kind": "check",
+          "unit": null,
+          "value": 1,
+          "item": null,
+          "score": 100,
+          "target": null,
+          "default": null,
+          "note": null,
+          "better": "lower",
+          "weight": 2,
+          "rollup": null,
+          "items": [
+            {
+              "name": "formal/ChainsFormal.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Alias.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Audit.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/BinarySearch.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Lookup.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Merge.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Parity.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Registry.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/TemplateRpc.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/TsGuard.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Witness.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsOracle.lean",
+              "value": true,
+              "target": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "name": "lean-theorems",
+          "title": "Lean theorems",
+          "description": "Add Lean 4 theorems in formal/ChainsFormal/ for registry, lookup, merge, and parity invariants.",
+          "kind": "count",
+          "unit": null,
+          "value": 77,
+          "item": null,
+          "score": 98,
+          "target": 60,
+          "default": 60,
+          "note": null,
+          "better": "higher",
+          "weight": 1,
+          "rollup": "p10",
+          "items": []
+        },
+        {
+          "name": "smt-proofs",
+          "title": "Smt proofs",
+          "description": "Add bit-precise SMT-LIB2 proofs in verify/smt/run_smt_suite.py for generated lookup code and validators.",
+          "kind": "count",
+          "unit": null,
+          "value": 13,
+          "item": null,
+          "score": 92,
+          "target": 12,
+          "default": 12,
+          "note": null,
+          "better": "higher",
+          "weight": 1,
+          "rollup": "p10",
+          "items": []
+        },
+        {
+          "name": "smt-source-pins",
+          "title": "Smt source pins",
+          "description": "Pin every source span an SMT theorem models in verify/smt/model_pins.json so drift fails CI.",
+          "kind": "count",
+          "unit": null,
+          "value": 15,
+          "item": null,
+          "score": 95,
+          "target": 12,
+          "default": 12,
+          "note": null,
+          "better": "higher",
+          "weight": 1,
+          "rollup": "p10",
+          "items": []
+        },
+        {
+          "name": "smt-pin-drift",
+          "title": "Smt pin drift",
+          "description": "Keep verify/smt/model_pins.json and verify/smt/proofs/ in sync with the sources; re-review the model, then run --update-pins.",
+          "kind": "check",
+          "unit": null,
+          "value": 1,
+          "item": null,
+          "score": 100,
+          "target": null,
+          "default": null,
+          "note": null,
+          "better": "lower",
+          "weight": 2,
+          "rollup": null,
+          "items": [
+            {
+              "name": "verify/smt/model_pins.json",
+              "value": true,
+              "target": null,
+              "note": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "safety",
+      "title": "Safety Audit",
+      "subject": null,
+      "description": "SAFETY.md coverage of every network, filesystem, subprocess, parsing, cast, and mutable-export boundary.",
+      "score": 99,
+      "rounds": 1,
+      "metrics": [
+        {
+          "name": "safety-audit-drift",
+          "title": "Safety audit drift",
+          "description": "Keep SAFETY.md in exact sync with the sources; every new boundary needs a registry row with evidence and an argument.",
+          "kind": "check",
+          "unit": null,
+          "value": 1,
+          "item": null,
+          "score": 100,
+          "target": null,
+          "default": null,
+          "note": null,
+          "better": "lower",
+          "weight": 2,
+          "rollup": null,
+          "items": [
+            {
+              "name": "SAFETY.md",
+              "value": true,
+              "target": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "name": "safety-evidence-coverage",
+          "title": "Safety evidence coverage",
+          "description": "Back every audited scope in SAFETY.md with a [FV], [FUZZ], or [TEST] artifact instead of an argument alone.",
+          "kind": "count",
+          "unit": null,
+          "value": 100,
+          "item": null,
+          "score": 94,
+          "target": 90,
+          "default": 90,
+          "note": null,
+          "better": "higher",
+          "weight": 1,
+          "rollup": "p10",
+          "items": []
+        },
+        {
+          "name": "no-template-rpcs",
+          "title": "No template rpcs",
+          "description": "Never let a `${...}` template RPC URL into data/*.json; strip it during snapshot ingestion.",
+          "kind": "check",
+          "unit": null,
+          "value": 1,
+          "item": null,
+          "score": 100,
+          "target": null,
+          "default": null,
+          "note": null,
+          "better": "lower",
+          "weight": 2,
+          "rollup": null,
+          "items": [
+            {
+              "name": "data/chainlist.json",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "data/compatibility.json",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "data/ethereum-lists.json",
+              "value": true,
+              "target": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "name": "no-dynamic-code",
+          "title": "No dynamic code",
+          "description": "Never use eval, new Function, or dynamic import() in index.ts or scripts/*.ts; parse upstream data as literals.",
+          "kind": "check",
+          "unit": null,
+          "value": 1,
+          "item": null,
+          "score": 100,
+          "target": null,
+          "default": null,
+          "note": null,
+          "better": "lower",
+          "weight": 2,
+          "rollup": null,
+          "items": [
+            {
+              "name": "index.ts",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "scripts/chainlist.ts",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "scripts/generate.ts",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "scripts/update-chainlist.ts",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "scripts/update-ethereum-lists.ts",
+              "value": true,
+              "target": null,
+              "note": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "testing",
+      "title": "Testing & Fuzzing",
+      "subject": null,
+      "description": "Test, fuzz, and benchmark coverage across TypeScript, Zig, and Go.",
+      "score": 95,
+      "rounds": 1,
+      "metrics": [
+        {
+          "name": "ts-tests",
+          "title": "Ts tests",
+          "description": "Add focused bun tests under tests/ for every validator, normalizer, and lookup behavior.",
+          "kind": "count",
+          "unit": null,
+          "value": 14,
+          "item": null,
+          "score": 90,
+          "target": 14,
+          "default": 14,
+          "note": null,
+          "better": "higher",
+          "weight": 1,
+          "rollup": "p10",
+          "items": []
+        },
+        {
+          "name": "fuzz-targets",
+          "title": "Fuzz targets",
+          "description": "Add fuzz targets for new parsing or lookup code in tests/fuzz.test.ts, src/fuzz.zig, src/chains_test.go, or tests/differential.ts.",
+          "kind": "count",
+          "unit": null,
+          "value": 8,
+          "item": null,
+          "score": 90,
+          "target": 8,
+          "default": 8,
+          "note": null,
+          "better": "higher",
+          "weight": 1,
+          "rollup": "p10",
+          "items": []
+        },
+        {
+          "name": "bench-parity-gate",
+          "title": "Bench parity gate",
+          "description": "Keep a zero-tolerance parity gate in every lookup benchmark (bench/run.ts, src/bench.zig, src/chains_test.go).",
+          "kind": "check",
+          "unit": null,
+          "value": 1,
+          "item": null,
+          "score": 100,
+          "target": null,
+          "default": null,
+          "note": null,
+          "better": "lower",
+          "weight": 2,
+          "rollup": null,
+          "items": [
+            {
+              "name": "bench/run.ts",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "src/bench.zig",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "src/chains_test.go",
+              "value": true,
+              "target": null,
+              "note": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "footprint",
+      "title": "Footprint",
+      "subject": null,
+      "description": "Size of hand-written sources, so the generator and validators stay reviewable.",
+      "score": 99,
+      "rounds": 1,
+      "metrics": [
+        {
+          "name": "file-lines",
+          "title": "File lines",
+          "description": "Keep hand-written sources focused; split a script that grows past 700 lines.",
+          "kind": "count",
+          "unit": null,
+          "value": 391,
+          "item": "bench/run.ts",
+          "score": 99,
+          "target": 700,
+          "default": 700,
+          "note": null,
+          "better": "lower",
+          "weight": 1,
+          "rollup": "p90",
+          "items": [
+            {
+              "name": "verify/smt/run_smt_suite.py",
+              "value": 1044,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "scripts/check-safety-audit.py",
+              "value": 733,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "scripts/generate.ts",
+              "value": 589,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "bench/run.ts",
+              "value": 391,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "tests/fuzz.test.ts",
+              "value": 273,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "tests/differential.ts",
+              "value": 263,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "scripts/chainlist.ts",
+              "value": 246,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Merge.lean",
+              "value": 239,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/BinarySearch.lean",
+              "value": 218,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "tests/unit.test.ts",
+              "value": 205,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "build.zig",
+              "value": 192,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Registry.lean",
+              "value": 141,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Lookup.lean",
+              "value": 140,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Parity.lean",
+              "value": 140,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "src/chains_test.go",
+              "value": 140,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "src/fuzz.zig",
+              "value": 124,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Witness.lean",
+              "value": 122,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/TemplateRpc.lean",
+              "value": 111,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "src/bench.zig",
+              "value": 97,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsOracle.lean",
+              "value": 95,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/TsGuard.lean",
+              "value": 88,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Audit.lean",
+              "value": 83,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "src/root.zig",
+              "value": 80,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "tests/e2e.ts",
+              "value": 75,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "scripts/update-ethereum-lists.ts",
+              "value": 73,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "tests/property.test.ts",
+              "value": 69,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "cmd/chains-lookup/main.go",
+              "value": 68,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "scripts/update-chainlist.ts",
+              "value": 66,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "src/lookup_cli.zig",
+              "value": 42,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal/Alias.lean",
+              "value": 33,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "formal/ChainsFormal.lean",
+              "value": 31,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "tests/bench.ts",
+              "value": 25,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "src/main.zig",
+              "value": 16,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "index.ts",
+              "value": 2,
+              "target": null,
+              "note": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "documentation",
+      "title": "Documentation",
+      "subject": null,
+      "description": "Link integrity of root Markdown files and docs/.",
+      "score": 100,
+      "rounds": 1,
+      "metrics": [
+        {
+          "name": "broken-links",
+          "title": "Broken links",
+          "description": "Fix broken relative links in root Markdown files and docs/**/*.md.",
+          "kind": "check",
+          "unit": null,
+          "value": 1,
+          "item": null,
+          "score": 100,
+          "target": null,
+          "default": null,
+          "note": null,
+          "better": "lower",
+          "weight": 2,
+          "rollup": null,
+          "items": [
+            {
+              "name": "AGENTS.md",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "CLAUDE.md",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "README.md",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "SAFETY.md",
+              "value": true,
+              "target": null,
+              "note": null
+            },
+            {
+              "name": "docs/architecture.md",
+              "value": true,
+              "target": null,
+              "note": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "opportunities": [],
+  "changes": [],
+  "comparison": null
+}

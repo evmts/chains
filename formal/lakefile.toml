@@ -1,7 +1,11 @@
 name = "chains_formal"
-version = "0.1.0"
-defaultTargets = ["ChainsFormal"]
+version = "0.2.0"
+defaultTargets = ["ChainsFormal", "chains_oracle"]
 moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "ChainsFormal"
+
+[[lean_exe]]
+name = "chains_oracle"
+root = "ChainsOracle"

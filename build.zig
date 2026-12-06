@@ -153,6 +153,18 @@ pub fn build(b: *std.Build) void {
     fuzz_step.dependOn(&run_fuzz_tests.step);
     fuzz_step.dependOn(&b.addRunArtifact(fuzz_exe).step);
 
+    // Query driver for the cross-language differential oracle (tests/differential.ts).
+    const lookup_exe = b.addExecutable(.{
+        .name = "chains-lookup",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/lookup_cli.zig"),
+            .target = target,
+            .optimize = .ReleaseSafe,
+            .imports = &.{.{ .name = "chains", .module = mod }},
+        }),
+    });
+    b.installArtifact(lookup_exe);
+
     const bench = b.addExecutable(.{
         .name = "chains-bench",
         .root_module = b.createModule(.{
