@@ -31,13 +31,15 @@
     "update-ethereum-lists": "bun scripts/update-ethereum-lists.ts",
     "generate": "bun scripts/generate.ts",
     "check:generated": "bun run generate --check",
-    "lint": "prettier --check README.md CLAUDE.md index.ts package.json \"tsconfig*.json\" .github/workflows scripts tests",
+    "lint": "prettier --check README.md AGENTS.md CLAUDE.md docs index.ts package.json \"tsconfig*.json\" .github/workflows scripts tests bench",
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",
     "test": "bun test tests/unit.test.ts",
     "test:property": "bun test tests/property.test.ts",
+    "test:fuzz": "bun test tests/fuzz.test.ts",
     "test:e2e": "bun tests/e2e.ts",
-    "bench": "bun tests/bench.ts"
+    "bench": "bun bench/run.ts",
+    "formal": "cd formal && lake build"
   },
   "devDependencies": {
     "@types/bun": "1.3.1",

@@ -1,0 +1,7 @@
+name = "chains_formal"
+version = "0.1.0"
+defaultTargets = ["ChainsFormal"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "ChainsFormal"

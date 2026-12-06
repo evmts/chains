@@ -1,6 +1,12 @@
 # chains
 
+[![CI](https://github.com/evmts/chains/actions/workflows/ci.yml/badge.svg)](https://github.com/evmts/chains/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Formal Verification: Lean 4](<https://img.shields.io/badge/Formal-Lean%204%20(0%20sorry)-brightgreen.svg>)](formal/ChainsFormal.lean)
+
 Chain IDs, RPC URLs, native currencies and explorers from [ethereum-lists/chains](https://github.com/ethereum-lists/chains) overlaid with the [DefiLlama Chainlist additional registry](https://github.com/DefiLlama/chainlist/tree/main/constants/additionalChainRegistry), available as TypeScript, Zig and Go constants. Lookups use local data and do not contact RPC endpoints.
+
+See [docs/architecture.md](docs/architecture.md) for the data pipeline, merge precedence, backwards-compatibility aliases, and lookup guarantees, and [AGENTS.md](AGENTS.md) for maintainer/agent conventions.
 
 ## TypeScript and JavaScript
 
@@ -92,17 +98,33 @@ go vet ./...
 ```sh
 bun run test
 bun run test:property
+bun run test:fuzz
 zig build test
+zig build fuzz
 go test ./...
 go test ./src -run '^$' -fuzz '^FuzzGetChainByID$' -fuzztime 5s -parallel 2
 bun run test:e2e # Installs and typechecks the packed npm package in a fresh project.
 zig build run    # Runs the Zig example against the public module.
-bun run bench
-zig build bench
+```
+
+### Formal Verification (Lean 4)
+
+[`formal/ChainsFormal.lean`](formal/ChainsFormal.lean) mechanically proves chain-ID uniqueness, lookup bijection, exact Go/Zig half-open binary-search soundness and completeness, `${...}` template-RPC rejection soundness, overlay merge strict ordering, and compatibility alias resolution soundness (0 `sorry`, 0 custom axioms, `-DwarningAsError=true`):
+
+```sh
+cd formal && lake build
+```
+
+### Benchmarks
+
+```sh
+bun run bench        # TS O(1) lookup across all 3,262 chains (hit/miss/alias, p50/p95/p99, ops/sec)
+bun run bench -- --smoke
+zig build bench      # Zig O(log n) binary search benchmark
 go test ./src -run '^$' -bench '^BenchmarkLookup$' -benchtime 200ms
 ```
 
-The benchmarks exercise successful and unsuccessful lookups. CI checks their results and reports timings without machine-specific thresholds.
+The benchmarks exercise successful, unsuccessful, and compatibility-alias lookups with warmup and percentile latency reporting. CI checks their results and reports timings without machine-specific thresholds.
 
 ### Refresh the snapshots
 

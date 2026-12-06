@@ -37,3 +37,7 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 zig-cache/
 zig-out/
 .zig-cache/
+
+# Lean 4 / Lake build artifacts
+.lake/
+formal/.lake/
