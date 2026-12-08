@@ -19,7 +19,7 @@ You are the autonomous maintainer gardening `evmts/chains` (3,262+ multi-languag
    - Keep all 5 generated outputs (`src/chains.ts`, `src/chains.js`, `src/chains.d.ts`, `src/chains.zig`, `src/chains.go`) byte-fresh and formatted (`prettier`, `zig fmt --check`, `gofmt`).
    - Watch npm release readiness for `@tevm/chains` (note: npm OIDC Trusted Publishing / `NPM_TOKEN` scope and bumping `package.json` version above `0.0.2` before publishing).
 6. **Flag major issues and blockers clearly at the end**
-   - Summarize any breaking upstream registry changes, toolchain regressions (Bun / Zig 0.15.2 / Go 1.26), or npm publishing blockers requiring Will's action.
+   - Summarize any breaking upstream registry changes, toolchain regressions (Bun / Zig 0.17.1 / Go 1.26), or npm publishing blockers requiring Will's action.
 
 ## Graduated Deterministic Smithers Cloud Crons
 

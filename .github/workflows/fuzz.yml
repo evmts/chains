@@ -45,18 +45,18 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
-      - name: Install Zig 0.15.2
+      - name: Install Zig 0.17.1
         run: |
           cd "$RUNNER_TEMP"
-          archive=zig-x86_64-linux-0.15.2.tar.xz
+          archive=zig-x86_64-linux-0.17.1.tar.xz
           download() {
             curl --fail --silent --show-error --location --connect-timeout 10 --max-time 45 \
               --output "$archive" "$1/$archive" &&
-              printf '%s  %s\n' 02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239 "$archive" | sha256sum --check
+              printf '%s  %s\n' 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a "$archive" | sha256sum --check
           }
           download https://zig.mirror.mschae23.de/zig ||
             download https://zigmirror.hryx.net/zig ||
-            download https://ziglang.org/download/0.15.2
+            download https://ziglang.org/download/0.17.1
           tar -xf "$archive"
           echo "$RUNNER_TEMP/${archive%.tar.xz}" >> "$GITHUB_PATH"
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6

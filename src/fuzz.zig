@@ -24,14 +24,9 @@ fn verifyLookupAndInvariants(chain_id: u64) !void {
     }
 }
 
-fn fuzzOne(_: void, input: []const u8) anyerror!void {
-    if (input.len == 0) {
-        try verifyLookupAndInvariants(0);
-        return;
-    }
-    var bytes: [8]u8 = .{0} ** 8;
-    const count = @min(input.len, bytes.len);
-    @memcpy(bytes[0..count], input[0..count]);
+fn fuzzOne(_: void, smith: *std.testing.Smith) anyerror!void {
+    var bytes: [8]u8 = undefined;
+    smith.bytes(&bytes);
     const id = std.mem.readInt(u64, &bytes, .little);
     try verifyLookupAndInvariants(id);
     if (id > 0) try verifyLookupAndInvariants(id - 1);
@@ -52,12 +47,12 @@ test "fuzz getChainById parity with linear scan across corpus and arbitrary u64 
             &std.mem.toBytes(chains.chains.CHAIN_ID_ARB1_42161),
             &std.mem.toBytes(chains.chains.CHAIN_ID_ZERO_INTEROP_33002),
             &std.mem.toBytes(chains.chains.CHAIN_ID_CROSS_612055),
-            &std.mem.toBytes(std.math.maxInt(u64)),
+            &std.mem.toBytes(@as(u64, std.math.maxInt(u64))),
         },
     });
 }
 
-pub fn main() !void {
+pub fn main(init: std.process.Init) !void {
     const iterations: usize = 25_000;
     var prng = std.Random.DefaultPrng.init(0x2026_0405_cafe_babe);
     const random = prng.random();
@@ -113,7 +108,7 @@ pub fn main() !void {
     }
 
     var buf: [256]u8 = undefined;
-    var stdout_writer = std.fs.File.stdout().writer(&buf);
+    var stdout_writer = std.Io.File.stdout().writer(init.io, &buf);
     const stdout = &stdout_writer.interface;
     try stdout.print(
         "zig fuzz passed: {d} adversarial probes + {d} exhaustive registry checks (hits={d}, misses={d})\n",

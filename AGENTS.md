@@ -25,7 +25,7 @@ See [docs/architecture.md](docs/architecture.md) for the complete dataflow, merg
 ## Toolchains
 
 - **Bun**: `1.4.1` (all TS scripts, tests, fuzzing, benchmarks, formatting).
-- **Zig**: `0.15.2` (`zig fmt`, `zig build`, `zig build test`, `zig build fuzz`, `zig build bench`).
+- **Zig**: `0.17.1` (`zig fmt`, `zig build`, `zig build test`, `zig build fuzz`, `zig build bench`).
 - **Go**: `1.23.4+` (`gofmt`, `go vet`, `go test`, Go native fuzzing & benchmarks).
 - **Lean 4**: `leanprover/lean4:v4.35.0` (`formal/` proofs and the `chains_oracle` executable, `-DwarningAsError=true`, zero `sorry`, zero custom axioms, enforced at build time by `formal/ChainsFormal/Audit.lean`).
 - **Z3** and **Python 3** (standard library only): `verify/smt/run_smt_suite.py` and `scripts/check-safety-audit.py`.

@@ -30,10 +30,11 @@ fn parityGate() !usize {
     return checked;
 }
 
-fn runBatch(comptime kind: Lookup) !u64 {
+fn runBatch(io: std.Io, comptime kind: Lookup) !u64 {
     const count = chains.all_chains.len * passes_per_batch;
     var found: usize = 0;
-    var timer = try std.time.Timer.start();
+    const clock: std.Io.Clock = .awake;
+    const start = clock.now(io);
     for (0..count) |index| {
         const id = switch (kind) {
             .hit => chains.all_chains[index % chains.all_chains.len].chain_id,
@@ -43,10 +44,10 @@ fn runBatch(comptime kind: Lookup) !u64 {
         std.mem.doNotOptimizeAway(exists);
         found += @intFromBool(exists);
     }
-    const elapsed = timer.read();
+    const elapsed = start.durationTo(clock.now(io)).toNanoseconds();
     const expected = if (kind == .hit) count else 0;
     if (found != expected) return error.UnexpectedLookupResult;
-    return elapsed;
+    return @intCast(elapsed);
 }
 
 fn percentile(sorted: []const u64, p: usize) u64 {
@@ -71,24 +72,24 @@ fn report(comptime kind: Lookup, samples: []u64) void {
     });
 }
 
-pub fn main() !void {
+pub fn main(init: std.process.Init) !void {
     const checked = try parityGate();
     std.debug.print("parity gate: {d} lookups against a linear scan, 0 divergences\n", .{checked});
 
     for (0..warmup_batches) |_| {
-        _ = try runBatch(.hit);
-        _ = try runBatch(.miss);
+        _ = try runBatch(init.io, .hit);
+        _ = try runBatch(init.io, .miss);
     }
     // Interleave the workloads batch by batch so machine drift affects both equally.
     var hit_samples: [sample_batches]u64 = undefined;
     var miss_samples: [sample_batches]u64 = undefined;
     for (0..sample_batches) |batch| {
         if (batch % 2 == 0) {
-            hit_samples[batch] = try runBatch(.hit);
-            miss_samples[batch] = try runBatch(.miss);
+            hit_samples[batch] = try runBatch(init.io, .hit);
+            miss_samples[batch] = try runBatch(init.io, .miss);
         } else {
-            miss_samples[batch] = try runBatch(.miss);
-            hit_samples[batch] = try runBatch(.hit);
+            miss_samples[batch] = try runBatch(init.io, .miss);
+            hit_samples[batch] = try runBatch(init.io, .hit);
         }
     }
     report(.hit, &hit_samples);

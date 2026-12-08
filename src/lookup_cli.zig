@@ -11,17 +11,15 @@
 const std = @import("std");
 const chains = @import("chains");
 
-pub fn main() !void {
-    var arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
-    defer arena.deinit();
-    const allocator = arena.allocator();
-
-    const args = try std.process.argsAlloc(allocator);
+pub fn main(init: std.process.Init) !void {
+    const io = init.io;
+    const allocator = init.arena.allocator();
+    const args = try init.minimal.args.toSlice(allocator);
     if (args.len != 2) return error.Usage;
-    const queries = try std.fs.cwd().readFileAlloc(allocator, args[1], 256 << 20);
+    const queries = try std.Io.Dir.cwd().readFileAlloc(io, args[1], allocator, .limited(256 << 20));
 
     var buf: [1 << 16]u8 = undefined;
-    var stdout_writer = std.fs.File.stdout().writer(&buf);
+    var stdout_writer = std.Io.File.stdout().writer(io, &buf);
     const stdout = &stdout_writer.interface;
     try stdout.print("#registry\t{d}\n", .{chains.all_chains.len});
 

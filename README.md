@@ -38,7 +38,7 @@ console.log(allChains.length);
 
 ## Zig
 
-Use Zig 0.15.1 or 0.15.2. From a Zig project, fetch a pinned commit from this repository:
+Use Zig 0.17.1. From a Zig project, fetch a pinned commit from this repository:
 
 ```sh
 zig fetch --save=chains https://github.com/evmts/chains/archive/<commit-sha>.tar.gz
@@ -96,7 +96,7 @@ TypeScript preserves upstream metadata and all non-template RPC URL schemes. Zig
 
 ## Development
 
-Install Bun 1.4.1, Zig 0.15.2 and Go 1.23.4. CI uses these versions. The formal checks also need Lean 4.35.0 (through `elan`), Z3 and Python 3. The checked-in snapshots make ordinary builds and generation independent of the upstream repositories.
+Install Bun 1.4.1, Zig 0.17.1 and Go 1.23.4. CI uses these versions. The formal checks also need Lean 4.35.0 (through `elan`), Z3 and Python 3. The checked-in snapshots make ordinary builds and generation independent of the upstream repositories.
 
 ```sh
 bun install --frozen-lockfile

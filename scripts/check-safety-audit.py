@@ -111,7 +111,7 @@ PATTERNS: dict[str, list[tuple[str, str]]] = {
         ("export-mutable", r"^export const (?:allChains|chainById)\b"),
     ],
     "zig": [
-        ("alloc", r"\.alloc\(|\bargsAlloc\(|\breadFileAlloc\(|\bArenaAllocator\.init\(|\.create\(|\.dupe\("),
+        ("alloc", r"\.alloc\(|\bargsAlloc\(|\bargs\.toSlice\(|\breadFileAlloc\(|\bArenaAllocator\.init\(|\.create\(|\.dupe\("),
         ("free", r"\.deinit\(|\.free\(|\.destroy\("),
         ("cast", r"@(?:intCast|ptrCast|truncate|bitCast|alignCast|constCast|intFromPtr|ptrFromInt)\("),
         ("memcpy", r"@mem(?:cpy|set)\("),
@@ -119,7 +119,7 @@ PATTERNS: dict[str, list[tuple[str, str]]] = {
         ("unwrap", r"\.\?"),
         ("index", COLLECTIONS + r"\["),
         ("fs-read", r"\breadFileAlloc\("),
-        ("argv", r"\bargsAlloc\("),
+        ("argv", r"\bargsAlloc\(|\bargs\.toSlice\("),
         ("parse", r"\bparseInt\("),
         ("io", r"\bstd\.debug\.print\(|\bstdout\(\)"),
     ],
