@@ -50,6 +50,7 @@ go build ./...
 # 2. Unit, property, and e2e tests
 bun run test
 bun run test:property
+bun run test:skill
 bun run test:e2e
 zig build test
 zig build run
@@ -86,4 +87,5 @@ go test ./src -run '^$' -bench '^BenchmarkLookup$' -benchtime 200ms
 - **SMT pins**: a change to any lookup emitter in `scripts/generate.ts`, to the generated lookup functions, or to the validators in `scripts/chainlist.ts` fails `verify/smt/run_smt_suite.py` until you re-review the SMT model of that function and run `python3 verify/smt/run_smt_suite.py --update-pins` (which also rewrites `verify/smt/proofs/`). A snapshot refresh alone does not move a pin; the registry-instance proofs are regenerated from `src/chains.*` on every run.
 - **Safety audit**: a change that adds or removes a network, filesystem, subprocess, parsing, cast, index, or `throw` operation in a production file fails `scripts/check-safety-audit.py` until the matching row in `SAFETY.md` is updated. Run `python3 scripts/check-safety-audit.py --emit-table` for the current rows. New production files go in `SCAN_FILES` or `EXCLUDED_FILES` in the linter.
 - **Uphill**: `uphill` scores the metrics in `.agents/uphill/uphill.yaml` against `.agents/uphill/uphill.baseline.yaml`; `uphill --update` accepts new baselines and `uphill rules --write` regenerates `.agents/uphill/rules.md`.
+- **Agent skill**: `skills/tevm-chains/SKILL.md` is the public skill that `npx skills add evmts/chains` installs and the npm package ships. `bun run test:skill` runs its TypeScript examples against the exported entry point and checks every constant it names in `src/chains.ts`, `src/chains.zig` and `src/chains.go`. Update the skill when a lookup entry point, a naming rule or a language difference changes.
 - Preserve `.smithers/workflows/*` and `.smithers/factory.json` integrity.

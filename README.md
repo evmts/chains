@@ -12,8 +12,10 @@ See [docs/architecture.md](docs/architecture.md) for the data pipeline, merge pr
 ## TypeScript and JavaScript
 
 ```sh
-bun add @tevm/chains
+bun add github:evmts/chains
 ```
+
+The npm `latest` tag is still `0.0.1`. It has 163 chains and no constant for Ethereum or Base, so the example below fails against `bun add @tevm/chains` until [the next release is published](https://github.com/evmts/chains/issues/1). Check with `npm view @tevm/chains version`.
 
 ```ts
 import {
@@ -74,6 +76,18 @@ flare := chains.GetChainByID(chains.ChainIDFLR14)
 
 `GetChainByID` uses `O(log n)` binary search and returns `nil` for an unknown ID. `AllChains` is the ordered registry and `ChainByID` is its ID index.
 
+## Coding agents
+
+[skills/tevm-chains/SKILL.md](skills/tevm-chains/SKILL.md) is an agent skill. It teaches a coding agent to look chains up in this package instead of writing chain IDs, RPC URLs and explorer URLs from memory. It covers the lookup functions, how constants are named in each language, and where TypeScript, Zig and Go differ.
+
+```sh
+npx skills add evmts/chains --skill tevm-chains
+```
+
+The npm package lists the file in `files`, so a release that includes it installs it at `node_modules/@tevm/chains/skills/tevm-chains/SKILL.md`. `bun run test:skill` runs every TypeScript example in the skill and checks each constant it names against the generated TypeScript, Zig and Go sources.
+
+This project has no MCP server. A lookup is one local function call with no network access, and a server would add a process and tool schemas to do the same thing.
+
 ## Data sources and compatibility
 
 [data/ethereum-lists.json](data/ethereum-lists.json) records the pinned `ethereum-lists/chains` commit and base registry snapshot (with `${...}` API-key template RPC URLs stripped). [data/chainlist.json](data/chainlist.json) records the pinned DefiLlama Chainlist commit and additional registry snapshot, which overlays `ethereum-lists/chains` on shared chain IDs (such as HyperEVM `999`, Monad `143`, and MegaETH `4326`). [data/compatibility.json](data/compatibility.json) retains records removed since the first release and aliases for renamed constants. Upstream licenses are included in [LICENSE.ethereum-lists](LICENSE.ethereum-lists) and [LICENSE.chainlist](LICENSE.chainlist); this repository is licensed under [LICENSE](LICENSE).
@@ -100,6 +114,7 @@ go vet ./...
 bun run test
 bun run test:property
 bun run test:fuzz
+bun run test:skill # Runs the examples in skills/tevm-chains/SKILL.md.
 zig build test
 zig build fuzz
 go test ./...

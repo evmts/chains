@@ -66,6 +66,7 @@ jobs:
           bun run test
           bun run test:property
           bun run test:fuzz
+          bun run test:skill
           zig build test
           zig build fuzz
           go test ./...
