@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, setDefaultTimeout, test } from "bun:test";
 import { allChains, chainById, getChainById } from "../index";
 import {
   normalizeEthereumListsEntry,
@@ -9,6 +9,12 @@ import {
 
 const SEED = Number(process.env.FUZZ_SEED ?? "20260405") >>> 0;
 const ITERATIONS = Number(process.env.FUZZ_ITERATIONS ?? "2000");
+
+// Nightly campaigns use 200,000 iterations. Allow 250 ms per thousand,
+// retaining Bun's five-second smoke budget and a two-minute upper bound.
+setDefaultTimeout(
+  Math.min(120_000, Math.max(5_000, Math.ceil(ITERATIONS / 4))),
+);
 
 function makePrng(initialSeed: number) {
   let state = initialSeed >>> 0 || 0x9e3779b9;
