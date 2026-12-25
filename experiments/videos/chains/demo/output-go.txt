@@ -1,0 +1,3 @@
+Monad MON
+https://rpc.monad.xyz
+3262 true

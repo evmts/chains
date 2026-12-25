@@ -1,0 +1,68 @@
+WEBVTT
+
+NOTE @tevm/chains: how getChainById(143) gets its answer
+
+1
+00:00:00.300 --> 00:00:04.600
+Three data files are merged by a generator into source for each language.
+
+2
+00:00:04.800 --> 00:00:09.600
+At run time, a lookup only reads the generated constants.
+
+3
+00:00:10.300 --> 00:00:14.600
+Follow chain 143, Monad. Both upstream registries have a record for it.
+
+4
+00:00:14.800 --> 00:00:18.600
+The two records differ, so the generator has to pick one.
+
+5
+00:00:19.300 --> 00:00:25.000
+It writes each layer into one Map keyed by chain ID. Chainlist goes last and replaces the
+record.
+
+6
+00:00:25.200 --> 00:00:29.600
+Then it sorts by ID. The Go and Zig lookups depend on that order.
+
+7
+00:00:30.300 --> 00:00:34.600
+The winning short name and the chain ID together form the name.
+
+8
+00:00:34.800 --> 00:00:38.600
+The generator writes that name out as a TypeScript constant.
+
+9
+00:00:39.300 --> 00:00:44.200
+In TypeScript, the guard rejects anything that is not a positive safe integer.
+
+10
+00:00:44.400 --> 00:00:48.600
+143 passes, and one read of chainById returns the record.
+
+11
+00:00:49.300 --> 00:00:54.800
+Go searches the sorted array instead, narrowing the window at each probe.
+
+12
+00:00:55.000 --> 00:01:01.600
+Chain 143 is matched on probe 11, at index 142.
+
+13
+00:01:02.300 --> 00:01:06.800
+Repeating that search for every ID shows how the cost is spread.
+
+14
+00:01:07.000 --> 00:01:11.600
+The mean is 10.75 probes and none needs more than 12.
+
+15
+00:01:12.300 --> 00:01:16.600
+Both lookups give the same answer for chain 143.
+
+16
+00:01:16.800 --> 00:01:21.700
+The benchmark's parity check also ran here and found no differences.
