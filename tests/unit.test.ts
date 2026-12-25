@@ -8,6 +8,8 @@ import {
   readRegistryEntry,
   validateChain,
 } from "../scripts/chainlist";
+// `bun run test` and CI run this file only, so the refresh command tests load here.
+import "./update-snapshots.test";
 
 const revision = "0".repeat(40);
 
