@@ -134,9 +134,22 @@ pub fn build(b: *std.Build) void {
     });
     const run_fuzz_tests = b.addRunArtifact(fuzz_tests);
 
+    // Compares every generated record with the source data layers.
+    const records_mod = b.createModule(.{
+        .root_source_file = b.path("src/records_test.zig"),
+        .target = target,
+        .optimize = optimize,
+        .imports = &.{.{ .name = "chains", .module = mod }},
+    });
+    for ([_][]const u8{ "compatibility.json", "ethereum-lists.json", "chainlist.json" }) |layer| {
+        records_mod.addAnonymousImport(layer, .{ .root_source_file = b.path(b.pathJoin(&.{ "data", layer })) });
+    }
+    const run_records_tests = b.addRunArtifact(b.addTest(.{ .root_module = records_mod }));
+
     const test_step = b.step("test", "Run tests");
     test_step.dependOn(&run_mod_tests.step);
     test_step.dependOn(&run_fuzz_tests.step);
+    test_step.dependOn(&run_records_tests.step);
 
     const fuzz_exe = b.addExecutable(.{
         .name = "chains-fuzz",

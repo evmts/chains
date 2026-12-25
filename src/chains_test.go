@@ -1,7 +1,11 @@
 package chains_test
 
 import (
+	"encoding/json"
 	"math"
+	"os"
+	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/evmts/chains/src"
@@ -61,6 +65,68 @@ func TestRegistryRoundTripAndBinarySearchBoundaries(t *testing.T) {
 			if chains.GetChainByID(chain.ChainID+1) != nil {
 				t.Fatalf("binary search found unregistered neighbor %d", chain.ChainID+1)
 			}
+		}
+	}
+}
+
+// TestRecordsMatchSourceLayers compares every field of every generated record with
+// data/*.json. The expected values never pass through scripts/generate.ts, so a
+// generator bug fails here even after the outputs are regenerated.
+func TestRecordsMatchSourceLayers(t *testing.T) {
+	type sourceChain struct {
+		chains.Chain
+		NetworkID *uint64 `json:"networkId"` // shadows Chain.NetworkID to detect absence
+	}
+	want := map[uint64]chains.Chain{}
+	// Lowest precedence first: later layers replace whole records.
+	for _, layer := range []string{"compatibility", "ethereum-lists", "chainlist"} {
+		data, err := os.ReadFile("../data/" + layer + ".json")
+		if err != nil {
+			t.Fatal(err)
+		}
+		var snapshot struct {
+			Chains []sourceChain `json:"chains"`
+		}
+		if err := json.Unmarshal(data, &snapshot); err != nil {
+			t.Fatalf("%s: %v", layer, err)
+		}
+		for _, source := range snapshot.Chains {
+			chain := source.Chain
+			// Go projection: the network ID defaults to the chain ID, only HTTP(S)
+			// RPCs are kept, and empty optional values are omitted.
+			chain.NetworkID = chain.ChainID
+			if source.NetworkID != nil {
+				chain.NetworkID = *source.NetworkID
+			}
+			rpcs := []string{}
+			for _, rpc := range chain.RPC {
+				if strings.HasPrefix(rpc, "https://") || strings.HasPrefix(rpc, "http://") {
+					rpcs = append(rpcs, rpc)
+				}
+			}
+			chain.RPC = rpcs
+			if chain.InfoURL != nil && *chain.InfoURL == "" {
+				chain.InfoURL = nil
+			}
+			if len(chain.Explorers) == 0 {
+				chain.Explorers = nil
+			}
+			for i, explorer := range chain.Explorers {
+				if explorer.Standard != nil && *explorer.Standard == "" {
+					chain.Explorers[i].Standard = nil
+				}
+			}
+			want[chain.ChainID] = chain
+		}
+	}
+	if len(chains.AllChains) != len(want) {
+		t.Fatalf("registry has %d chains, data layers have %d", len(chains.AllChains), len(want))
+	}
+	for _, got := range chains.AllChains {
+		if !reflect.DeepEqual(got, want[got.ChainID]) {
+			gotJSON, _ := json.Marshal(got)
+			wantJSON, _ := json.Marshal(want[got.ChainID])
+			t.Fatalf("chain %d differs from data/*.json\n got: %s\nwant: %s", got.ChainID, gotJSON, wantJSON)
 		}
 	}
 }

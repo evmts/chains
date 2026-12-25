@@ -83,6 +83,7 @@ EXCLUDED_FILES: dict[str, str] = {
     "src/chains.d.ts": "type declarations only; no executable statements",
     "src/chains_test.go": "Go test, fuzz and benchmark code",
     "src/fuzz.zig": "Zig fuzz harness",
+    "src/records_test.zig": "Zig test code",
     "src/bench.zig": "Zig benchmark harness",
 }
 PRODUCTION_GLOBS = ("index.ts", "scripts/*.ts", "scripts/*.py", "src/*", "cmd/*/*.go", "verify/smt/*.py")
