@@ -1,0 +1,52 @@
+WEBVTT
+
+NOTE @tevm/chains: state of the project, 25 December 2026
+
+1
+00:00:00.300 --> 00:00:06.600
+@tevm/chains ships EVM chain data as constants. This is its state in December 2026.
+
+2
+00:00:07.300 --> 00:00:12.000
+Version 0.0.1, published in November 2025, held 163 chains.
+
+3
+00:00:12.200 --> 00:00:17.600
+By 18 December 2026 the main branch held 3,262, about twenty times as many.
+
+4
+00:00:18.300 --> 00:00:23.600
+Most records come from ethereum-lists. DefiLlama Chainlist is laid over it and wins shared
+IDs.
+
+5
+00:00:23.800 --> 00:00:29.600
+Three removed chains are kept for old imports. Together that makes 3,262 IDs.
+
+6
+00:00:30.300 --> 00:00:34.400
+The growth has not reached npm. Its latest version is still 0.0.1.
+
+7
+00:00:34.600 --> 00:00:41.600
+That version has no Ethereum and no Base. Version 0.0.2 exists only in the source tree.
+
+8
+00:00:42.300 --> 00:00:47.400
+By chain count, main is well ahead of the other packages compared here.
+
+9
+00:00:47.600 --> 00:00:53.600
+viem covers 715 IDs with typed client settings and was updated four days before this count.
+
+10
+00:00:54.300 --> 00:00:59.000
+Usage is harder to show. pkg.go.dev lists no public Go packages that import it.
+
+11
+00:00:59.200 --> 00:01:05.600
+npm downloads and GitHub stars could not be read, so they are marked unavailable.
+
+12
+00:01:06.300 --> 00:01:11.800
+Until the next release, use main at a fixed commit to get the full registry.
