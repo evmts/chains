@@ -3348,6 +3348,8 @@ pub const exp_2_rpcs = [_][]const u8{
     "https://node.expanse.tech",
 };
 
+pub const exp_2_explorers = [_]Explorer{};
+
 pub const exp_2 = Chain{
     .name = "Expanse Network",
     .chain = "EXP",
@@ -3361,10 +3363,12 @@ pub const exp_2 = Chain{
         .decimals = 18,
     },
     .info_url = "https://expanse.tech",
-    .explorers = &.{},
+    .explorers = &exp_2_explorers,
 };
 
 pub const rop_3_rpcs = [_][]const u8{};
+
+pub const rop_3_explorers = [_]Explorer{};
 
 pub const rop_3 = Chain{
     .name = "Ropsten",
@@ -3379,10 +3383,12 @@ pub const rop_3 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/ethereum/ropsten",
-    .explorers = &.{},
+    .explorers = &rop_3_explorers,
 };
 
 pub const rin_4_rpcs = [_][]const u8{};
+
+pub const rin_4_explorers = [_]Explorer{};
 
 pub const rin_4 = Chain{
     .name = "Rinkeby",
@@ -3397,7 +3403,7 @@ pub const rin_4 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.rinkeby.io",
-    .explorers = &.{},
+    .explorers = &rin_4_explorers,
 };
 
 pub const gor_5_rpcs = [_][]const u8{
@@ -3405,6 +3411,8 @@ pub const gor_5_rpcs = [_][]const u8{
     "https://ethereum-goerli-rpc.publicnode.com",
     "https://goerli.gateway.tenderly.co",
 };
+
+pub const gor_5_explorers = [_]Explorer{};
 
 pub const gor_5 = Chain{
     .name = "Goerli",
@@ -3419,10 +3427,12 @@ pub const gor_5 = Chain{
         .decimals = 18,
     },
     .info_url = "https://goerli.net/#about",
-    .explorers = &.{},
+    .explorers = &gor_5_explorers,
 };
 
 pub const kot_6_rpcs = [_][]const u8{};
+
+pub const kot_6_explorers = [_]Explorer{};
 
 pub const kot_6 = Chain{
     .name = "Kotti Testnet",
@@ -3437,7 +3447,7 @@ pub const kot_6 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ethereumclassic.org/development/testnets",
-    .explorers = &.{},
+    .explorers = &kot_6_explorers,
 };
 
 pub const tch_7_rpcs = [_][]const u8{
@@ -3623,6 +3633,8 @@ pub const dstg_13_rpcs = [_][]const u8{
     "https://staging.diode.io:8443/",
 };
 
+pub const dstg_13_explorers = [_]Explorer{};
+
 pub const dstg_13 = Chain{
     .name = "Diode Testnet Staging",
     .chain = "DIODE",
@@ -3636,7 +3648,7 @@ pub const dstg_13 = Chain{
         .decimals = 18,
     },
     .info_url = "https://diode.io/staging",
-    .explorers = &.{},
+    .explorers = &dstg_13_explorers,
 };
 
 pub const flr_14_rpcs = [_][]const u8{
@@ -3680,6 +3692,8 @@ pub const diode_15_rpcs = [_][]const u8{
     "https://prenet.diode.io:8443/",
 };
 
+pub const diode_15_explorers = [_]Explorer{};
+
 pub const diode_15 = Chain{
     .name = "Diode Prenet",
     .chain = "DIODE",
@@ -3693,7 +3707,7 @@ pub const diode_15 = Chain{
         .decimals = 18,
     },
     .info_url = "https://diode.io/prenet",
-    .explorers = &.{},
+    .explorers = &diode_15_explorers,
 };
 
 pub const cflr_16_rpcs = [_][]const u8{
@@ -3736,6 +3750,8 @@ pub const tfi_17_rpcs = [_][]const u8{
     "https://rpc.thaifi.com",
 };
 
+pub const tfi_17_explorers = [_]Explorer{};
+
 pub const tfi_17 = Chain{
     .name = "ThaiChain 2.0 ThaiFi",
     .chain = "TCH",
@@ -3749,7 +3765,7 @@ pub const tfi_17 = Chain{
         .decimals = 18,
     },
     .info_url = "https://exp.thaifi.com",
-    .explorers = &.{},
+    .explorers = &tfi_17_explorers,
 };
 
 pub const TST_18_rpcs = [_][]const u8{
@@ -3873,6 +3889,8 @@ pub const esct_21 = Chain{
 
 pub const eladid_22_rpcs = [_][]const u8{};
 
+pub const eladid_22_explorers = [_]Explorer{};
+
 pub const eladid_22 = Chain{
     .name = "ELA-DID-Sidechain Mainnet",
     .chain = "ETH",
@@ -3886,10 +3904,12 @@ pub const eladid_22 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.elastos.org/",
-    .explorers = &.{},
+    .explorers = &eladid_22_explorers,
 };
 
 pub const eladidt_23_rpcs = [_][]const u8{};
+
+pub const eladidt_23_explorers = [_]Explorer{};
 
 pub const eladidt_23 = Chain{
     .name = "ELA-DID-Sidechain Testnet",
@@ -3904,12 +3924,14 @@ pub const eladidt_23 = Chain{
         .decimals = 18,
     },
     .info_url = "https://elaeth.io/",
-    .explorers = &.{},
+    .explorers = &eladidt_23_explorers,
 };
 
 pub const kardiachain_24_rpcs = [_][]const u8{
     "https://rpc.kardiachain.io",
 };
+
+pub const kardiachain_24_explorers = [_]Explorer{};
 
 pub const kardiachain_24 = Chain{
     .name = "KardiaChain Mainnet",
@@ -3924,7 +3946,7 @@ pub const kardiachain_24 = Chain{
         .decimals = 18,
     },
     .info_url = "https://kardiachain.io",
-    .explorers = &.{},
+    .explorers = &kardiachain_24_explorers,
 };
 
 pub const cro_25_rpcs = [_][]const u8{
@@ -4133,6 +4155,8 @@ pub const GooDT_32_rpcs = [_][]const u8{
     "https://test2.goodata.io",
 };
 
+pub const GooDT_32_explorers = [_]Explorer{};
+
 pub const GooDT_32 = Chain{
     .name = "GoodData Testnet",
     .chain = "GooD",
@@ -4146,12 +4170,14 @@ pub const GooDT_32 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.goodata.org",
-    .explorers = &.{},
+    .explorers = &GooDT_32_explorers,
 };
 
 pub const GooD_33_rpcs = [_][]const u8{
     "https://rpc.goodata.io",
 };
+
+pub const GooD_33_explorers = [_]Explorer{};
 
 pub const GooD_33 = Chain{
     .name = "GoodData Mainnet",
@@ -4166,7 +4192,7 @@ pub const GooD_33 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.goodata.org",
-    .explorers = &.{},
+    .explorers = &GooD_33_explorers,
 };
 
 pub const scai_34_rpcs = [_][]const u8{
@@ -4200,6 +4226,8 @@ pub const tbwg_35_rpcs = [_][]const u8{
     "https://rpc.tbwg.io",
 };
 
+pub const tbwg_35_explorers = [_]Explorer{};
+
 pub const tbwg_35 = Chain{
     .name = "TBWG Chain",
     .chain = "TBWG",
@@ -4213,7 +4241,7 @@ pub const tbwg_35 = Chain{
         .decimals = 18,
     },
     .info_url = "https://tbwg.io",
-    .explorers = &.{},
+    .explorers = &tbwg_35_explorers,
 };
 
 pub const dx_36_rpcs = [_][]const u8{
@@ -4274,6 +4302,8 @@ pub const val_38_rpcs = [_][]const u8{
     "https://rpc.valorbit.com/v2",
 };
 
+pub const val_38_explorers = [_]Explorer{};
+
 pub const val_38 = Chain{
     .name = "Valorbit",
     .chain = "VAL",
@@ -4287,7 +4317,7 @@ pub const val_38 = Chain{
         .decimals = 18,
     },
     .info_url = "https://valorbit.com",
-    .explorers = &.{},
+    .explorers = &val_38_explorers,
 };
 
 pub const u2u_39_rpcs = [_][]const u8{
@@ -4892,6 +4922,8 @@ pub const eos_legacy_59_rpcs = [_][]const u8{
     "https://api.eosargentina.io",
 };
 
+pub const eos_legacy_59_explorers = [_]Explorer{};
+
 pub const eos_legacy_59 = Chain{
     .name = "EOS EVM Legacy",
     .chain = "EOS",
@@ -4905,7 +4937,7 @@ pub const eos_legacy_59 = Chain{
         .decimals = 18,
     },
     .info_url = "https://eosargentina.io",
-    .explorers = &.{},
+    .explorers = &eos_legacy_59_explorers,
 };
 
 pub const go_60_rpcs = [_][]const u8{
@@ -5053,6 +5085,8 @@ pub const ellaism_64_rpcs = [_][]const u8{
     "https://jsonrpc.ellaism.org",
 };
 
+pub const ellaism_64_explorers = [_]Explorer{};
+
 pub const ellaism_64 = Chain{
     .name = "Ellaism",
     .chain = "ELLA",
@@ -5066,7 +5100,7 @@ pub const ellaism_64 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ellaism.org",
-    .explorers = &.{},
+    .explorers = &ellaism_64_explorers,
 };
 
 pub const amzg_65_rpcs = [_][]const u8{
@@ -5128,6 +5162,8 @@ pub const dbm_67_rpcs = [_][]const u8{
     "http://test-rpc.dbmbp.com",
 };
 
+pub const dbm_67_explorers = [_]Explorer{};
+
 pub const dbm_67 = Chain{
     .name = "DBChain Testnet",
     .chain = "DBM",
@@ -5141,12 +5177,14 @@ pub const dbm_67 = Chain{
         .decimals = 18,
     },
     .info_url = "http://test.dbmbp.com",
-    .explorers = &.{},
+    .explorers = &dbm_67_explorers,
 };
 
 pub const SO1_68_rpcs = [_][]const u8{
     "https://rpc.soter.one",
 };
+
+pub const SO1_68_explorers = [_]Explorer{};
 
 pub const SO1_68 = Chain{
     .name = "SoterOne Mainnet",
@@ -5161,12 +5199,14 @@ pub const SO1_68 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.soterone.com",
-    .explorers = &.{},
+    .explorers = &SO1_68_explorers,
 };
 
 pub const okov_69_rpcs = [_][]const u8{
     "https://kovan.optimism.io/",
 };
+
+pub const okov_69_explorers = [_]Explorer{};
 
 pub const okov_69 = Chain{
     .name = "Optimism Kovan",
@@ -5181,7 +5221,7 @@ pub const okov_69 = Chain{
         .decimals = 18,
     },
     .info_url = "https://optimism.io",
-    .explorers = &.{},
+    .explorers = &okov_69_explorers,
 };
 
 pub const hsc_70_rpcs = [_][]const u8{
@@ -5243,6 +5283,8 @@ pub const dxc_72_rpcs = [_][]const u8{
     "https://testnet-http.dxchain.com",
 };
 
+pub const dxc_72_explorers = [_]Explorer{};
+
 pub const dxc_72 = Chain{
     .name = "DxChain Testnet",
     .chain = "DxChain",
@@ -5256,7 +5298,7 @@ pub const dxc_72 = Chain{
         .decimals = 18,
     },
     .info_url = "https://testnet.dxscan.io/",
-    .explorers = &.{},
+    .explorers = &dxc_72_explorers,
 };
 
 pub const FNCY_73_rpcs = [_][]const u8{
@@ -5348,6 +5390,8 @@ pub const mix_76_rpcs = [_][]const u8{
     "https://rpc2.mix-blockchain.org:8647",
 };
 
+pub const mix_76_explorers = [_]Explorer{};
+
 pub const mix_76 = Chain{
     .name = "Mix",
     .chain = "MIX",
@@ -5361,7 +5405,7 @@ pub const mix_76 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mix-blockchain.org",
-    .explorers = &.{},
+    .explorers = &mix_76_explorers,
 };
 
 pub const spoa_77_rpcs = [_][]const u8{
@@ -5395,6 +5439,8 @@ pub const primuschain_78_rpcs = [_][]const u8{
     "https://ethnode.primusmoney.com/mainnet",
 };
 
+pub const primuschain_78_explorers = [_]Explorer{};
+
 pub const primuschain_78 = Chain{
     .name = "PrimusChain mainnet",
     .chain = "PC",
@@ -5408,7 +5454,7 @@ pub const primuschain_78 = Chain{
         .decimals = 18,
     },
     .info_url = "https://primusmoney.com",
-    .explorers = &.{},
+    .explorers = &primuschain_78_explorers,
 };
 
 pub const zenith_79_rpcs = [_][]const u8{
@@ -5668,6 +5714,8 @@ pub const vic_88_rpcs = [_][]const u8{
     "https://rpc.viction.xyz",
 };
 
+pub const vic_88_explorers = [_]Explorer{};
+
 pub const vic_88 = Chain{
     .name = "Viction",
     .chain = "Viction",
@@ -5681,12 +5729,14 @@ pub const vic_88 = Chain{
         .decimals = 18,
     },
     .info_url = "https://viction.xyz",
-    .explorers = &.{},
+    .explorers = &vic_88_explorers,
 };
 
 pub const vict_89_rpcs = [_][]const u8{
     "https://rpc-testnet.viction.xyz",
 };
+
+pub const vict_89_explorers = [_]Explorer{};
 
 pub const vict_89 = Chain{
     .name = "Viction Testnet",
@@ -5701,7 +5751,7 @@ pub const vict_89 = Chain{
         .decimals = 18,
     },
     .info_url = "https://viction.xyz",
-    .explorers = &.{},
+    .explorers = &vict_89_explorers,
 };
 
 pub const gar_s0_90_rpcs = [_][]const u8{
@@ -6028,6 +6078,8 @@ pub const eti_101_rpcs = [_][]const u8{
     "https://api.einc.io/jsonrpc/mainnet",
 };
 
+pub const eti_101_explorers = [_]Explorer{};
+
 pub const eti_101 = Chain{
     .name = "EtherInc",
     .chain = "ETI",
@@ -6041,7 +6093,7 @@ pub const eti_101 = Chain{
         .decimals = 18,
     },
     .info_url = "https://einc.io",
-    .explorers = &.{},
+    .explorers = &eti_101_explorers,
 };
 
 pub const tw3g_102_rpcs = [_][]const u8{
@@ -6049,6 +6101,8 @@ pub const tw3g_102_rpcs = [_][]const u8{
     "https://testnet-rpc-1.web3games.org/evm",
     "https://testnet-rpc-2.web3games.org/evm",
 };
+
+pub const tw3g_102_explorers = [_]Explorer{};
 
 pub const tw3g_102 = Chain{
     .name = "Web3Games Testnet",
@@ -6063,7 +6117,7 @@ pub const tw3g_102 = Chain{
         .decimals = 18,
     },
     .info_url = "https://web3games.org/",
-    .explorers = &.{},
+    .explorers = &tw3g_102_explorers,
 };
 
 pub const WLC_103_rpcs = [_][]const u8{
@@ -6291,6 +6345,8 @@ pub const ETL_111_rpcs = [_][]const u8{
     "https://rpc.etherlite.org",
 };
 
+pub const ETL_111_explorers = [_]Explorer{};
+
 pub const ETL_111 = Chain{
     .name = "EtherLite Chain",
     .chain = "ETL",
@@ -6304,7 +6360,7 @@ pub const ETL_111 = Chain{
         .decimals = 18,
     },
     .info_url = "https://etherlite.org",
-    .explorers = &.{},
+    .explorers = &ETL_111_explorers,
 };
 
 pub const coinbit_112_rpcs = [_][]const u8{
@@ -6403,6 +6459,8 @@ pub const c2flr_114 = Chain{
 
 pub const debank_testnet_115_rpcs = [_][]const u8{};
 
+pub const debank_testnet_115_explorers = [_]Explorer{};
+
 pub const debank_testnet_115 = Chain{
     .name = "DeBank Testnet(Deprecated)",
     .chain = "DeBank",
@@ -6416,10 +6474,12 @@ pub const debank_testnet_115 = Chain{
         .decimals = 18,
     },
     .info_url = "https://debank.com",
-    .explorers = &.{},
+    .explorers = &debank_testnet_115_explorers,
 };
 
 pub const debank_mainnet_116_rpcs = [_][]const u8{};
+
+pub const debank_mainnet_116_explorers = [_]Explorer{};
 
 pub const debank_mainnet_116 = Chain{
     .name = "DeBank Mainnet",
@@ -6434,7 +6494,7 @@ pub const debank_mainnet_116 = Chain{
         .decimals = 18,
     },
     .info_url = "https://debank.com",
-    .explorers = &.{},
+    .explorers = &debank_mainnet_116_explorers,
 };
 
 pub const auptick_117_rpcs = [_][]const u8{
@@ -6609,6 +6669,8 @@ pub const spark_123_rpcs = [_][]const u8{
     "https://rpc.fusespark.io",
 };
 
+pub const spark_123_explorers = [_]Explorer{};
+
 pub const spark_123 = Chain{
     .name = "Fuse Sparknet",
     .chain = "fuse",
@@ -6622,12 +6684,14 @@ pub const spark_123 = Chain{
         .decimals = 18,
     },
     .info_url = "https://docs.fuse.io/general/fuse-network-blockchain/fuse-testnet",
-    .explorers = &.{},
+    .explorers = &spark_123_explorers,
 };
 
 pub const dwu_124_rpcs = [_][]const u8{
     "https://decentralized-web.tech/dw_rpc.php",
 };
+
+pub const dwu_124_explorers = [_]Explorer{};
 
 pub const dwu_124 = Chain{
     .name = "Decentralized Web Mainnet",
@@ -6642,7 +6706,7 @@ pub const dwu_124 = Chain{
         .decimals = 18,
     },
     .info_url = "https://decentralized-web.tech/dw_chain.php",
-    .explorers = &.{},
+    .explorers = &dwu_124_explorers,
 };
 
 pub const OYchainTestnet_125_rpcs = [_][]const u8{
@@ -6701,6 +6765,8 @@ pub const OYchainMainnet_126 = Chain{
 
 pub const feth_127_rpcs = [_][]const u8{};
 
+pub const feth_127_explorers = [_]Explorer{};
+
 pub const feth_127 = Chain{
     .name = "Factory 127 Mainnet",
     .chain = "FETH",
@@ -6714,7 +6780,7 @@ pub const feth_127 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.factory127.com",
-    .explorers = &.{},
+    .explorers = &feth_127_explorers,
 };
 
 pub const heco_128_rpcs = [_][]const u8{
@@ -6841,6 +6907,8 @@ pub const nfic_132_rpcs = [_][]const u8{
     "https://rpc.chain.namefi.io",
 };
 
+pub const nfic_132_explorers = [_]Explorer{};
+
 pub const nfic_132 = Chain{
     .name = "Namefi Chain Mainnet",
     .chain = "NFIC",
@@ -6854,7 +6922,7 @@ pub const nfic_132 = Chain{
         .decimals = 18,
     },
     .info_url = "https://namefi.io/",
-    .explorers = &.{},
+    .explorers = &nfic_132_explorers,
 };
 
 pub const HSKT_133_rpcs = [_][]const u8{
@@ -6886,6 +6954,8 @@ pub const HSKT_133 = Chain{
 
 pub const rlc_134_rpcs = [_][]const u8{};
 
+pub const rlc_134_explorers = [_]Explorer{};
+
 pub const rlc_134 = Chain{
     .name = "iExec Sidechain",
     .chain = "Bellecour",
@@ -6899,7 +6969,7 @@ pub const rlc_134 = Chain{
         .decimals = 18,
     },
     .info_url = "https://iex.ec",
-    .explorers = &.{},
+    .explorers = &rlc_134_explorers,
 };
 
 pub const AlyxTestnet_135_rpcs = [_][]const u8{
@@ -7116,6 +7186,8 @@ pub const dax_142_rpcs = [_][]const u8{
     "https://rpc.prodax.io",
 };
 
+pub const dax_142_explorers = [_]Explorer{};
+
 pub const dax_142 = Chain{
     .name = "DAX CHAIN",
     .chain = "DAX",
@@ -7129,7 +7201,7 @@ pub const dax_142 = Chain{
         .decimals = 18,
     },
     .info_url = "https://prodax.io/",
-    .explorers = &.{},
+    .explorers = &dax_142_explorers,
 };
 
 pub const monad_143_rpcs = [_][]const u8{
@@ -7402,6 +7474,8 @@ pub const rbn_151 = Chain{
 
 pub const rbn_devnet_152_rpcs = [_][]const u8{};
 
+pub const rbn_devnet_152_explorers = [_]Explorer{};
+
 pub const rbn_devnet_152 = Chain{
     .name = "Redbelly Network Devnet",
     .chain = "RBN",
@@ -7415,7 +7489,7 @@ pub const rbn_devnet_152 = Chain{
         .decimals = 18,
     },
     .info_url = "https://redbelly.network",
-    .explorers = &.{},
+    .explorers = &rbn_devnet_152_explorers,
 };
 
 pub const rbn_testnet_153_rpcs = [_][]const u8{
@@ -7447,6 +7521,8 @@ pub const rbn_testnet_153 = Chain{
 
 pub const rbn_tge_154_rpcs = [_][]const u8{};
 
+pub const rbn_tge_154_explorers = [_]Explorer{};
+
 pub const rbn_tge_154 = Chain{
     .name = "Redbelly Network TGE",
     .chain = "RBN",
@@ -7460,7 +7536,7 @@ pub const rbn_tge_154 = Chain{
         .decimals = 18,
     },
     .info_url = "https://redbelly.network",
-    .explorers = &.{},
+    .explorers = &rbn_tge_154_explorers,
 };
 
 pub const tenet_testnet_155_rpcs = [_][]const u8{
@@ -7602,6 +7678,8 @@ pub const eva_160_rpcs = [_][]const u8{
     "https://evascan.io/api/eth-rpc/",
 };
 
+pub const eva_160_explorers = [_]Explorer{};
+
 pub const eva_160 = Chain{
     .name = "Armonia Eva Chain Mainnet",
     .chain = "Eva",
@@ -7615,7 +7693,7 @@ pub const eva_160 = Chain{
         .decimals = 18,
     },
     .info_url = "https://amax.network",
-    .explorers = &.{},
+    .explorers = &eva_160_explorers,
 };
 
 pub const wall_e_161_rpcs = [_][]const u8{
@@ -7649,6 +7727,8 @@ pub const tpht_162_rpcs = [_][]const u8{
     "https://node.sirius.lightstreams.io",
 };
 
+pub const tpht_162_explorers = [_]Explorer{};
+
 pub const tpht_162 = Chain{
     .name = "Lightstreams Testnet",
     .chain = "PHT",
@@ -7662,12 +7742,14 @@ pub const tpht_162 = Chain{
         .decimals = 18,
     },
     .info_url = "https://explorer.sirius.lightstreams.io",
-    .explorers = &.{},
+    .explorers = &tpht_162_explorers,
 };
 
 pub const pht_163_rpcs = [_][]const u8{
     "https://node.mainnet.lightstreams.io",
 };
+
+pub const pht_163_explorers = [_]Explorer{};
 
 pub const pht_163 = Chain{
     .name = "Lightstreams Mainnet",
@@ -7682,7 +7764,7 @@ pub const pht_163 = Chain{
         .decimals = 18,
     },
     .info_url = "https://explorer.lightstreams.io",
-    .explorers = &.{},
+    .explorers = &pht_163_explorers,
 };
 
 pub const omni_omega_164_rpcs = [_][]const u8{
@@ -7852,6 +7934,8 @@ pub const hoosmartchain_170_rpcs = [_][]const u8{
     "https://http-testnet.hoosmartchain.com",
 };
 
+pub const hoosmartchain_170_explorers = [_]Explorer{};
+
 pub const hoosmartchain_170 = Chain{
     .name = "HOO Smart Chain Testnet",
     .chain = "ETH",
@@ -7865,7 +7949,7 @@ pub const hoosmartchain_170 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.hoosmartchain.com",
-    .explorers = &.{},
+    .explorers = &hoosmartchain_170_explorers,
 };
 
 pub const CO2e_171_rpcs = [_][]const u8{
@@ -7900,6 +7984,8 @@ pub const resil_172_rpcs = [_][]const u8{
     "https://rpc.latam-blockchain.com",
 };
 
+pub const resil_172_explorers = [_]Explorer{};
+
 pub const resil_172 = Chain{
     .name = "Latam-Blockchain Resil Testnet",
     .chain = "Resil",
@@ -7913,7 +7999,7 @@ pub const resil_172 = Chain{
         .decimals = 18,
     },
     .info_url = "https://latam-blockchain.com",
-    .explorers = &.{},
+    .explorers = &resil_172_explorers,
 };
 
 pub const eni_173_rpcs = [_][]const u8{
@@ -7979,6 +8065,8 @@ pub const OTC_175_rpcs = [_][]const u8{
     "https://rpc.otc.run",
 };
 
+pub const OTC_175_explorers = [_]Explorer{};
+
 pub const OTC_175 = Chain{
     .name = "OTC",
     .chain = "OTC",
@@ -7992,7 +8080,7 @@ pub const OTC_175 = Chain{
         .decimals = 18,
     },
     .info_url = "https://otc.network",
-    .explorers = &.{},
+    .explorers = &OTC_175_explorers,
 };
 
 pub const dcchain_176_rpcs = [_][]const u8{
@@ -8134,6 +8222,8 @@ pub const water_181_rpcs = [_][]const u8{
     "https://rpc.waterfall.network/",
 };
 
+pub const water_181_explorers = [_]Explorer{};
+
 pub const water_181 = Chain{
     .name = "Waterfall Network",
     .chain = "Waterfall Network",
@@ -8147,7 +8237,7 @@ pub const water_181 = Chain{
         .decimals = 18,
     },
     .info_url = "https://waterfall.network",
-    .explorers = &.{},
+    .explorers = &water_181_explorers,
 };
 
 pub const iost_182_rpcs = [_][]const u8{
@@ -8399,6 +8489,8 @@ pub const ffg_191_rpcs = [_][]const u8{
     "https://rpc.filefilego.com/rpc",
 };
 
+pub const ffg_191_explorers = [_]Explorer{};
+
 pub const ffg_191 = Chain{
     .name = "FileFileGo",
     .chain = "FFG",
@@ -8412,7 +8504,7 @@ pub const ffg_191 = Chain{
         .decimals = 18,
     },
     .info_url = "https://filefilego.com",
-    .explorers = &.{},
+    .explorers = &ffg_191_explorers,
 };
 
 pub const watr_mainnet_192_rpcs = [_][]const u8{
@@ -8780,6 +8872,8 @@ pub const ekaash_205_rpcs = [_][]const u8{
     "https://mainnet.ekaash.biz",
 };
 
+pub const ekaash_205_explorers = [_]Explorer{};
+
 pub const ekaash_205 = Chain{
     .name = "EKAASH",
     .chain = "EKAASH",
@@ -8793,7 +8887,7 @@ pub const ekaash_205 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ekaash.biz",
-    .explorers = &.{},
+    .explorers = &ekaash_205_explorers,
 };
 
 pub const vc_testnet_206_rpcs = [_][]const u8{
@@ -8864,6 +8958,8 @@ pub const utx_208_rpcs = [_][]const u8{
     "https://mainnet.structx.io",
 };
 
+pub const utx_208_explorers = [_]Explorer{};
+
 pub const utx_208 = Chain{
     .name = "Structx Mainnet",
     .chain = "utx",
@@ -8877,7 +8973,7 @@ pub const utx_208 = Chain{
         .decimals = 18,
     },
     .info_url = "https://structx.io",
-    .explorers = &.{},
+    .explorers = &utx_208_explorers,
 };
 
 pub const ri_nn_209_rpcs = [_][]const u8{
@@ -8943,6 +9039,8 @@ pub const EDI_211_rpcs = [_][]const u8{
     "http://13.57.207.168:3435",
 };
 
+pub const EDI_211_explorers = [_]Explorer{};
+
 pub const EDI_211 = Chain{
     .name = "Freight Trust Network",
     .chain = "EDI",
@@ -8956,7 +9054,7 @@ pub const EDI_211 = Chain{
         .decimals = 18,
     },
     .info_url = "https://freighttrust.com",
-    .explorers = &.{},
+    .explorers = &EDI_211_explorers,
 };
 
 pub const makalu_212_rpcs = [_][]const u8{
@@ -9127,6 +9225,8 @@ pub const SO1_old_218_rpcs = [_][]const u8{
     "https://rpc.soter.one",
 };
 
+pub const SO1_old_218_explorers = [_]Explorer{};
+
 pub const SO1_old_218 = Chain{
     .name = "SoterOne Mainnet old",
     .chain = "SOTER",
@@ -9140,7 +9240,7 @@ pub const SO1_old_218 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.soterone.com",
-    .explorers = &.{},
+    .explorers = &SO1_old_218_explorers,
 };
 
 pub const ri_nn_testnet_219_rpcs = [_][]const u8{
@@ -9395,6 +9495,8 @@ pub const fhe_228_rpcs = [_][]const u8{
     "https://rpc-mainnet.mindnetwork.xyz",
 };
 
+pub const fhe_228_explorers = [_]Explorer{};
+
 pub const fhe_228 = Chain{
     .name = "Mind Network Mainnet",
     .chain = "FHE",
@@ -9408,7 +9510,7 @@ pub const fhe_228 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mindnetwork.xyz",
-    .explorers = &.{},
+    .explorers = &fhe_228_explorers,
 };
 
 pub const SDX_230_rpcs = [_][]const u8{
@@ -9805,6 +9907,8 @@ pub const glide_251_rpcs = [_][]const u8{
     "https://rpc-api.glideprotocol.xyz/l1-rpc/",
 };
 
+pub const glide_251_explorers = [_]Explorer{};
+
 pub const glide_251 = Chain{
     .name = "Glide L1 Protocol XP",
     .chain = "GLXP",
@@ -9818,7 +9922,7 @@ pub const glide_251 = Chain{
         .decimals = 18,
     },
     .info_url = "https://glideprotocol.xyz",
-    .explorers = &.{},
+    .explorers = &glide_251_explorers,
 };
 
 pub const frax_252_rpcs = [_][]const u8{
@@ -9939,6 +10043,8 @@ pub const hecot_256_rpcs = [_][]const u8{
     "https://http-testnet.hecochain.com",
 };
 
+pub const hecot_256_explorers = [_]Explorer{};
+
 pub const hecot_256 = Chain{
     .name = "Huobi ECO Chain Testnet",
     .chain = "Heco",
@@ -9952,10 +10058,12 @@ pub const hecot_256 = Chain{
         .decimals = 18,
     },
     .info_url = "https://testnet.hecoinfo.com",
-    .explorers = &.{},
+    .explorers = &hecot_256_explorers,
 };
 
 pub const setm_258_rpcs = [_][]const u8{};
+
+pub const setm_258_explorers = [_]Explorer{};
 
 pub const setm_258 = Chain{
     .name = "Setheum",
@@ -9970,7 +10078,7 @@ pub const setm_258 = Chain{
         .decimals = 18,
     },
     .info_url = "https://setheum.xyz",
-    .explorers = &.{},
+    .explorers = &setm_258_explorers,
 };
 
 pub const neon_259_rpcs = [_][]const u8{
@@ -10110,6 +10218,8 @@ pub const eni_network_263 = Chain{
 
 pub const neura_266_rpcs = [_][]const u8{};
 
+pub const neura_266_explorers = [_]Explorer{};
+
 pub const neura_266 = Chain{
     .name = "Neura",
     .chain = "NEURA",
@@ -10123,7 +10233,7 @@ pub const neura_266 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.neuraprotocol.io/",
-    .explorers = &.{},
+    .explorers = &neura_266_explorers,
 };
 
 pub const tneura_267_rpcs = [_][]const u8{
@@ -10159,6 +10269,8 @@ pub const tneura_267 = Chain{
 
 pub const dneura_268_rpcs = [_][]const u8{};
 
+pub const dneura_268_explorers = [_]Explorer{};
+
 pub const dneura_268 = Chain{
     .name = "Neura Devnet",
     .chain = "NEURA",
@@ -10172,7 +10284,7 @@ pub const dneura_268 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.neuraprotocol.io/",
-    .explorers = &.{},
+    .explorers = &dneura_268_explorers,
 };
 
 pub const hpb_269_rpcs = [_][]const u8{
@@ -10344,6 +10456,8 @@ pub const fai_278_rpcs = [_][]const u8{
     "https://rpc_mainnet.xfair.ai",
 };
 
+pub const fai_278_explorers = [_]Explorer{};
+
 pub const fai_278 = Chain{
     .name = "xFair.AI Mainnet",
     .chain = "FAI",
@@ -10357,7 +10471,7 @@ pub const fai_278 = Chain{
         .decimals = 18,
     },
     .info_url = "https://xfair.ai",
-    .explorers = &.{},
+    .explorers = &fai_278_explorers,
 };
 
 pub const bpx_279_rpcs = [_][]const u8{
@@ -10687,6 +10801,8 @@ pub const hedera_previewnet_297 = Chain{
 
 pub const hedera_localnet_298_rpcs = [_][]const u8{};
 
+pub const hedera_localnet_298_explorers = [_]Explorer{};
+
 pub const hedera_localnet_298 = Chain{
     .name = "Hedera Localnet",
     .chain = "Hedera",
@@ -10700,10 +10816,12 @@ pub const hedera_localnet_298 = Chain{
         .decimals = 18,
     },
     .info_url = "https://hedera.com",
-    .explorers = &.{},
+    .explorers = &hedera_localnet_298_explorers,
 };
 
 pub const yoa_299_rpcs = [_][]const u8{};
+
+pub const yoa_299_explorers = [_]Explorer{};
 
 pub const yoa_299 = Chain{
     .name = "Yoa Mainnet",
@@ -10718,7 +10836,7 @@ pub const yoa_299 = Chain{
         .decimals = 18,
     },
     .info_url = "https://yoa.network",
-    .explorers = &.{},
+    .explorers = &yoa_299_explorers,
 };
 
 pub const zksync_sepolia_300_rpcs = [_][]const u8{
@@ -11246,6 +11364,8 @@ pub const grvt_325_rpcs = [_][]const u8{
     "https://rpc.grvt.io",
 };
 
+pub const grvt_325_explorers = [_]Explorer{};
+
 pub const grvt_325 = Chain{
     .name = "GRVT Exchange",
     .chain = "ETH",
@@ -11259,12 +11379,14 @@ pub const grvt_325 = Chain{
         .decimals = 18,
     },
     .info_url = "https://grvt.io/",
-    .explorers = &.{},
+    .explorers = &grvt_325_explorers,
 };
 
 pub const grvt_sepolia_326_rpcs = [_][]const u8{
     "https://zkrpc.testnet.grvt.io",
 };
+
+pub const grvt_sepolia_326_explorers = [_]Explorer{};
 
 pub const grvt_sepolia_326 = Chain{
     .name = "GRVT Exchange Testnet",
@@ -11279,7 +11401,7 @@ pub const grvt_sepolia_326 = Chain{
         .decimals = 18,
     },
     .info_url = "https://grvt.io/",
-    .explorers = &.{},
+    .explorers = &grvt_sepolia_326_explorers,
 };
 
 pub const goliath_327_rpcs = [_][]const u8{
@@ -11394,6 +11516,8 @@ pub const es_m_333_rpcs = [_][]const u8{
     "https://rpc.mainnet.ethstorage.io:9540",
 };
 
+pub const es_m_333_explorers = [_]Explorer{};
+
 pub const es_m_333 = Chain{
     .name = "EthStorage Mainnet",
     .chain = "EthStorage",
@@ -11407,7 +11531,7 @@ pub const es_m_333 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ethstorage.io/",
-    .explorers = &.{},
+    .explorers = &es_m_333_explorers,
 };
 
 pub const DFKTEST_335_rpcs = [_][]const u8{
@@ -11522,6 +11646,8 @@ pub const tcro_338 = Chain{
 
 pub const dapp_339_rpcs = [_][]const u8{};
 
+pub const dapp_339_explorers = [_]Explorer{};
+
 pub const dapp_339 = Chain{
     .name = "Pencils Protocol",
     .chain = "ETH",
@@ -11535,7 +11661,7 @@ pub const dapp_339 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pencilsprotocol.io/",
-    .explorers = &.{},
+    .explorers = &dapp_339_explorers,
 };
 
 pub const bourse_343_rpcs = [_][]const u8{
@@ -11622,6 +11748,8 @@ pub const kss_347 = Chain{
 
 pub const acme_testnet_355_rpcs = [_][]const u8{};
 
+pub const acme_testnet_355_explorers = [_]Explorer{};
+
 pub const acme_testnet_355 = Chain{
     .name = "ACME stealth testnet",
     .chain = "AST",
@@ -11635,7 +11763,7 @@ pub const acme_testnet_355 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &acme_testnet_355_explorers,
 };
 
 pub const shape_360_rpcs = [_][]const u8{
@@ -11868,6 +11996,8 @@ pub const tCNT_371 = Chain{
 
 pub const snt_373_rpcs = [_][]const u8{};
 
+pub const snt_373_explorers = [_]Explorer{};
+
 pub const snt_373 = Chain{
     .name = "Status Network",
     .chain = "ETH",
@@ -11881,10 +12011,12 @@ pub const snt_373 = Chain{
         .decimals = 18,
     },
     .info_url = "https://status.network",
-    .explorers = &.{},
+    .explorers = &snt_373_explorers,
 };
 
 pub const snt_hoodi_374_rpcs = [_][]const u8{};
+
+pub const snt_hoodi_374_explorers = [_]Explorer{};
 
 pub const snt_hoodi_374 = Chain{
     .name = "Status Network Hoodi",
@@ -11899,7 +12031,7 @@ pub const snt_hoodi_374 = Chain{
         .decimals = 18,
     },
     .info_url = "https://status.network",
-    .explorers = &.{},
+    .explorers = &snt_hoodi_374_explorers,
 };
 
 pub const zkxpla_375_rpcs = [_][]const u8{
@@ -11988,6 +12120,8 @@ pub const lisinski_385_rpcs = [_][]const u8{
     "https://rpc-bitfalls1.lisinski.online",
 };
 
+pub const lisinski_385_explorers = [_]Explorer{};
+
 pub const lisinski_385 = Chain{
     .name = "Lisinski",
     .chain = "CRO",
@@ -12001,7 +12135,7 @@ pub const lisinski_385 = Chain{
         .decimals = 18,
     },
     .info_url = "https://lisinski.online",
-    .explorers = &.{},
+    .explorers = &lisinski_385_explorers,
 };
 
 pub const zkCRO_388_rpcs = [_][]const u8{
@@ -12276,6 +12410,8 @@ pub const syndr_l3_404 = Chain{
 
 pub const maroo_410_rpcs = [_][]const u8{};
 
+pub const maroo_410_explorers = [_]Explorer{};
+
 pub const maroo_410 = Chain{
     .name = "Maroo",
     .chain = "MAROO",
@@ -12289,7 +12425,7 @@ pub const maroo_410 = Chain{
         .decimals = 18,
     },
     .info_url = "https://maroo.io",
-    .explorers = &.{},
+    .explorers = &maroo_410_explorers,
 };
 
 pub const pepe_411_rpcs = [_][]const u8{
@@ -12570,6 +12706,8 @@ pub const d_testnet_430_rpcs = [_][]const u8{
     "https://eth-testnet.platformd.io",
 };
 
+pub const d_testnet_430_explorers = [_]Explorer{};
+
 pub const d_testnet_430 = Chain{
     .name = "D Testnet",
     .chain = "Dchain",
@@ -12583,7 +12721,7 @@ pub const d_testnet_430 = Chain{
         .decimals = 18,
     },
     .info_url = "https://platformd.io",
-    .explorers = &.{},
+    .explorers = &d_testnet_430_explorers,
 };
 
 pub const nutriemp_432_rpcs = [_][]const u8{
@@ -12618,6 +12756,8 @@ pub const d_mainnet_433_rpcs = [_][]const u8{
     "https://eth.platformd.io",
 };
 
+pub const d_mainnet_433_explorers = [_]Explorer{};
+
 pub const d_mainnet_433 = Chain{
     .name = "D Mainnet",
     .chain = "Dchain",
@@ -12631,7 +12771,7 @@ pub const d_mainnet_433 = Chain{
         .decimals = 18,
     },
     .info_url = "https://platformd.io",
-    .explorers = &.{},
+    .explorers = &d_mainnet_433_explorers,
 };
 
 pub const BYC_434_rpcs = [_][]const u8{
@@ -12914,6 +13054,8 @@ pub const appchain_466 = Chain{
 
 pub const snrg_469_rpcs = [_][]const u8{};
 
+pub const snrg_469_explorers = [_]Explorer{};
+
 pub const snrg_469 = Chain{
     .name = "Synergy Mainnet-beta",
     .chain = "SNRG",
@@ -12927,7 +13069,7 @@ pub const snrg_469 = Chain{
         .decimals = 9,
     },
     .info_url = "https://synergy-network.io",
-    .explorers = &.{},
+    .explorers = &snrg_469_explorers,
 };
 
 pub const zkxpla_testnet_475_rpcs = [_][]const u8{
@@ -13077,6 +13219,8 @@ pub const campmainnet_484 = Chain{
 
 pub const stnd_486_rpcs = [_][]const u8{};
 
+pub const stnd_486_explorers = [_]Explorer{};
+
 pub const stnd_486 = Chain{
     .name = "Standard Mainnet",
     .chain = "STND",
@@ -13090,7 +13234,7 @@ pub const stnd_486 = Chain{
         .decimals = 18,
     },
     .info_url = "https://standardweb3.com",
-    .explorers = &.{},
+    .explorers = &stnd_486_explorers,
 };
 
 pub const BXN_488_rpcs = [_][]const u8{
@@ -13124,6 +13268,8 @@ pub const lds_495_rpcs = [_][]const u8{
     "https://13882-60301.pph-server.de",
 };
 
+pub const lds_495_explorers = [_]Explorer{};
+
 pub const lds_495 = Chain{
     .name = "Landstars",
     .chain = "Landstars",
@@ -13137,7 +13283,7 @@ pub const lds_495 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/khalikov001/landstars-info",
-    .explorers = &.{},
+    .explorers = &lds_495_explorers,
 };
 
 pub const rupx_499_rpcs = [_][]const u8{
@@ -13414,6 +13560,8 @@ pub const gz_mainnet_516_rpcs = [_][]const u8{
     "https://gzn.linksme.info",
 };
 
+pub const gz_mainnet_516_explorers = [_]Explorer{};
+
 pub const gz_mainnet_516 = Chain{
     .name = "Gear Zero Network Mainnet",
     .chain = "GearZero",
@@ -13427,7 +13575,7 @@ pub const gz_mainnet_516 = Chain{
         .decimals = 18,
     },
     .info_url = "https://token.gearzero.ca/mainnet",
-    .explorers = &.{},
+    .explorers = &gz_mainnet_516_explorers,
 };
 
 pub const xt_520_rpcs = [_][]const u8{
@@ -13464,6 +13612,8 @@ pub const fire_529_rpcs = [_][]const u8{
     "https://rpc-mainnet.firestation.io",
 };
 
+pub const fire_529_explorers = [_]Explorer{};
+
 pub const fire_529 = Chain{
     .name = "Firechain Mainnet",
     .chain = "FIRE",
@@ -13477,7 +13627,7 @@ pub const fire_529 = Chain{
         .decimals = 18,
     },
     .info_url = "https://thefirechain.com",
-    .explorers = &.{},
+    .explorers = &fire_529_explorers,
 };
 
 pub const pundiai_530_rpcs = [_][]const u8{
@@ -13564,6 +13714,8 @@ pub const optrust_537 = Chain{
 
 pub const appia_540_540_rpcs = [_][]const u8{};
 
+pub const appia_540_540_explorers = [_]Explorer{};
+
 pub const appia_540_540 = Chain{
     .name = "Pontes-Appia DLT",
     .chain = "BESU",
@@ -13577,7 +13729,7 @@ pub const appia_540_540 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.tuosito.it",
-    .explorers = &.{},
+    .explorers = &appia_540_540_explorers,
 };
 
 pub const PAW_542_rpcs = [_][]const u8{
@@ -13699,6 +13851,8 @@ pub const tao_558_rpcs = [_][]const u8{
     "https://rpc.tao.network",
 };
 
+pub const tao_558_explorers = [_]Explorer{};
+
 pub const tao_558 = Chain{
     .name = "Tao Network",
     .chain = "TAO",
@@ -13712,7 +13866,7 @@ pub const tao_558 = Chain{
         .decimals = 18,
     },
     .info_url = "https://tao.network",
-    .explorers = &.{},
+    .explorers = &tao_558_explorers,
 };
 
 pub const prometheuz_testnet_565_rpcs = [_][]const u8{
@@ -14154,6 +14308,8 @@ pub const metis_goerli_599 = Chain{
 
 pub const mesh_chain_testnet_600_rpcs = [_][]const u8{};
 
+pub const mesh_chain_testnet_600_explorers = [_]Explorer{};
+
 pub const mesh_chain_testnet_600 = Chain{
     .name = "Meshnyan testnet",
     .chain = "MeshTestChain",
@@ -14167,7 +14323,7 @@ pub const mesh_chain_testnet_600 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &mesh_chain_testnet_600_explorers,
 };
 
 pub const VINE_601_rpcs = [_][]const u8{
@@ -14469,6 +14625,8 @@ pub const avocado_634 = Chain{
 
 pub const flow_previewnet_646_rpcs = [_][]const u8{};
 
+pub const flow_previewnet_646_explorers = [_]Explorer{};
+
 pub const flow_previewnet_646 = Chain{
     .name = "Flow EVM Previewnet",
     .chain = "Flow",
@@ -14482,7 +14640,7 @@ pub const flow_previewnet_646 = Chain{
         .decimals = 18,
     },
     .info_url = "https://developers.flow.com/evm/about",
-    .explorers = &.{},
+    .explorers = &flow_previewnet_646_explorers,
 };
 
 pub const SX_Testnet_647_rpcs = [_][]const u8{
@@ -14541,6 +14699,8 @@ pub const ace_648 = Chain{
 
 pub const kalichain_653_rpcs = [_][]const u8{};
 
+pub const kalichain_653_explorers = [_]Explorer{};
+
 pub const kalichain_653 = Chain{
     .name = "Kalichain Testnet",
     .chain = "Kalichain",
@@ -14554,10 +14714,12 @@ pub const kalichain_653 = Chain{
         .decimals = 18,
     },
     .info_url = "https://kalichain.com",
-    .explorers = &.{},
+    .explorers = &kalichain_653_explorers,
 };
 
 pub const kalichainMainnet_654_rpcs = [_][]const u8{};
+
+pub const kalichainMainnet_654_explorers = [_]Explorer{};
 
 pub const kalichainMainnet_654 = Chain{
     .name = "Kalichain",
@@ -14572,7 +14734,7 @@ pub const kalichainMainnet_654 = Chain{
         .decimals = 18,
     },
     .info_url = "https://kalichain.com",
-    .explorers = &.{},
+    .explorers = &kalichainMainnet_654_explorers,
 };
 
 pub const Amaxsmartchain_662_rpcs = [_][]const u8{
@@ -14606,6 +14768,8 @@ pub const pixie_chain_testnet_666_rpcs = [_][]const u8{
     "https://http-testnet.chain.pixie.xyz",
 };
 
+pub const pixie_chain_testnet_666_explorers = [_]Explorer{};
+
 pub const pixie_chain_testnet_666 = Chain{
     .name = "Pixie Chain Testnet",
     .chain = "PixieChain",
@@ -14619,7 +14783,7 @@ pub const pixie_chain_testnet_666 = Chain{
         .decimals = 18,
     },
     .info_url = "https://scan-testnet.chain.pixie.xyz",
-    .explorers = &.{},
+    .explorers = &pixie_chain_testnet_666_explorers,
 };
 
 pub const laos_667_rpcs = [_][]const u8{
@@ -14734,6 +14898,8 @@ pub const janction_678_rpcs = [_][]const u8{
     "https://rpc.janction.io",
 };
 
+pub const janction_678_explorers = [_]Explorer{};
+
 pub const janction_678 = Chain{
     .name = "Janction",
     .chain = "Janction",
@@ -14747,12 +14913,14 @@ pub const janction_678 = Chain{
         .decimals = 18,
     },
     .info_url = "https://janction.io",
-    .explorers = &.{},
+    .explorers = &janction_678_explorers,
 };
 
 pub const janction_testnet_679_rpcs = [_][]const u8{
     "https://rpc_testnet.janction.io",
 };
+
+pub const janction_testnet_679_explorers = [_]Explorer{};
 
 pub const janction_testnet_679 = Chain{
     .name = "Janction Testnet",
@@ -14767,7 +14935,7 @@ pub const janction_testnet_679 = Chain{
         .decimals = 18,
     },
     .info_url = "https://janction.io",
-    .explorers = &.{},
+    .explorers = &janction_testnet_679_explorers,
 };
 
 pub const jasmychain_680_rpcs = [_][]const u8{
@@ -15408,6 +15576,8 @@ pub const blu_727_rpcs = [_][]const u8{
     "https://data.bluchain.pro",
 };
 
+pub const blu_727_explorers = [_]Explorer{};
+
 pub const blu_727 = Chain{
     .name = "Blucrates",
     .chain = "BLU",
@@ -15421,7 +15591,7 @@ pub const blu_727 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.blucrates.com",
-    .explorers = &.{},
+    .explorers = &blu_727_explorers,
 };
 
 pub const LOVELY_730_rpcs = [_][]const u8{
@@ -15453,6 +15623,8 @@ pub const LOVELY_730 = Chain{
 
 pub const tn_731_rpcs = [_][]const u8{};
 
+pub const tn_731_explorers = [_]Explorer{};
+
 pub const tn_731 = Chain{
     .name = "Telcoin Network",
     .chain = "TEL",
@@ -15466,7 +15638,7 @@ pub const tn_731 = Chain{
         .decimals = 18,
     },
     .info_url = "https://telcoin.network",
-    .explorers = &.{},
+    .explorers = &tn_731_explorers,
 };
 
 pub const pob_739_rpcs = [_][]const u8{
@@ -15856,6 +16028,8 @@ pub const cth_777_rpcs = [_][]const u8{
     "https://node.cheapeth.org/rpc",
 };
 
+pub const cth_777_explorers = [_]Explorer{};
+
 pub const cth_777 = Chain{
     .name = "cheapETH",
     .chain = "cheapETH",
@@ -15869,7 +16043,7 @@ pub const cth_777 = Chain{
         .decimals = 18,
     },
     .info_url = "https://cheapeth.org/",
-    .explorers = &.{},
+    .explorers = &cth_777_explorers,
 };
 
 pub const ritual_784_rpcs = [_][]const u8{
@@ -16090,6 +16264,8 @@ pub const haic_803_rpcs = [_][]const u8{
     "https://orig.haichain.io/",
 };
 
+pub const haic_803_explorers = [_]Explorer{};
+
 pub const haic_803 = Chain{
     .name = "Haic",
     .chain = "Haic",
@@ -16103,7 +16279,7 @@ pub const haic_803 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.haichain.io/",
-    .explorers = &.{},
+    .explorers = &haic_803_explorers,
 };
 
 pub const Evoz_805_rpcs = [_][]const u8{
@@ -16137,6 +16313,8 @@ pub const PFTEST_808_rpcs = [_][]const u8{
     "https://subnets.avax.network/portal-fantasy/testnet/rpc",
 };
 
+pub const PFTEST_808_explorers = [_]Explorer{};
+
 pub const PFTEST_808 = Chain{
     .name = "Portal Fantasy Chain Test",
     .chain = "PF",
@@ -16150,7 +16328,7 @@ pub const PFTEST_808 = Chain{
         .decimals = 18,
     },
     .info_url = "https://portalfantasy.io",
-    .explorers = &.{},
+    .explorers = &PFTEST_808_explorers,
 };
 
 pub const h1_810_rpcs = [_][]const u8{
@@ -16223,6 +16401,8 @@ pub const firechan_zkEVM_814_rpcs = [_][]const u8{
     "https://rpc-zkevm.firestation.io",
 };
 
+pub const firechan_zkEVM_814_explorers = [_]Explorer{};
+
 pub const firechan_zkEVM_814 = Chain{
     .name = "Firechain zkEVM",
     .chain = "Firechain",
@@ -16236,7 +16416,7 @@ pub const firechan_zkEVM_814 = Chain{
         .decimals = 18,
     },
     .info_url = "https://docs.thefirechain.com/",
-    .explorers = &.{},
+    .explorers = &firechan_zkEVM_814_explorers,
 };
 
 pub const BOC_818_rpcs = [_][]const u8{
@@ -16300,6 +16480,8 @@ pub const clo_820 = Chain{
 
 pub const tclo_821_rpcs = [_][]const u8{};
 
+pub const tclo_821_explorers = [_]Explorer{};
+
 pub const tclo_821 = Chain{
     .name = "Callisto Testnet Deprecated",
     .chain = "CLO",
@@ -16313,7 +16495,7 @@ pub const tclo_821 = Chain{
         .decimals = 18,
     },
     .info_url = "https://callisto.network",
-    .explorers = &.{},
+    .explorers = &tclo_821_explorers,
 };
 
 pub const runic_testnet_822_rpcs = [_][]const u8{
@@ -16604,6 +16786,8 @@ pub const radius_testnet_863_rpcs = [_][]const u8{
     "https://dev-secure.rpc.theradius.xyz",
 };
 
+pub const radius_testnet_863_explorers = [_]Explorer{};
+
 pub const radius_testnet_863 = Chain{
     .name = "Radius Testnet",
     .chain = "Radius",
@@ -16617,7 +16801,7 @@ pub const radius_testnet_863 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.theradius.xyz/",
-    .explorers = &.{},
+    .explorers = &radius_testnet_863_explorers,
 };
 
 pub const FSCMainnet_868_rpcs = [_][]const u8{
@@ -16680,6 +16864,8 @@ pub const AMN_870_rpcs = [_][]const u8{
     "https://auto-evm.mainnet.autonomys.xyz/ws",
 };
 
+pub const AMN_870_explorers = [_]Explorer{};
+
 pub const AMN_870 = Chain{
     .name = "Autonomys Mainnet",
     .chain = "autonomys-mainnet",
@@ -16693,7 +16879,7 @@ pub const AMN_870 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.autonomys.xyz",
-    .explorers = &.{},
+    .explorers = &AMN_870_explorers,
 };
 
 pub const telc_871_rpcs = [_][]const u8{
@@ -17108,6 +17294,8 @@ pub const ault_904 = Chain{
 
 pub const PF_909_rpcs = [_][]const u8{};
 
+pub const PF_909_explorers = [_]Explorer{};
+
 pub const PF_909 = Chain{
     .name = "Portal Fantasy Chain",
     .chain = "PF",
@@ -17121,12 +17309,14 @@ pub const PF_909 = Chain{
         .decimals = 18,
     },
     .info_url = "https://portalfantasy.io",
-    .explorers = &.{},
+    .explorers = &PF_909_explorers,
 };
 
 pub const DBONE_910_rpcs = [_][]const u8{
     "https://layer1test.decentrabone.com",
 };
+
+pub const DBONE_910_explorers = [_]Explorer{};
 
 pub const DBONE_910 = Chain{
     .name = "DecentraBone Layer1 Testnet",
@@ -17141,7 +17331,7 @@ pub const DBONE_910 = Chain{
         .decimals = 18,
     },
     .info_url = "https://decentrabone.com",
-    .explorers = &.{},
+    .explorers = &DBONE_910_explorers,
 };
 
 pub const TAPROOT_Mainnet_911_rpcs = [_][]const u8{
@@ -17311,6 +17501,8 @@ pub const zel_935_rpcs = [_][]const u8{
     "https://eth-rpc.node1.zano.org",
 };
 
+pub const zel_935_explorers = [_]Explorer{};
+
 pub const zel_935 = Chain{
     .name = "Zano Execution Layer",
     .chain = "ZEL",
@@ -17324,7 +17516,7 @@ pub const zel_935 = Chain{
         .decimals = 18,
     },
     .info_url = "https://zano.com",
-    .explorers = &.{},
+    .explorers = &zel_935_explorers,
 };
 
 pub const haust_938_rpcs = [_][]const u8{
@@ -17358,6 +17550,8 @@ pub const tpls_940_rpcs = [_][]const u8{
     "https://rpc.v2.testnet.pulsechain.com/",
 };
 
+pub const tpls_940_explorers = [_]Explorer{};
+
 pub const tpls_940 = Chain{
     .name = "PulseChain Testnet",
     .chain = "tPLS",
@@ -17371,12 +17565,14 @@ pub const tpls_940 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pulsechain.com/",
-    .explorers = &.{},
+    .explorers = &tpls_940_explorers,
 };
 
 pub const t2bpls_941_rpcs = [_][]const u8{
     "https://rpc.v2b.testnet.pulsechain.com/",
 };
+
+pub const t2bpls_941_explorers = [_]Explorer{};
 
 pub const t2bpls_941 = Chain{
     .name = "PulseChain Testnet v2b",
@@ -17391,12 +17587,14 @@ pub const t2bpls_941 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pulsechain.com/",
-    .explorers = &.{},
+    .explorers = &t2bpls_941_explorers,
 };
 
 pub const t3pls_942_rpcs = [_][]const u8{
     "https://rpc.v3.testnet.pulsechain.com/",
 };
+
+pub const t3pls_942_explorers = [_]Explorer{};
 
 pub const t3pls_942 = Chain{
     .name = "PulseChain Testnet v3",
@@ -17411,7 +17609,7 @@ pub const t3pls_942 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pulsechain.com/",
-    .explorers = &.{},
+    .explorers = &t3pls_942_explorers,
 };
 
 pub const t4pls_943_rpcs = [_][]const u8{
@@ -17503,6 +17701,8 @@ pub const bittensor_evm_testnet_945 = Chain{
 
 pub const munode_956_rpcs = [_][]const u8{};
 
+pub const munode_956_explorers = [_]Explorer{};
+
 pub const munode_956 = Chain{
     .name = "muNode Testnet",
     .chain = "munode",
@@ -17516,7 +17716,7 @@ pub const munode_956 = Chain{
         .decimals = 18,
     },
     .info_url = "https://munode.dev/",
-    .explorers = &.{},
+    .explorers = &munode_956_explorers,
 };
 
 pub const lyra_957_rpcs = [_][]const u8{
@@ -17577,6 +17777,8 @@ pub const bittensor_evm_mainnet_964_rpcs = [_][]const u8{
     "https://lite.chain.opentensor.ai",
 };
 
+pub const bittensor_evm_mainnet_964_explorers = [_]Explorer{};
+
 pub const bittensor_evm_mainnet_964 = Chain{
     .name = "Subtensor EVM",
     .chain = "Bittensor",
@@ -17590,7 +17792,7 @@ pub const bittensor_evm_mainnet_964 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bittensor.com/",
-    .explorers = &.{},
+    .explorers = &bittensor_evm_mainnet_964_explorers,
 };
 
 pub const dgram_968_rpcs = [_][]const u8{
@@ -17676,6 +17878,8 @@ pub const ccn_970 = Chain{
 
 pub const Huygens_971_rpcs = [_][]const u8{};
 
+pub const Huygens_971_explorers = [_]Explorer{};
+
 pub const Huygens_971 = Chain{
     .name = "Oort Huygens",
     .chain = "Huygens",
@@ -17689,7 +17893,7 @@ pub const Huygens_971 = Chain{
         .decimals = 18,
     },
     .info_url = "https://oortech.com",
-    .explorers = &.{},
+    .explorers = &Huygens_971_explorers,
 };
 
 pub const Ascraeus_972_rpcs = [_][]const u8{
@@ -17751,6 +17955,8 @@ pub const yeti_977_rpcs = [_][]const u8{
     "https://api.nepalblockchain.network",
 };
 
+pub const yeti_977_explorers = [_]Explorer{};
+
 pub const yeti_977 = Chain{
     .name = "Nepal Blockchain Network",
     .chain = "YETI",
@@ -17764,7 +17970,7 @@ pub const yeti_977 = Chain{
         .decimals = 18,
     },
     .info_url = "https://nepalblockchain.network",
-    .explorers = &.{},
+    .explorers = &yeti_977_explorers,
 };
 
 pub const sexyTestnet_979_rpcs = [_][]const u8{
@@ -18069,6 +18275,8 @@ pub const bnc_996_rpcs = [_][]const u8{
     "https://hk.p.bifrost-rpc.liebi.com",
 };
 
+pub const bnc_996_explorers = [_]Explorer{};
+
 pub const bnc_996 = Chain{
     .name = "Bifrost Polkadot Mainnet",
     .chain = "Bifrost",
@@ -18082,7 +18290,7 @@ pub const bnc_996 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bifrost.io/",
-    .explorers = &.{},
+    .explorers = &bnc_996_explorers,
 };
 
 pub const T5ire_997_rpcs = [_][]const u8{
@@ -18117,6 +18325,8 @@ pub const hype_evm_testnet_998_rpcs = [_][]const u8{
     "https://api.hyperliquid-testnet.xyz/evm",
 };
 
+pub const hype_evm_testnet_998_explorers = [_]Explorer{};
+
 pub const hype_evm_testnet_998 = Chain{
     .name = "Hyperliquid EVM Testnet",
     .chain = "HYPE",
@@ -18130,7 +18340,7 @@ pub const hype_evm_testnet_998 = Chain{
         .decimals = 18,
     },
     .info_url = "https://hyperfoundation.org/",
-    .explorers = &.{},
+    .explorers = &hype_evm_testnet_998_explorers,
 };
 
 pub const hyper_evm_999_rpcs = [_][]const u8{
@@ -18279,6 +18489,8 @@ pub const tlemx_1005_rpcs = [_][]const u8{
     "https://rpc.testnet.allthingslemon.io",
 };
 
+pub const tlemx_1005_explorers = [_]Explorer{};
+
 pub const tlemx_1005 = Chain{
     .name = "LemonChainTestnet",
     .chain = "tLEMX",
@@ -18292,13 +18504,15 @@ pub const tlemx_1005 = Chain{
         .decimals = 18,
     },
     .info_url = "https://dapp.allthingslemon.io/home",
-    .explorers = &.{},
+    .explorers = &tlemx_1005_explorers,
 };
 
 pub const lemx_1006_rpcs = [_][]const u8{
     "https://rpc.lemonchain.io",
     "https://rpc.allthingslemon.io",
 };
+
+pub const lemx_1006_explorers = [_]Explorer{};
 
 pub const lemx_1006 = Chain{
     .name = "LemonChain",
@@ -18313,12 +18527,14 @@ pub const lemx_1006 = Chain{
         .decimals = 18,
     },
     .info_url = "https://dapp.allthingslemon.io/home",
-    .explorers = &.{},
+    .explorers = &lemx_1006_explorers,
 };
 
 pub const tnew_1007_rpcs = [_][]const u8{
     "https://rpc1.newchain.newtonproject.org",
 };
+
+pub const tnew_1007_explorers = [_]Explorer{};
 
 pub const tnew_1007 = Chain{
     .name = "Newton Testnet",
@@ -18333,7 +18549,7 @@ pub const tnew_1007 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.newtonproject.org/",
-    .explorers = &.{},
+    .explorers = &tnew_1007_explorers,
 };
 
 pub const eun_1008_rpcs = [_][]const u8{
@@ -18397,6 +18613,8 @@ pub const EVC_1010_rpcs = [_][]const u8{
     "https://meta.evrice.com",
 };
 
+pub const EVC_1010_explorers = [_]Explorer{};
+
 pub const EVC_1010 = Chain{
     .name = "Evrice Network",
     .chain = "EVC",
@@ -18410,7 +18628,7 @@ pub const EVC_1010 = Chain{
         .decimals = 18,
     },
     .info_url = "https://evrice.com",
-    .explorers = &.{},
+    .explorers = &EVC_1010_explorers,
 };
 
 pub const rebusclassic_1011_rpcs = [_][]const u8{
@@ -18448,6 +18666,8 @@ pub const new_1012_rpcs = [_][]const u8{
     "https://global.rpc.mainnet.newtonproject.org",
 };
 
+pub const new_1012_explorers = [_]Explorer{};
+
 pub const new_1012 = Chain{
     .name = "Newton",
     .chain = "NEW",
@@ -18461,7 +18681,7 @@ pub const new_1012 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.newtonproject.org/",
-    .explorers = &.{},
+    .explorers = &new_1012_explorers,
 };
 
 pub const phase_1015_rpcs = [_][]const u8{
@@ -18549,6 +18769,8 @@ pub const nura_1020 = Chain{
 
 pub const sku_1022_rpcs = [_][]const u8{};
 
+pub const sku_1022_explorers = [_]Explorer{};
+
 pub const sku_1022 = Chain{
     .name = "Sakura",
     .chain = "Sakura",
@@ -18562,10 +18784,12 @@ pub const sku_1022 = Chain{
         .decimals = 18,
     },
     .info_url = "https://clover.finance/sakura",
-    .explorers = &.{},
+    .explorers = &sku_1022_explorers,
 };
 
 pub const tclv_1023_rpcs = [_][]const u8{};
+
+pub const tclv_1023_explorers = [_]Explorer{};
 
 pub const tclv_1023 = Chain{
     .name = "Clover Testnet",
@@ -18580,12 +18804,14 @@ pub const tclv_1023 = Chain{
         .decimals = 18,
     },
     .info_url = "https://clover.finance",
-    .explorers = &.{},
+    .explorers = &tclv_1023_explorers,
 };
 
 pub const clv_1024_rpcs = [_][]const u8{
     "https://api-para.clover.finance",
 };
+
+pub const clv_1024_explorers = [_]Explorer{};
 
 pub const clv_1024 = Chain{
     .name = "CLV Parachain",
@@ -18600,7 +18826,7 @@ pub const clv_1024 = Chain{
         .decimals = 18,
     },
     .info_url = "https://clv.org",
-    .explorers = &.{},
+    .explorers = &clv_1024_explorers,
 };
 
 pub const tbtt_deprecated_1028_rpcs = [_][]const u8{
@@ -19645,6 +19871,8 @@ pub const qry_1129 = Chain{
 
 pub const DFI_1130_rpcs = [_][]const u8{};
 
+pub const DFI_1130_explorers = [_]Explorer{};
+
 pub const DFI_1130 = Chain{
     .name = "DeFiChain EVM Network Mainnet",
     .chain = "defichain-evm",
@@ -19658,10 +19886,12 @@ pub const DFI_1130 = Chain{
         .decimals = 18,
     },
     .info_url = "https://meta.defichain.com/",
-    .explorers = &.{},
+    .explorers = &DFI_1130_explorers,
 };
 
 pub const DFI_T_1131_rpcs = [_][]const u8{};
+
+pub const DFI_T_1131_explorers = [_]Explorer{};
 
 pub const DFI_T_1131 = Chain{
     .name = "DeFiChain EVM Network Testnet",
@@ -19676,7 +19906,7 @@ pub const DFI_T_1131 = Chain{
         .decimals = 18,
     },
     .info_url = "https://meta.defichain.com/",
-    .explorers = &.{},
+    .explorers = &DFI_T_1131_explorers,
 };
 
 pub const changi_1133_rpcs = [_][]const u8{
@@ -19793,6 +20023,8 @@ pub const MATH_1139_rpcs = [_][]const u8{
     "https://mathchain-us.maiziqianbao.net/rpc",
 };
 
+pub const MATH_1139_explorers = [_]Explorer{};
+
 pub const MATH_1139 = Chain{
     .name = "MathChain",
     .chain = "MATH",
@@ -19806,12 +20038,14 @@ pub const MATH_1139 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mathchain.org",
-    .explorers = &.{},
+    .explorers = &MATH_1139_explorers,
 };
 
 pub const tMATH_1140_rpcs = [_][]const u8{
     "https://galois-hk.maiziqianbao.net/rpc",
 };
+
+pub const tMATH_1140_explorers = [_]Explorer{};
 
 pub const tMATH_1140 = Chain{
     .name = "MathChain Testnet",
@@ -19826,12 +20060,14 @@ pub const tMATH_1140 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mathchain.org",
-    .explorers = &.{},
+    .explorers = &tMATH_1140_explorers,
 };
 
 pub const ion_1143_rpcs = [_][]const u8{
     "https://ion.qaflanti.ir/api/rpc",
 };
+
+pub const ion_1143_explorers = [_]Explorer{};
 
 pub const ion_1143 = Chain{
     .name = "ION Network",
@@ -19846,7 +20082,7 @@ pub const ion_1143 = Chain{
         .decimals = 4,
     },
     .info_url = "https://ion.qaflanti.ir",
-    .explorers = &.{},
+    .explorers = &ion_1143_explorers,
 };
 
 pub const tFLAG_1147_rpcs = [_][]const u8{
@@ -20209,6 +20445,8 @@ pub const avis_1201_rpcs = [_][]const u8{
     "https://seed5.evanesco.org:8547",
 };
 
+pub const avis_1201_explorers = [_]Explorer{};
+
 pub const avis_1201 = Chain{
     .name = "Evanesco Testnet",
     .chain = "Evanesco Testnet",
@@ -20222,7 +20460,7 @@ pub const avis_1201 = Chain{
         .decimals = 18,
     },
     .info_url = "https://evanesco.org/",
-    .explorers = &.{},
+    .explorers = &avis_1201_explorers,
 };
 
 pub const wtt_1202_rpcs = [_][]const u8{
@@ -20283,6 +20521,8 @@ pub const caisepolia_1210_rpcs = [_][]const u8{
     "https://testnet-rpc.cuckoo.network",
 };
 
+pub const caisepolia_1210_explorers = [_]Explorer{};
+
 pub const caisepolia_1210 = Chain{
     .name = "Cuckoo Sepolia",
     .chain = "CuckooAI",
@@ -20296,7 +20536,7 @@ pub const caisepolia_1210 = Chain{
         .decimals = 18,
     },
     .info_url = "https://cuckoo.network",
-    .explorers = &.{},
+    .explorers = &caisepolia_1210_explorers,
 };
 
 pub const tADF_1212_rpcs = [_][]const u8{
@@ -20411,6 +20651,8 @@ pub const Cycle_1221_rpcs = [_][]const u8{
     "https://rpc-testnet.cyclenetwork.io",
 };
 
+pub const Cycle_1221_explorers = [_]Explorer{};
+
 pub const Cycle_1221 = Chain{
     .name = "Cycle Network Testnet",
     .chain = "ETH",
@@ -20424,12 +20666,14 @@ pub const Cycle_1221 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.cyclenetwork.io/",
-    .explorers = &.{},
+    .explorers = &Cycle_1221_explorers,
 };
 
 pub const cyclej_1223_rpcs = [_][]const u8{
     "https://jellyfish-rpc-testnet.cyclenetwork.io",
 };
+
+pub const cyclej_1223_explorers = [_]Explorer{};
 
 pub const cyclej_1223 = Chain{
     .name = "Cycle Network Testnet Jellyfish",
@@ -20444,7 +20688,7 @@ pub const cyclej_1223 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.cyclenetwork.io/",
-    .explorers = &.{},
+    .explorers = &cyclej_1223_explorers,
 };
 
 pub const hyb_deprecated_1224_rpcs = [_][]const u8{
@@ -20532,6 +20776,8 @@ pub const cyclec_1228_rpcs = [_][]const u8{
     "https://cuttlefish-rpc-testnet.cyclenetwork.io",
 };
 
+pub const cyclec_1228_explorers = [_]Explorer{};
+
 pub const cyclec_1228 = Chain{
     .name = "Cycle Network Testnet Cuttlefish",
     .chain = "ETH",
@@ -20545,7 +20791,7 @@ pub const cyclec_1228 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.cyclenetwork.io/",
-    .explorers = &.{},
+    .explorers = &cyclec_1228_explorers,
 };
 
 pub const xzo_1229_rpcs = [_][]const u8{
@@ -20714,6 +20960,8 @@ pub const bak_1236_rpcs = [_][]const u8{
     "https://rpc.brainark.online",
 };
 
+pub const bak_1236_explorers = [_]Explorer{};
+
 pub const bak_1236 = Chain{
     .name = "BrainArk",
     .chain = "BAK",
@@ -20727,10 +20975,12 @@ pub const bak_1236 = Chain{
         .decimals = 18,
     },
     .info_url = "https://brainark.online",
-    .explorers = &.{},
+    .explorers = &bak_1236_explorers,
 };
 
 pub const aer_testnet_1237_rpcs = [_][]const u8{};
+
+pub const aer_testnet_1237_explorers = [_]Explorer{};
 
 pub const aer_testnet_1237 = Chain{
     .name = "AEREDIUM Testnet 1",
@@ -20745,10 +20995,12 @@ pub const aer_testnet_1237 = Chain{
         .decimals = 18,
     },
     .info_url = "https://aeredium.io",
-    .explorers = &.{},
+    .explorers = &aer_testnet_1237_explorers,
 };
 
 pub const ARC_1243_rpcs = [_][]const u8{};
+
+pub const ARC_1243_explorers = [_]Explorer{};
 
 pub const ARC_1243 = Chain{
     .name = "ARC Mainnet",
@@ -20763,10 +21015,12 @@ pub const ARC_1243 = Chain{
         .decimals = 18,
     },
     .info_url = "https://archiechain.io/",
-    .explorers = &.{},
+    .explorers = &ARC_1243_explorers,
 };
 
 pub const TARC_1244_rpcs = [_][]const u8{};
+
+pub const TARC_1244_explorers = [_]Explorer{};
 
 pub const TARC_1244 = Chain{
     .name = "ARC Testnet",
@@ -20781,7 +21035,7 @@ pub const TARC_1244 = Chain{
         .decimals = 18,
     },
     .info_url = "https://archiechain.io/",
-    .explorers = &.{},
+    .explorers = &TARC_1244_explorers,
 };
 
 pub const om_1246_rpcs = [_][]const u8{
@@ -21040,6 +21294,8 @@ pub const mriver_1285 = Chain{
 
 pub const mrock_old_1286_rpcs = [_][]const u8{};
 
+pub const mrock_old_1286_explorers = [_]Explorer{};
+
 pub const mrock_old_1286 = Chain{
     .name = "Moonrock old",
     .chain = "MOON",
@@ -21053,7 +21309,7 @@ pub const mrock_old_1286 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &mrock_old_1286_explorers,
 };
 
 pub const mbase_1287_rpcs = [_][]const u8{
@@ -21091,6 +21347,8 @@ pub const mrock_1288_rpcs = [_][]const u8{
     "https://rpc.api.moonrock.moonbeam.network",
 };
 
+pub const mrock_1288_explorers = [_]Explorer{};
+
 pub const mrock_1288 = Chain{
     .name = "Moonrock",
     .chain = "MOON",
@@ -21104,7 +21362,7 @@ pub const mrock_1288 = Chain{
         .decimals = 18,
     },
     .info_url = "https://docs.moonbeam.network/learn/platform/networks/overview/",
-    .explorers = &.{},
+    .explorers = &mrock_1288_explorers,
 };
 
 pub const swtr_testnet_1291_rpcs = [_][]const u8{
@@ -21641,6 +21899,8 @@ pub const geth_1337_rpcs = [_][]const u8{
     "http://127.0.0.1:8545",
 };
 
+pub const geth_1337_explorers = [_]Explorer{};
+
 pub const geth_1337 = Chain{
     .name = "Geth Testnet",
     .chain = "ETH",
@@ -21654,7 +21914,7 @@ pub const geth_1337 = Chain{
         .decimals = 18,
     },
     .info_url = "https://geth.ethereum.org",
-    .explorers = &.{},
+    .explorers = &geth_1337_explorers,
 };
 
 pub const ATL_1338_rpcs = [_][]const u8{
@@ -22127,6 +22387,8 @@ pub const lrx_1410 = Chain{
 
 pub const silicon_sepolia_testnet_deprecated_1414_rpcs = [_][]const u8{};
 
+pub const silicon_sepolia_testnet_deprecated_1414_explorers = [_]Explorer{};
+
 pub const silicon_sepolia_testnet_deprecated_1414 = Chain{
     .name = "Silicon zkEVM Sepolia Testnet(Deprecated)",
     .chain = "Silicon",
@@ -22140,7 +22402,7 @@ pub const silicon_sepolia_testnet_deprecated_1414 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &silicon_sepolia_testnet_deprecated_1414_explorers,
 };
 
 pub const testnet_zkEVM_mango_pre_audit_upgraded_1422_rpcs = [_][]const u8{};
@@ -22282,6 +22544,8 @@ pub const LAS_1440_rpcs = [_][]const u8{
     "https://gamma.mainnet.livingassets.io/rpc",
 };
 
+pub const LAS_1440_explorers = [_]Explorer{};
+
 pub const LAS_1440 = Chain{
     .name = "Living Assets Mainnet",
     .chain = "LAS",
@@ -22295,7 +22559,7 @@ pub const LAS_1440 = Chain{
         .decimals = 18,
     },
     .info_url = "https://dev.livingassets.io/",
-    .explorers = &.{},
+    .explorers = &LAS_1440_explorers,
 };
 
 pub const testnet_zkEVM_mango_1442_rpcs = [_][]const u8{
@@ -23116,6 +23380,8 @@ pub const cate_1618_rpcs = [_][]const u8{
     "https://send.catechain.com",
 };
 
+pub const cate_1618_explorers = [_]Explorer{};
+
 pub const cate_1618 = Chain{
     .name = "Catecoin Chain Mainnet",
     .chain = "Catechain",
@@ -23129,12 +23395,14 @@ pub const cate_1618 = Chain{
         .decimals = 18,
     },
     .info_url = "https://catechain.com",
-    .explorers = &.{},
+    .explorers = &cate_1618_explorers,
 };
 
 pub const ath_1620_rpcs = [_][]const u8{
     "https://rpc.atheios.org/",
 };
+
+pub const ath_1620_explorers = [_]Explorer{};
 
 pub const ath_1620 = Chain{
     .name = "Atheios",
@@ -23149,7 +23417,7 @@ pub const ath_1620 = Chain{
         .decimals = 18,
     },
     .info_url = "https://atheios.org",
-    .explorers = &.{},
+    .explorers = &ath_1620_explorers,
 };
 
 pub const gravity_1625_rpcs = [_][]const u8{
@@ -23302,6 +23570,8 @@ pub const bta_1657_rpcs = [_][]const u8{
     "https://dataseed1.btachain.com/",
 };
 
+pub const bta_1657_explorers = [_]Explorer{};
+
 pub const bta_1657 = Chain{
     .name = "Btachain",
     .chain = "btachain",
@@ -23315,7 +23585,7 @@ pub const bta_1657 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bitcoinasset.io/",
-    .explorers = &.{},
+    .explorers = &bta_1657_explorers,
 };
 
 pub const Liquichain_1662_rpcs = [_][]const u8{
@@ -23347,6 +23617,8 @@ pub const Liquichain_1662 = Chain{
 
 pub const Gobi_1663_rpcs = [_][]const u8{};
 
+pub const Gobi_1663_explorers = [_]Explorer{};
+
 pub const Gobi_1663 = Chain{
     .name = "Horizen Gobi Testnet",
     .chain = "Gobi",
@@ -23360,7 +23632,7 @@ pub const Gobi_1663 = Chain{
         .decimals = 18,
     },
     .info_url = "https://horizen.io/",
-    .explorers = &.{},
+    .explorers = &Gobi_1663_explorers,
 };
 
 pub const pharos_1672_rpcs = [_][]const u8{
@@ -23448,6 +23720,8 @@ pub const LUDAN_1688_rpcs = [_][]const u8{
     "https://rpc.ludan.org/",
 };
 
+pub const LUDAN_1688_explorers = [_]Explorer{};
+
 pub const LUDAN_1688 = Chain{
     .name = "LUDAN Mainnet",
     .chain = "LUDAN",
@@ -23461,7 +23735,7 @@ pub const LUDAN_1688 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.ludan.org/",
-    .explorers = &.{},
+    .explorers = &LUDAN_1688_explorers,
 };
 
 pub const NERO_1689_rpcs = [_][]const u8{
@@ -23574,6 +23848,8 @@ pub const tTBSI_1708 = Chain{
 
 pub const acid_1714_rpcs = [_][]const u8{};
 
+pub const acid_1714_explorers = [_]Explorer{};
+
 pub const acid_1714 = Chain{
     .name = "ACiD",
     .chain = "ACID",
@@ -23587,7 +23863,7 @@ pub const acid_1714 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/NoBanks/ACiD",
-    .explorers = &.{},
+    .explorers = &acid_1714_explorers,
 };
 
 pub const DRC_1717_rpcs = [_][]const u8{
@@ -23648,6 +23924,8 @@ pub const OBS_1719_rpcs = [_][]const u8{
     "https://kr-4.pixelzx.com",
 };
 
+pub const OBS_1719_explorers = [_]Explorer{};
+
 pub const OBS_1719 = Chain{
     .name = "Obsidian Mainnet",
     .chain = "OBS",
@@ -23661,7 +23939,7 @@ pub const OBS_1719 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pistonx.neocities.org/",
-    .explorers = &.{},
+    .explorers = &OBS_1719_explorers,
 };
 
 pub const ethpar_1727_rpcs = [_][]const u8{
@@ -23722,6 +24000,8 @@ pub const FUGA_1732_rpcs = [_][]const u8{
     "https://rpc.fuga.blue",
 };
 
+pub const FUGA_1732_explorers = [_]Explorer{};
+
 pub const FUGA_1732 = Chain{
     .name = "Fuga Mainnet",
     .chain = "Fuga",
@@ -23735,12 +24015,14 @@ pub const FUGA_1732 = Chain{
         .decimals = 18,
     },
     .info_url = "https://fuga.one",
-    .explorers = &.{},
+    .explorers = &FUGA_1732_explorers,
 };
 
 pub const FUGA_T_1733_rpcs = [_][]const u8{
     "https://rpc-testnet.fuga.blue",
 };
+
+pub const FUGA_T_1733_explorers = [_]Explorer{};
 
 pub const FUGA_T_1733 = Chain{
     .name = "Fuga Testnet",
@@ -23755,12 +24037,14 @@ pub const FUGA_T_1733 = Chain{
         .decimals = 18,
     },
     .info_url = "https://fuga.one",
-    .explorers = &.{},
+    .explorers = &FUGA_T_1733_explorers,
 };
 
 pub const FUGA_D_1734_rpcs = [_][]const u8{
     "https://rpc-develop.fuga.blue",
 };
+
+pub const FUGA_D_1734_explorers = [_]Explorer{};
 
 pub const FUGA_D_1734 = Chain{
     .name = "Fuga Develop",
@@ -23775,7 +24059,7 @@ pub const FUGA_D_1734 = Chain{
         .decimals = 18,
     },
     .info_url = "https://fuga.one",
-    .explorers = &.{},
+    .explorers = &FUGA_D_1734_explorers,
 };
 
 pub const metall2_testnet_1740_rpcs = [_][]const u8{
@@ -24284,6 +24568,8 @@ pub const tsf_1856_rpcs = [_][]const u8{
     "https://tsfapi.europool.me",
 };
 
+pub const tsf_1856_explorers = [_]Explorer{};
+
 pub const tsf_1856 = Chain{
     .name = "Teslafunds",
     .chain = "TSF",
@@ -24297,7 +24583,7 @@ pub const tsf_1856 = Chain{
         .decimals = 18,
     },
     .info_url = "https://teslafunds.io",
-    .explorers = &.{},
+    .explorers = &tsf_1856_explorers,
 };
 
 pub const soneium_1868_rpcs = [_][]const u8{
@@ -24613,6 +24899,8 @@ pub const kwala_1905_rpcs = [_][]const u8{
     "https://rpc-ohio.kwala.network",
 };
 
+pub const kwala_1905_explorers = [_]Explorer{};
+
 pub const kwala_1905 = Chain{
     .name = "KWALA",
     .chain = "KWALA",
@@ -24626,12 +24914,14 @@ pub const kwala_1905 = Chain{
         .decimals = 18,
     },
     .info_url = "https://kwala.network",
-    .explorers = &.{},
+    .explorers = &kwala_1905_explorers,
 };
 
 pub const kwala_stagenet_1906_rpcs = [_][]const u8{
     "https://qa-kwala-rpc-node.p2eppl.com",
 };
+
+pub const kwala_stagenet_1906_explorers = [_]Explorer{};
 
 pub const kwala_stagenet_1906 = Chain{
     .name = "KWALA Stagenet",
@@ -24646,7 +24936,7 @@ pub const kwala_stagenet_1906 = Chain{
         .decimals = 18,
     },
     .info_url = "https://kwala.network",
-    .explorers = &.{},
+    .explorers = &kwala_stagenet_1906_explorers,
 };
 
 pub const bitci_1907_rpcs = [_][]const u8{
@@ -24734,6 +25024,8 @@ pub const kwala_devnet_1910_rpcs = [_][]const u8{
     "https://dev-kwala-rpc-node.p2eppl.com",
 };
 
+pub const kwala_devnet_1910_explorers = [_]Explorer{};
+
 pub const kwala_devnet_1910 = Chain{
     .name = "KWALA Devnet",
     .chain = "KWALA",
@@ -24747,7 +25039,7 @@ pub const kwala_devnet_1910 = Chain{
         .decimals = 18,
     },
     .info_url = "https://kwala.network",
-    .explorers = &.{},
+    .explorers = &kwala_devnet_1910_explorers,
 };
 
 pub const scal_1911_rpcs = [_][]const u8{
@@ -24835,6 +25127,8 @@ pub const UPBEth_1918_rpcs = [_][]const u8{
     "https://testnet.crescdi.pub.ro",
 };
 
+pub const UPBEth_1918_explorers = [_]Explorer{};
+
 pub const UPBEth_1918 = Chain{
     .name = "UPB CRESCDI Testnet",
     .chain = "UPBEth",
@@ -24848,7 +25142,7 @@ pub const UPBEth_1918 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mobylab.docs.crescdi.pub.ro/blog/UPB-CRESCDI-Testnet",
-    .explorers = &.{},
+    .explorers = &UPBEth_1918_explorers,
 };
 
 pub const turkchain_1919_rpcs = [_][]const u8{
@@ -25103,6 +25397,8 @@ pub const soneium_minato_1946 = Chain{
 
 pub const qms_1948_rpcs = [_][]const u8{};
 
+pub const qms_1948_explorers = [_]Explorer{};
+
 pub const qms_1948 = Chain{
     .name = "QMS",
     .chain = "QMS",
@@ -25116,7 +25412,7 @@ pub const qms_1948 = Chain{
         .decimals = 18,
     },
     .info_url = "https://qms.finance",
-    .explorers = &.{},
+    .explorers = &qms_1948_explorers,
 };
 
 pub const tbio_1949_rpcs = [_][]const u8{
@@ -25150,6 +25446,8 @@ pub const dchain_mainnet_1951_rpcs = [_][]const u8{
     "https://mainnet.d-chain.network/ext/bc/2ZiR1Bro5E59siVuwdNuRFzqL95NkvkbzyLBdrsYR9BLSHV7H4/rpc",
 };
 
+pub const dchain_mainnet_1951_explorers = [_]Explorer{};
+
 pub const dchain_mainnet_1951 = Chain{
     .name = "D-Chain Mainnet",
     .chain = "D-Chain",
@@ -25163,7 +25461,7 @@ pub const dchain_mainnet_1951 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &dchain_mainnet_1951_explorers,
 };
 
 pub const tokb_1952_rpcs = [_][]const u8{
@@ -25419,6 +25717,8 @@ pub const atlr_1971_rpcs = [_][]const u8{
     "https://1971.network/atlr",
 };
 
+pub const atlr_1971_explorers = [_]Explorer{};
+
 pub const atlr_1971 = Chain{
     .name = "Atelier",
     .chain = "ALTR",
@@ -25432,7 +25732,7 @@ pub const atlr_1971 = Chain{
         .decimals = 18,
     },
     .info_url = "https://1971.network/",
-    .explorers = &.{},
+    .explorers = &atlr_1971_explorers,
 };
 
 pub const rede_1972_rpcs = [_][]const u8{
@@ -25658,6 +25958,8 @@ pub const egem_1987_rpcs = [_][]const u8{
     "https://jsonrpc.egem.io/custom",
 };
 
+pub const egem_1987_explorers = [_]Explorer{};
+
 pub const egem_1987 = Chain{
     .name = "EtherGem",
     .chain = "EGEM",
@@ -25671,12 +25973,14 @@ pub const egem_1987 = Chain{
         .decimals = 18,
     },
     .info_url = "https://egem.io",
-    .explorers = &.{},
+    .explorers = &egem_1987_explorers,
 };
 
 pub const lydia_1989_rpcs = [_][]const u8{
     "https://rpc.lydiacoins.com",
 };
+
+pub const lydia_1989_explorers = [_]Explorer{};
 
 pub const lydia_1989 = Chain{
     .name = "Lydia Coin",
@@ -25691,7 +25995,7 @@ pub const lydia_1989 = Chain{
         .decimals = 18,
     },
     .info_url = "https://raas.gelato.network/rollups/details/public/lydia-coin",
-    .explorers = &.{},
+    .explorers = &lydia_1989_explorers,
 };
 
 pub const QIEV3_1990_rpcs = [_][]const u8{
@@ -25753,6 +26057,8 @@ pub const hubblenet_1992_rpcs = [_][]const u8{
     "https://rpc.hubble.exchange",
 };
 
+pub const hubblenet_1992_explorers = [_]Explorer{};
+
 pub const hubblenet_1992 = Chain{
     .name = "Hubble Exchange",
     .chain = "Hubblenet",
@@ -25766,7 +26072,7 @@ pub const hubblenet_1992 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.hubble.exchange",
-    .explorers = &.{},
+    .explorers = &hubblenet_1992_explorers,
 };
 
 pub const b3_sepolia_1993_rpcs = [_][]const u8{
@@ -25825,6 +26131,8 @@ pub const ekta_1994 = Chain{
 
 pub const edxt_1995_rpcs = [_][]const u8{};
 
+pub const edxt_1995_explorers = [_]Explorer{};
+
 pub const edxt_1995 = Chain{
     .name = "edeXa Testnet",
     .chain = "edeXa",
@@ -25838,7 +26146,7 @@ pub const edxt_1995 = Chain{
         .decimals = 18,
     },
     .info_url = "https://edexa.network/",
-    .explorers = &.{},
+    .explorers = &edxt_1995_explorers,
 };
 
 pub const Sanko_1996_rpcs = [_][]const u8{
@@ -26113,6 +26421,8 @@ pub const panarchy_2013_rpcs = [_][]const u8{
     "https://polytopia.org:8545",
 };
 
+pub const panarchy_2013_explorers = [_]Explorer{};
+
 pub const panarchy_2013 = Chain{
     .name = "Panarchy",
     .chain = "Panarchy",
@@ -26126,7 +26436,7 @@ pub const panarchy_2013 = Chain{
         .decimals = 18,
     },
     .info_url = "https://polytopia.org/",
-    .explorers = &.{},
+    .explorers = &panarchy_2013_explorers,
 };
 
 pub const tnow_2014_rpcs = [_][]const u8{
@@ -26393,6 +26703,8 @@ pub const saturn_2024_rpcs = [_][]const u8{
     "https://saturn-rpc.swanchain.io",
 };
 
+pub const saturn_2024_explorers = [_]Explorer{};
+
 pub const saturn_2024 = Chain{
     .name = "Swan Saturn Testnet",
     .chain = "SWAN",
@@ -26406,7 +26718,7 @@ pub const saturn_2024 = Chain{
         .decimals = 18,
     },
     .info_url = "https://swanchain.io/",
-    .explorers = &.{},
+    .explorers = &saturn_2024_explorers,
 };
 
 pub const rpg_2025_rpcs = [_][]const u8{
@@ -26560,6 +26872,8 @@ pub const cfg_2031 = Chain{
 
 pub const ncfg_2032_rpcs = [_][]const u8{};
 
+pub const ncfg_2032_explorers = [_]Explorer{};
+
 pub const ncfg_2032 = Chain{
     .name = "Catalyst",
     .chain = "CFG",
@@ -26573,7 +26887,7 @@ pub const ncfg_2032 = Chain{
         .decimals = 18,
     },
     .info_url = "https://centrifuge.io",
-    .explorers = &.{},
+    .explorers = &ncfg_2032_explorers,
 };
 
 pub const fst_2034_rpcs = [_][]const u8{
@@ -26611,6 +26925,8 @@ pub const phala_2035_rpcs = [_][]const u8{
     "https://rpc.phala.network",
 };
 
+pub const phala_2035_explorers = [_]Explorer{};
+
 pub const phala_2035 = Chain{
     .name = "Phala Network",
     .chain = "ETH",
@@ -26624,7 +26940,7 @@ pub const phala_2035 = Chain{
         .decimals = 18,
     },
     .info_url = "https://phala.network",
-    .explorers = &.{},
+    .explorers = &phala_2035_explorers,
 };
 
 pub const kiwi_2037_rpcs = [_][]const u8{
@@ -26739,6 +27055,8 @@ pub const NEURO_2043_rpcs = [_][]const u8{
     "https://astrosat.origintrail.network",
 };
 
+pub const NEURO_2043_explorers = [_]Explorer{};
+
 pub const NEURO_2043 = Chain{
     .name = "NeuroWeb",
     .chain = "NEUROWEB",
@@ -26752,12 +27070,14 @@ pub const NEURO_2043 = Chain{
         .decimals = 12,
     },
     .info_url = "https://neuroweb.ai",
-    .explorers = &.{},
+    .explorers = &NEURO_2043_explorers,
 };
 
 pub const Shrapnel_2044_rpcs = [_][]const u8{
     "https://subnets.avax.network/shrapnel/mainnet/rpc",
 };
+
+pub const Shrapnel_2044_explorers = [_]Explorer{};
 
 pub const Shrapnel_2044 = Chain{
     .name = "Shrapnel Subnet",
@@ -26772,10 +27092,12 @@ pub const Shrapnel_2044 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.shrapnel.com/",
-    .explorers = &.{},
+    .explorers = &Shrapnel_2044_explorers,
 };
 
 pub const AIW3_2045_rpcs = [_][]const u8{};
+
+pub const AIW3_2045_explorers = [_]Explorer{};
 
 pub const AIW3_2045 = Chain{
     .name = "AIW3 Mainnet",
@@ -26790,7 +27112,7 @@ pub const AIW3_2045 = Chain{
         .decimals = 18,
     },
     .info_url = "https://aiw3.io/",
-    .explorers = &.{},
+    .explorers = &AIW3_2045_explorers,
 };
 
 pub const stos_testnet_2047_rpcs = [_][]const u8{
@@ -27021,6 +27343,8 @@ pub const QKA_2077 = Chain{
 
 pub const air_2088_rpcs = [_][]const u8{};
 
+pub const air_2088_explorers = [_]Explorer{};
+
 pub const air_2088 = Chain{
     .name = "Altair",
     .chain = "AIR",
@@ -27034,10 +27358,12 @@ pub const air_2088 = Chain{
         .decimals = 18,
     },
     .info_url = "https://centrifuge.io",
-    .explorers = &.{},
+    .explorers = &air_2088_explorers,
 };
 
 pub const algl_2089_rpcs = [_][]const u8{};
+
+pub const algl_2089_explorers = [_]Explorer{};
 
 pub const algl_2089 = Chain{
     .name = "Algol",
@@ -27052,7 +27378,7 @@ pub const algl_2089 = Chain{
         .decimals = 18,
     },
     .info_url = "https://centrifuge.io",
-    .explorers = &.{},
+    .explorers = &algl_2089_explorers,
 };
 
 pub const realchaintest_2098_rpcs = [_][]const u8{
@@ -27086,6 +27412,8 @@ pub const pikochain_2099_rpcs = [_][]const u8{
     "https://pikochain.serveousercontent.com",
 };
 
+pub const pikochain_2099_explorers = [_]Explorer{};
+
 pub const pikochain_2099 = Chain{
     .name = "PikoChain",
     .chain = "PIKO",
@@ -27099,7 +27427,7 @@ pub const pikochain_2099 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pikochain.serveousercontent.com",
-    .explorers = &.{},
+    .explorers = &pikochain_2099_explorers,
 };
 
 pub const eco_2100_rpcs = [_][]const u8{
@@ -27409,6 +27737,8 @@ pub const memento_testnet_2129_rpcs = [_][]const u8{
     "https://rpc.memento.zeeve.online",
 };
 
+pub const memento_testnet_2129_explorers = [_]Explorer{};
+
 pub const memento_testnet_2129 = Chain{
     .name = "Memento Testnet 2129 (deprecated)",
     .chain = "Memento",
@@ -27422,7 +27752,7 @@ pub const memento_testnet_2129 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &memento_testnet_2129_explorers,
 };
 
 pub const bigsb_testnet_2136_rpcs = [_][]const u8{
@@ -27456,6 +27786,8 @@ pub const bigsb_2137_rpcs = [_][]const u8{
     "https://market.bigsb.io",
 };
 
+pub const bigsb_2137_explorers = [_]Explorer{};
+
 pub const bigsb_2137 = Chain{
     .name = "BigShortBets",
     .chain = "BIGSB",
@@ -27469,7 +27801,7 @@ pub const bigsb_2137 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bigshortbets.com/",
-    .explorers = &.{},
+    .explorers = &bigsb_2137_explorers,
 };
 
 pub const dfio_meta_test_2138_rpcs = [_][]const u8{
@@ -28138,6 +28470,8 @@ pub const ebro_2306_rpcs = [_][]const u8{
     "https://greendinoswap.com",
 };
 
+pub const ebro_2306_explorers = [_]Explorer{};
+
 pub const ebro_2306 = Chain{
     .name = "Ebro Network",
     .chain = "ebro",
@@ -28151,10 +28485,12 @@ pub const ebro_2306 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.ebrochain.com",
-    .explorers = &.{},
+    .explorers = &ebro_2306_explorers,
 };
 
 pub const arevia_2309_rpcs = [_][]const u8{};
+
+pub const arevia_2309_explorers = [_]Explorer{};
 
 pub const arevia_2309 = Chain{
     .name = "Arevia",
@@ -28169,7 +28505,7 @@ pub const arevia_2309 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &arevia_2309_explorers,
 };
 
 pub const cratd2c_2310_rpcs = [_][]const u8{
@@ -28903,6 +29239,8 @@ pub const inevm_testnet_2424_rpcs = [_][]const u8{
     "https://testnet.rpc.inevm.com/http",
 };
 
+pub const inevm_testnet_2424_explorers = [_]Explorer{};
+
 pub const inevm_testnet_2424 = Chain{
     .name = "inEVM Testnet",
     .chain = "inEVM testnet",
@@ -28916,7 +29254,7 @@ pub const inevm_testnet_2424 = Chain{
         .decimals = 18,
     },
     .info_url = "https://inevm.com",
-    .explorers = &.{},
+    .explorers = &inevm_testnet_2424_explorers,
 };
 
 pub const kcc_2425_rpcs = [_][]const u8{
@@ -28948,6 +29286,8 @@ pub const kcc_2425 = Chain{
 
 pub const stndtestnet_2426_rpcs = [_][]const u8{};
 
+pub const stndtestnet_2426_explorers = [_]Explorer{};
+
 pub const stndtestnet_2426 = Chain{
     .name = "Standard Testnet",
     .chain = "STND Testnet",
@@ -28961,7 +29301,7 @@ pub const stndtestnet_2426 = Chain{
         .decimals = 18,
     },
     .info_url = "https://standardweb3.com",
-    .explorers = &.{},
+    .explorers = &stndtestnet_2426_explorers,
 };
 
 pub const atla_2440_rpcs = [_][]const u8{
@@ -29243,6 +29583,8 @@ pub const karak_goerli_2511 = Chain{
 
 pub const K2_testnet_2512_rpcs = [_][]const u8{};
 
+pub const K2_testnet_2512_explorers = [_]Explorer{};
+
 pub const K2_testnet_2512 = Chain{
     .name = "K2 Testnet",
     .chain = "K2",
@@ -29256,7 +29598,7 @@ pub const K2_testnet_2512 = Chain{
         .decimals = 18,
     },
     .info_url = "https://karak.network",
-    .explorers = &.{},
+    .explorers = &K2_testnet_2512_explorers,
 };
 
 pub const svp_testnet_2517_rpcs = [_][]const u8{
@@ -29319,6 +29661,8 @@ pub const svp_2518 = Chain{
 
 pub const fraxtal_testnet_2522_rpcs = [_][]const u8{};
 
+pub const fraxtal_testnet_2522_explorers = [_]Explorer{};
+
 pub const fraxtal_testnet_2522 = Chain{
     .name = "Fraxtal Testnet",
     .chain = "FRAX",
@@ -29332,12 +29676,14 @@ pub const fraxtal_testnet_2522 = Chain{
         .decimals = 18,
     },
     .info_url = "https://testnet.frax.com",
-    .explorers = &.{},
+    .explorers = &fraxtal_testnet_2522_explorers,
 };
 
 pub const fraxtal_hoodi_testnet_2523_rpcs = [_][]const u8{
     "https://rpc.testnet.frax.com",
 };
+
+pub const fraxtal_hoodi_testnet_2523_explorers = [_]Explorer{};
 
 pub const fraxtal_hoodi_testnet_2523 = Chain{
     .name = "Fraxtal Hoodi Testnet",
@@ -29352,12 +29698,14 @@ pub const fraxtal_hoodi_testnet_2523 = Chain{
         .decimals = 18,
     },
     .info_url = "https://testnet.frax.com",
-    .explorers = &.{},
+    .explorers = &fraxtal_hoodi_testnet_2523_explorers,
 };
 
 pub const inevm_2525_rpcs = [_][]const u8{
     "https://mainnet.rpc.inevm.com/http",
 };
+
+pub const inevm_2525_explorers = [_]Explorer{};
 
 pub const inevm_2525 = Chain{
     .name = "inEVM Mainnet",
@@ -29372,7 +29720,7 @@ pub const inevm_2525 = Chain{
         .decimals = 18,
     },
     .info_url = "https://inevm.com",
-    .explorers = &.{},
+    .explorers = &inevm_2525_explorers,
 };
 
 pub const anubi_2526_rpcs = [_][]const u8{
@@ -29433,6 +29781,8 @@ pub const ktoc_2559_rpcs = [_][]const u8{
     "https://www.kortho-chain.com",
 };
 
+pub const ktoc_2559_explorers = [_]Explorer{};
+
 pub const ktoc_2559 = Chain{
     .name = "Kortho Mainnet",
     .chain = "Kortho Chain",
@@ -29446,7 +29796,7 @@ pub const ktoc_2559 = Chain{
         .decimals = 11,
     },
     .info_url = "https://www.kortho.io/",
-    .explorers = &.{},
+    .explorers = &ktoc_2559_explorers,
 };
 
 pub const tpc_2569_rpcs = [_][]const u8{
@@ -29507,6 +29857,8 @@ pub const blue_2583_rpcs = [_][]const u8{
     "https://rpc.chain.blue.org.mx",
 };
 
+pub const blue_2583_explorers = [_]Explorer{};
+
 pub const blue_2583 = Chain{
     .name = "BlueChain",
     .chain = "BLUE",
@@ -29520,7 +29872,7 @@ pub const blue_2583 = Chain{
         .decimals = 18,
     },
     .info_url = "https://chain.blue.org.mx",
-    .explorers = &.{},
+    .explorers = &blue_2583_explorers,
 };
 
 pub const pho_2605_rpcs = [_][]const u8{
@@ -29769,6 +30121,8 @@ pub const ailayer_mainnet_2649 = Chain{
 
 pub const apexmainnet_2662_rpcs = [_][]const u8{};
 
+pub const apexmainnet_2662_explorers = [_]Explorer{};
+
 pub const apexmainnet_2662 = Chain{
     .name = "APEX",
     .chain = "ETH",
@@ -29782,7 +30136,7 @@ pub const apexmainnet_2662 = Chain{
         .decimals = 18,
     },
     .info_url = "https://apexlayer.xyz/",
-    .explorers = &.{},
+    .explorers = &apexmainnet_2662_explorers,
 };
 
 pub const eoraptor_2679_rpcs = [_][]const u8{
@@ -30315,6 +30669,8 @@ pub const chips_2882_rpcs = [_][]const u8{
     "https://node.chips.ooo/wasp/api/v1/chains/iota1pp3d3mnap3ufmgqnjsnw344sqmf5svjh26y2khnmc89sv6788y3r207a8fn/evm",
 };
 
+pub const chips_2882_explorers = [_]Explorer{};
+
 pub const chips_2882 = Chain{
     .name = "Chips Network",
     .chain = "CHIPS",
@@ -30328,7 +30684,7 @@ pub const chips_2882 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.chips.ooo",
-    .explorers = &.{},
+    .explorers = &chips_2882_explorers,
 };
 
 pub const BobaGoerli_2888_rpcs = [_][]const u8{
@@ -30524,6 +30880,8 @@ pub const xenon_2941 = Chain{
 
 pub const axon_2966_rpcs = [_][]const u8{};
 
+pub const axon_2966_explorers = [_]Explorer{};
+
 pub const axon_2966 = Chain{
     .name = "AXON Finance",
     .chain = "AXON",
@@ -30537,7 +30895,7 @@ pub const axon_2966 = Chain{
         .decimals = 18,
     },
     .info_url = "https://axonfinance.xyz",
-    .explorers = &.{},
+    .explorers = &axon_2966_explorers,
 };
 
 pub const axon_testnet_2967_rpcs = [_][]const u8{
@@ -30569,6 +30927,8 @@ pub const axon_testnet_2967 = Chain{
 
 pub const yoa_testnet_2990_rpcs = [_][]const u8{};
 
+pub const yoa_testnet_2990_explorers = [_]Explorer{};
+
 pub const yoa_testnet_2990 = Chain{
     .name = "Yoa Testnet",
     .chain = "YOA",
@@ -30582,7 +30942,7 @@ pub const yoa_testnet_2990 = Chain{
         .decimals = 18,
     },
     .info_url = "https://yoa.network",
-    .explorers = &.{},
+    .explorers = &yoa_testnet_2990_explorers,
 };
 
 pub const bty_2999_rpcs = [_][]const u8{
@@ -30614,6 +30974,8 @@ pub const bty_2999 = Chain{
 
 pub const cennz_r_3000_rpcs = [_][]const u8{};
 
+pub const cennz_r_3000_explorers = [_]Explorer{};
+
 pub const cennz_r_3000 = Chain{
     .name = "CENNZnet Rata",
     .chain = "CENNZnet",
@@ -30627,7 +30989,7 @@ pub const cennz_r_3000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://cennz.net",
-    .explorers = &.{},
+    .explorers = &cennz_r_3000_explorers,
 };
 
 pub const cennz_n_3001_rpcs = [_][]const u8{
@@ -30962,6 +31324,8 @@ pub const Immu3_3100_rpcs = [_][]const u8{
     "https://fraa-flashbox-2800-rpc.a.stagenet.tanssi.network",
 };
 
+pub const Immu3_3100_explorers = [_]Explorer{};
+
 pub const Immu3_3100 = Chain{
     .name = "Immu3 EVM",
     .chain = "EVMCC",
@@ -30975,12 +31339,14 @@ pub const Immu3_3100 = Chain{
         .decimals = 18,
     },
     .info_url = "https://immu3.io",
-    .explorers = &.{},
+    .explorers = &Immu3_3100_explorers,
 };
 
 pub const VFI_3102_rpcs = [_][]const u8{
     "https://fraa-dancebox-3050-rpc.a.dancebox.tanssi.network",
 };
+
+pub const VFI_3102_explorers = [_]Explorer{};
 
 pub const VFI_3102 = Chain{
     .name = "Vulture EVM Beta",
@@ -30995,7 +31361,7 @@ pub const VFI_3102 = Chain{
         .decimals = 18,
     },
     .info_url = "https://vulture.finance",
-    .explorers = &.{},
+    .explorers = &VFI_3102_explorers,
 };
 
 pub const svm_3109_rpcs = [_][]const u8{
@@ -31029,6 +31395,8 @@ pub const tSAVM_3110_rpcs = [_][]const u8{
     "https://test-rpc-node-http.svmscan.io",
 };
 
+pub const tSAVM_3110_explorers = [_]Explorer{};
+
 pub const tSAVM_3110 = Chain{
     .name = "SatoshiVM Testnet",
     .chain = "SatoshiVM",
@@ -31042,7 +31410,7 @@ pub const tSAVM_3110 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.satoshivm.io/",
-    .explorers = &.{},
+    .explorers = &tSAVM_3110_explorers,
 };
 
 pub const alpha_3111_rpcs = [_][]const u8{
@@ -31074,6 +31442,8 @@ pub const alpha_3111 = Chain{
 
 pub const filecoin_hyperspace_3141_rpcs = [_][]const u8{};
 
+pub const filecoin_hyperspace_3141_explorers = [_]Explorer{};
+
 pub const filecoin_hyperspace_3141 = Chain{
     .name = "Filecoin - Hyperspace testnet",
     .chain = "FIL",
@@ -31087,7 +31457,7 @@ pub const filecoin_hyperspace_3141 = Chain{
         .decimals = 18,
     },
     .info_url = "https://filecoin.io",
-    .explorers = &.{},
+    .explorers = &filecoin_hyperspace_3141_explorers,
 };
 
 pub const BKC_3188_rpcs = [_][]const u8{
@@ -31202,6 +31572,8 @@ pub const dubx_3269_rpcs = [_][]const u8{
     "https://rpcmain.arabianchain.org",
 };
 
+pub const dubx_3269_explorers = [_]Explorer{};
+
 pub const dubx_3269 = Chain{
     .name = "Dubxcoin network",
     .chain = "DUBX",
@@ -31215,12 +31587,14 @@ pub const dubx_3269 = Chain{
         .decimals = 18,
     },
     .info_url = "https://arabianchain.org",
-    .explorers = &.{},
+    .explorers = &dubx_3269_explorers,
 };
 
 pub const testdubx_3270_rpcs = [_][]const u8{
     "https://rpctestnet.arabianchain.org",
 };
+
+pub const testdubx_3270_explorers = [_]Explorer{};
 
 pub const testdubx_3270 = Chain{
     .name = "Dubxcoin testnet",
@@ -31235,7 +31609,7 @@ pub const testdubx_3270 = Chain{
         .decimals = 18,
     },
     .info_url = "https://arabianchain.org",
-    .explorers = &.{},
+    .explorers = &testdubx_3270_explorers,
 };
 
 pub const irys_mainnet_beta_3282_rpcs = [_][]const u8{
@@ -31434,6 +31808,8 @@ pub const zcrbeach_3331_rpcs = [_][]const u8{
     "https://rpc-testnet.zcore.cash",
 };
 
+pub const zcrbeach_3331_explorers = [_]Explorer{};
+
 pub const zcrbeach_3331 = Chain{
     .name = "ZCore Testnet",
     .chain = "Beach",
@@ -31447,12 +31823,14 @@ pub const zcrbeach_3331 = Chain{
         .decimals = 18,
     },
     .info_url = "https://zcore.cash",
-    .explorers = &.{},
+    .explorers = &zcrbeach_3331_explorers,
 };
 
 pub const esl2_m_3332_rpcs = [_][]const u8{
     "https://rpc.mainnet.l2.ethstorage.io:9540",
 };
+
+pub const esl2_m_3332_explorers = [_]Explorer{};
 
 pub const esl2_m_3332 = Chain{
     .name = "EthStorage L2 Mainnet",
@@ -31467,12 +31845,14 @@ pub const esl2_m_3332 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ethstorage.io/",
-    .explorers = &.{},
+    .explorers = &esl2_m_3332_explorers,
 };
 
 pub const es_t_3333_rpcs = [_][]const u8{
     "https://rpc.testnet.ethstorage.io:9546",
 };
+
+pub const es_t_3333_explorers = [_]Explorer{};
 
 pub const es_t_3333 = Chain{
     .name = "EthStorage Testnet",
@@ -31487,7 +31867,7 @@ pub const es_t_3333 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ethstorage.io/",
-    .explorers = &.{},
+    .explorers = &es_t_3333_explorers,
 };
 
 pub const w3q_g_3334_rpcs = [_][]const u8{
@@ -31548,6 +31928,8 @@ pub const esl2_t_3336_rpcs = [_][]const u8{
     "https://rpc.testnet.l2.ethstorage.io:9540",
 };
 
+pub const esl2_t_3336_explorers = [_]Explorer{};
+
 pub const esl2_t_3336 = Chain{
     .name = "EthStorage L2 Testnet",
     .chain = "EthStorage L2",
@@ -31561,12 +31943,14 @@ pub const esl2_t_3336 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ethstorage.io/",
-    .explorers = &.{},
+    .explorers = &esl2_t_3336_explorers,
 };
 
 pub const es_d_3337_rpcs = [_][]const u8{
     "https://rpc.devnet.ethstorage.io:9540",
 };
+
+pub const es_d_3337_explorers = [_]Explorer{};
 
 pub const es_d_3337 = Chain{
     .name = "EthStorage Devnet",
@@ -31581,7 +31965,7 @@ pub const es_d_3337 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ethstorage.io/",
-    .explorers = &.{},
+    .explorers = &es_d_3337_explorers,
 };
 
 pub const PEAQ_3338_rpcs = [_][]const u8{
@@ -31617,6 +32001,8 @@ pub const esl2_d_3339_rpcs = [_][]const u8{
     "https://rpc.devnet.l2.ethstorage.io:9540",
 };
 
+pub const esl2_d_3339_explorers = [_]Explorer{};
+
 pub const esl2_d_3339 = Chain{
     .name = "EthStorage L2 Devnet",
     .chain = "EthStorage L2",
@@ -31630,7 +32016,7 @@ pub const esl2_d_3339 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ethstorage.io/",
-    .explorers = &.{},
+    .explorers = &esl2_d_3339_explorers,
 };
 
 pub const edge_3343_rpcs = [_][]const u8{
@@ -31691,6 +32077,8 @@ pub const aet_3355_rpcs = [_][]const u8{
     "https://entrypoint-mainnet.aetron.ai/",
 };
 
+pub const aet_3355_explorers = [_]Explorer{};
+
 pub const aet_3355 = Chain{
     .name = "AETRON Mainnet",
     .chain = "AETRON",
@@ -31704,7 +32092,7 @@ pub const aet_3355 = Chain{
         .decimals = 18,
     },
     .info_url = "https://aetron.io",
-    .explorers = &.{},
+    .explorers = &aet_3355_explorers,
 };
 
 pub const meron_testnet_3366_rpcs = [_][]const u8{
@@ -32201,6 +32589,8 @@ pub const TYCON_3630_rpcs = [_][]const u8{
     "https://mainnet-rpc.tycoscan.com",
 };
 
+pub const TYCON_3630_explorers = [_]Explorer{};
+
 pub const TYCON_3630 = Chain{
     .name = "Tycooncoin",
     .chain = "TYCON",
@@ -32214,7 +32604,7 @@ pub const TYCON_3630 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &TYCON_3630_explorers,
 };
 
 pub const BTNXt_3636_rpcs = [_][]const u8{
@@ -33640,6 +34030,8 @@ pub const humans_testnet_4139_rpcs = [_][]const u8{
     "https://evm-rpc.testnet.humans.zone",
 };
 
+pub const humans_testnet_4139_explorers = [_]Explorer{};
+
 pub const humans_testnet_4139 = Chain{
     .name = "Humans.ai Testnet",
     .chain = "Humans Testnet",
@@ -33653,7 +34045,7 @@ pub const humans_testnet_4139 = Chain{
         .decimals = 18,
     },
     .info_url = "https://humans.ai",
-    .explorers = &.{},
+    .explorers = &humans_testnet_4139_explorers,
 };
 
 pub const TPBXt_4141_rpcs = [_][]const u8{
@@ -33766,6 +34158,8 @@ pub const crossfi_4158 = Chain{
 
 pub const algo_4160_rpcs = [_][]const u8{};
 
+pub const algo_4160_explorers = [_]Explorer{};
+
 pub const algo_4160 = Chain{
     .name = "Algorand",
     .chain = "ALGO",
@@ -33779,7 +34173,7 @@ pub const algo_4160 = Chain{
         .decimals = 6,
     },
     .info_url = "https://algorand.co",
-    .explorers = &.{},
+    .explorers = &algo_4160_explorers,
 };
 
 pub const sx_mainnet_4162_rpcs = [_][]const u8{
@@ -34197,6 +34591,8 @@ pub const tpix_4289 = Chain{
 
 pub const tpix_testnet_4290_rpcs = [_][]const u8{};
 
+pub const tpix_testnet_4290_explorers = [_]Explorer{};
+
 pub const tpix_testnet_4290 = Chain{
     .name = "TPIX Chain Testnet",
     .chain = "TPIX",
@@ -34210,7 +34606,7 @@ pub const tpix_testnet_4290 = Chain{
         .decimals = 18,
     },
     .info_url = "https://tpix.online",
-    .explorers = &.{},
+    .explorers = &tpix_testnet_4290_explorers,
 };
 
 pub const echos_4321_rpcs = [_][]const u8{
@@ -34416,6 +34812,8 @@ pub const PikaMinter_4422_rpcs = [_][]const u8{
     "https://testnet-rpc1.pikascan.com",
 };
 
+pub const PikaMinter_4422_explorers = [_]Explorer{};
+
 pub const PikaMinter_4422 = Chain{
     .name = "Testnet Pika",
     .chain = "tPKA",
@@ -34429,7 +34827,7 @@ pub const PikaMinter_4422 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pikaminter.com",
-    .explorers = &.{},
+    .explorers = &PikaMinter_4422_explorers,
 };
 
 pub const liteforge_4441_rpcs = [_][]const u8{
@@ -34845,6 +35243,8 @@ pub const gold_4653_rpcs = [_][]const u8{
     "https://chain-rpc.gold.dev",
 };
 
+pub const gold_4653_explorers = [_]Explorer{};
+
 pub const gold_4653 = Chain{
     .name = "Gold Chain",
     .chain = "Gold",
@@ -34858,7 +35258,7 @@ pub const gold_4653 = Chain{
         .decimals = 18,
     },
     .info_url = "https://gold.dev",
-    .explorers = &.{},
+    .explorers = &gold_4653_explorers,
 };
 
 pub const appchaintestnet_4661_rpcs = [_][]const u8{
@@ -35002,6 +35402,8 @@ pub const iotex_testnet_4690 = Chain{
 
 pub const dagr_4747_rpcs = [_][]const u8{};
 
+pub const dagr_4747_explorers = [_]Explorer{};
+
 pub const dagr_4747 = Chain{
     .name = "DAGREX Mainnet",
     .chain = "DAGR",
@@ -35015,7 +35417,7 @@ pub const dagr_4747 = Chain{
         .decimals = 18,
     },
     .info_url = "https://dagrex.net",
-    .explorers = &.{},
+    .explorers = &dagr_4747_explorers,
 };
 
 pub const TESTMEV_4759_rpcs = [_][]const u8{
@@ -35844,6 +36246,8 @@ pub const syndicate_chain_testnet_5100_rpcs = [_][]const u8{
     "https://rpc-testnet.syndicate.io",
 };
 
+pub const syndicate_chain_testnet_5100_explorers = [_]Explorer{};
+
 pub const syndicate_chain_testnet_5100 = Chain{
     .name = "Syndicate Testnet",
     .chain = "Syndicate",
@@ -35857,12 +36261,14 @@ pub const syndicate_chain_testnet_5100 = Chain{
         .decimals = 18,
     },
     .info_url = "https://syndicate.io",
-    .explorers = &.{},
+    .explorers = &syndicate_chain_testnet_5100_explorers,
 };
 
 pub const syndicate_chain_frame_5101_rpcs = [_][]const u8{
     "https://rpc-frame.syndicate.io",
 };
+
+pub const syndicate_chain_frame_5101_explorers = [_]Explorer{};
 
 pub const syndicate_chain_frame_5101 = Chain{
     .name = "Syndicate Frame Chain",
@@ -35877,7 +36283,7 @@ pub const syndicate_chain_frame_5101 = Chain{
         .decimals = 18,
     },
     .info_url = "https://syndicate.io",
-    .explorers = &.{},
+    .explorers = &syndicate_chain_frame_5101_explorers,
 };
 
 pub const sic_testnet_5102_rpcs = [_][]const u8{
@@ -35911,6 +36317,8 @@ pub const coordinape_testnet_5103_rpcs = [_][]const u8{
     "https://rpc-coordinape-testnet-vs9se3oc4v.t.conduit.xyz",
 };
 
+pub const coordinape_testnet_5103_explorers = [_]Explorer{};
+
 pub const coordinape_testnet_5103 = Chain{
     .name = "Coordinape Testnet",
     .chain = "Coordinape Testnet",
@@ -35924,12 +36332,14 @@ pub const coordinape_testnet_5103 = Chain{
         .decimals = 18,
     },
     .info_url = "https://coordinape.com/",
-    .explorers = &.{},
+    .explorers = &coordinape_testnet_5103_explorers,
 };
 
 pub const charmverse_testnet_5104_rpcs = [_][]const u8{
     "https://rpc-charmverse-testnet-g6blnaebes.t.conduit.xyz",
 };
+
+pub const charmverse_testnet_5104_explorers = [_]Explorer{};
 
 pub const charmverse_testnet_5104 = Chain{
     .name = "Charmverse Testnet",
@@ -35944,12 +36354,14 @@ pub const charmverse_testnet_5104 = Chain{
         .decimals = 18,
     },
     .info_url = "https://charmverse.io/",
-    .explorers = &.{},
+    .explorers = &charmverse_testnet_5104_explorers,
 };
 
 pub const superloyalty_testnet_5105_rpcs = [_][]const u8{
     "https://rpc-superloyalty-testnet-1m5gwjbsv1.t.conduit.xyz",
 };
+
+pub const superloyalty_testnet_5105_explorers = [_]Explorer{};
 
 pub const superloyalty_testnet_5105 = Chain{
     .name = "Superloyalty Testnet",
@@ -35964,7 +36376,7 @@ pub const superloyalty_testnet_5105 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.superloyal.com/",
-    .explorers = &.{},
+    .explorers = &superloyalty_testnet_5105_explorers,
 };
 
 pub const azra_testnet_5106_rpcs = [_][]const u8{
@@ -36224,6 +36636,8 @@ pub const es_5197_rpcs = [_][]const u8{
     "https://rpc-mumbai.mainnet.eraswap.network",
 };
 
+pub const es_5197_explorers = [_]Explorer{};
+
 pub const es_5197 = Chain{
     .name = "EraSwap Mainnet",
     .chain = "ESN",
@@ -36237,7 +36651,7 @@ pub const es_5197 = Chain{
         .decimals = 18,
     },
     .info_url = "https://eraswap.info/",
-    .explorers = &.{},
+    .explorers = &es_5197_explorers,
 };
 
 pub const sbtc_5200_rpcs = [_][]const u8{
@@ -36325,6 +36739,8 @@ pub const _old_fire_5290_rpcs = [_][]const u8{
     "https://mainnet.rpc1.thefirechain.com",
 };
 
+pub const _old_fire_5290_explorers = [_]Explorer{};
+
 pub const _old_fire_5290 = Chain{
     .name = "Firechain Mainnet Old",
     .chain = "FIRE",
@@ -36338,7 +36754,7 @@ pub const _old_fire_5290 = Chain{
         .decimals = 18,
     },
     .info_url = "https://thefirechain.com",
-    .explorers = &.{},
+    .explorers = &_old_fire_5290_explorers,
 };
 
 pub const srcchain_5291_rpcs = [_][]const u8{
@@ -36372,6 +36788,8 @@ pub const UZMI_5315_rpcs = [_][]const u8{
     "https://network.uzmigames.com.br/",
 };
 
+pub const UZMI_5315_explorers = [_]Explorer{};
+
 pub const UZMI_5315 = Chain{
     .name = "Uzmi Network Mainnet",
     .chain = "UZMI",
@@ -36385,7 +36803,7 @@ pub const UZMI_5315 = Chain{
         .decimals = 18,
     },
     .info_url = "https://uzmigames.com.br/",
-    .explorers = &.{},
+    .explorers = &UZMI_5315_explorers,
 };
 
 pub const toptrust_5317_rpcs = [_][]const u8{
@@ -36554,6 +36972,8 @@ pub const setl_5371 = Chain{
 
 pub const settlus_testnet_5372_rpcs = [_][]const u8{};
 
+pub const settlus_testnet_5372_explorers = [_]Explorer{};
+
 pub const settlus_testnet_5372 = Chain{
     .name = "Settlus Testnet",
     .chain = "Settlus",
@@ -36567,7 +36987,7 @@ pub const settlus_testnet_5372 = Chain{
         .decimals = 18,
     },
     .info_url = "https://settlus.org",
-    .explorers = &.{},
+    .explorers = &settlus_testnet_5372_explorers,
 };
 
 pub const setl_sepolia_5373_rpcs = [_][]const u8{
@@ -36792,6 +37212,8 @@ pub const Duck_Chain_Mainnet_5545_rpcs = [_][]const u8{
     "https://rpc-hk.duckchain.io",
 };
 
+pub const Duck_Chain_Mainnet_5545_explorers = [_]Explorer{};
+
 pub const Duck_Chain_Mainnet_5545 = Chain{
     .name = "DuckChain Mainnet",
     .chain = "DuckChain",
@@ -36805,7 +37227,7 @@ pub const Duck_Chain_Mainnet_5545 = Chain{
         .decimals = 18,
     },
     .info_url = "https://duckchain.io",
-    .explorers = &.{},
+    .explorers = &Duck_Chain_Mainnet_5545_explorers,
 };
 
 pub const ogb_5550_rpcs = [_][]const u8{
@@ -36919,6 +37341,8 @@ pub const cverse_5555 = Chain{
 
 pub const onex_5559_rpcs = [_][]const u8{};
 
+pub const onex_5559_explorers = [_]Explorer{};
+
 pub const onex_5559 = Chain{
     .name = "OneX Smart Chain",
     .chain = "ONEX",
@@ -36932,7 +37356,7 @@ pub const onex_5559 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/onex-chain",
-    .explorers = &.{},
+    .explorers = &onex_5559_explorers,
 };
 
 pub const taaqo_5566_rpcs = [_][]const u8{
@@ -36995,6 +37419,8 @@ pub const msc_5577_rpcs = [_][]const u8{
     "https://rpc.taaqo.com",
 };
 
+pub const msc_5577_explorers = [_]Explorer{};
+
 pub const msc_5577 = Chain{
     .name = "MSC Blockchain",
     .chain = "MSC",
@@ -37008,12 +37434,14 @@ pub const msc_5577 = Chain{
         .decimals = 18,
     },
     .info_url = "https://taaqo.com",
-    .explorers = &.{},
+    .explorers = &msc_5577_explorers,
 };
 
 pub const jamton_5589_rpcs = [_][]const u8{
     "https://rpc.jamton.network/",
 };
+
+pub const jamton_5589_explorers = [_]Explorer{};
 
 pub const jamton_5589 = Chain{
     .name = "Jamton",
@@ -37028,7 +37456,7 @@ pub const jamton_5589 = Chain{
         .decimals = 18,
     },
     .info_url = "https://app.jamton.network/",
-    .explorers = &.{},
+    .explorers = &jamton_5589_explorers,
 };
 
 pub const obnbt_5611_rpcs = [_][]const u8{
@@ -37096,6 +37524,8 @@ pub const ARCT_5616_rpcs = [_][]const u8{
     "http://185.99.196.3:8545",
 };
 
+pub const ARCT_5616_explorers = [_]Explorer{};
+
 pub const ARCT_5616 = Chain{
     .name = "Arcturus Chain Testnet",
     .chain = "ARCTURUS",
@@ -37109,7 +37539,7 @@ pub const ARCT_5616 = Chain{
         .decimals = 18,
     },
     .info_url = "https://arcturuschain.io",
-    .explorers = &.{},
+    .explorers = &ARCT_5616_explorers,
 };
 
 pub const evo_nova_5641_rpcs = [_][]const u8{
@@ -37169,6 +37599,8 @@ pub const QIE_5656 = Chain{
 
 pub const kons_5667_rpcs = [_][]const u8{};
 
+pub const kons_5667_explorers = [_]Explorer{};
+
 pub const kons_5667 = Chain{
     .name = "Konstellation",
     .chain = "Konstellation",
@@ -37182,7 +37614,7 @@ pub const kons_5667 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Konstellation-Network",
-    .explorers = &.{},
+    .explorers = &kons_5667_explorers,
 };
 
 pub const tfilenova_5675_rpcs = [_][]const u8{
@@ -37351,6 +37783,8 @@ pub const satst_5758 = Chain{
 
 pub const onex_testnet_5775_rpcs = [_][]const u8{};
 
+pub const onex_testnet_5775_explorers = [_]Explorer{};
+
 pub const onex_testnet_5775 = Chain{
     .name = "OneX Smart Chain Testnet",
     .chain = "ONEX",
@@ -37364,12 +37798,14 @@ pub const onex_testnet_5775 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/onex-chain",
-    .explorers = &.{},
+    .explorers = &onex_testnet_5775_explorers,
 };
 
 pub const ggui_5777_rpcs = [_][]const u8{
     "https://127.0.0.1:7545",
 };
+
+pub const ggui_5777_explorers = [_]Explorer{};
 
 pub const ggui_5777 = Chain{
     .name = "Ganache",
@@ -37384,7 +37820,7 @@ pub const ggui_5777 = Chain{
         .decimals = 18,
     },
     .info_url = "https://trufflesuite.com/ganache/",
-    .explorers = &.{},
+    .explorers = &ggui_5777_explorers,
 };
 
 pub const tburn_5800_rpcs = [_][]const u8{
@@ -38136,6 +38572,8 @@ pub const aura_6322 = Chain{
 
 pub const megatest_deprecated_6342_rpcs = [_][]const u8{};
 
+pub const megatest_deprecated_6342_explorers = [_]Explorer{};
+
 pub const megatest_deprecated_6342 = Chain{
     .name = "MegaETH Testnet (Deprecated)",
     .chain = "ETH",
@@ -38149,7 +38587,7 @@ pub const megatest_deprecated_6342 = Chain{
         .decimals = 18,
     },
     .info_url = "https://testnet.megaeth.com",
-    .explorers = &.{},
+    .explorers = &megatest_deprecated_6342_explorers,
 };
 
 pub const megaeth_testnet_6343_rpcs = [_][]const u8{
@@ -38210,6 +38648,8 @@ pub const DGS_6363_rpcs = [_][]const u8{
     "https://dsc-rpc.digitsoul.co.th",
 };
 
+pub const DGS_6363_explorers = [_]Explorer{};
+
 pub const DGS_6363 = Chain{
     .name = "Digit Soul Smart Chain",
     .chain = "DGS",
@@ -38223,7 +38663,7 @@ pub const DGS_6363 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &DGS_6363_explorers,
 };
 
 pub const connext_sepolia_6398_rpcs = [_][]const u8{
@@ -38338,6 +38778,8 @@ pub const Peerpay_6502_rpcs = [_][]const u8{
     "https://peerpay.su.gy/p2p",
 };
 
+pub const Peerpay_6502_explorers = [_]Explorer{};
+
 pub const Peerpay_6502 = Chain{
     .name = "Peerpay",
     .chain = "P2P",
@@ -38351,7 +38793,7 @@ pub const Peerpay_6502 = Chain{
         .decimals = 18,
     },
     .info_url = "https://peerpay.su.gy",
-    .explorers = &.{},
+    .explorers = &Peerpay_6502_explorers,
 };
 
 pub const kalis_6533_rpcs = [_][]const u8{
@@ -38685,6 +39127,8 @@ pub const ox_chain_6699_rpcs = [_][]const u8{
     "https://rpc.oxscan.io",
 };
 
+pub const ox_chain_6699_explorers = [_]Explorer{};
+
 pub const ox_chain_6699 = Chain{
     .name = "OX Chain",
     .chain = "OX",
@@ -38698,7 +39142,7 @@ pub const ox_chain_6699 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ox.fun/chain",
-    .explorers = &.{},
+    .explorers = &ox_chain_6699_explorers,
 };
 
 pub const PAXB_6701_rpcs = [_][]const u8{
@@ -38847,6 +39291,8 @@ pub const STANDm_6789 = Chain{
 
 pub const bmx_6800_rpcs = [_][]const u8{};
 
+pub const bmx_6800_explorers = [_]Explorer{};
+
 pub const bmx_6800 = Chain{
     .name = "BM Chain",
     .chain = "BMX",
@@ -38860,10 +39306,12 @@ pub const bmx_6800 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bm.xyz",
-    .explorers = &.{},
+    .explorers = &bmx_6800_explorers,
 };
 
 pub const bmx_testnet_6801_rpcs = [_][]const u8{};
+
+pub const bmx_testnet_6801_explorers = [_]Explorer{};
 
 pub const bmx_testnet_6801 = Chain{
     .name = "BM Chain Testnet",
@@ -38878,7 +39326,7 @@ pub const bmx_testnet_6801 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bm.xyz",
-    .explorers = &.{},
+    .explorers = &bmx_testnet_6801_explorers,
 };
 
 pub const raceeth_6805_rpcs = [_][]const u8{
@@ -38993,6 +39441,8 @@ pub const cataclysm_1_6900_rpcs = [_][]const u8{
     "https://evm-rpc.nibiru.fi",
 };
 
+pub const cataclysm_1_6900_explorers = [_]Explorer{};
+
 pub const cataclysm_1_6900 = Chain{
     .name = "Nibiru cataclysm-1",
     .chain = "Nibiru",
@@ -39006,12 +39456,14 @@ pub const cataclysm_1_6900 = Chain{
         .decimals = 18,
     },
     .info_url = "https://nibiru.fi",
-    .explorers = &.{},
+    .explorers = &cataclysm_1_6900_explorers,
 };
 
 pub const nibiru_testnet_2_6911_rpcs = [_][]const u8{
     "https://evm-rpc.testnet-2.nibiru.fi",
 };
+
+pub const nibiru_testnet_2_6911_explorers = [_]Explorer{};
 
 pub const nibiru_testnet_2_6911 = Chain{
     .name = "Nibiru testnet-2",
@@ -39026,7 +39478,7 @@ pub const nibiru_testnet_2_6911 = Chain{
         .decimals = 18,
     },
     .info_url = "https://nibiru.fi",
-    .explorers = &.{},
+    .explorers = &nibiru_testnet_2_6911_explorers,
 };
 
 pub const billionstest_6913_rpcs = [_][]const u8{
@@ -39224,6 +39676,8 @@ pub const psc_6999_rpcs = [_][]const u8{
     "https://seed2.polysmartchain.com/",
 };
 
+pub const psc_6999_explorers = [_]Explorer{};
+
 pub const psc_6999 = Chain{
     .name = "PolySmartChain",
     .chain = "PSC",
@@ -39237,7 +39691,7 @@ pub const psc_6999 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.polysmartchain.com/",
-    .explorers = &.{},
+    .explorers = &psc_6999_explorers,
 };
 
 pub const zetachain_mainnet_7000_rpcs = [_][]const u8{
@@ -39418,6 +39872,8 @@ pub const planq_atlas_testnet_7077_rpcs = [_][]const u8{
     "https://evm-rpc-atlas.planq.network",
 };
 
+pub const planq_atlas_testnet_7077_explorers = [_]Explorer{};
+
 pub const planq_atlas_testnet_7077 = Chain{
     .name = "Planq Atlas Testnet",
     .chain = "Planq",
@@ -39431,7 +39887,7 @@ pub const planq_atlas_testnet_7077 = Chain{
         .decimals = 18,
     },
     .info_url = "https://planq.network",
-    .explorers = &.{},
+    .explorers = &planq_atlas_testnet_7077_explorers,
 };
 
 pub const Growfitter_mainnet_7084_rpcs = [_][]const u8{
@@ -39465,6 +39921,8 @@ pub const bbnt_7099_rpcs = [_][]const u8{
     "https://bbnrpc.testnet.bharatblockchain.io",
 };
 
+pub const bbnt_7099_explorers = [_]Explorer{};
+
 pub const bbnt_7099 = Chain{
     .name = "Bharat Blockchain Network",
     .chain = "BBNT",
@@ -39478,7 +39936,7 @@ pub const bbnt_7099 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bharatblockchain.io/",
-    .explorers = &.{},
+    .explorers = &bbnt_7099_explorers,
 };
 
 pub const nume_7100_rpcs = [_][]const u8{
@@ -39537,6 +39995,8 @@ pub const _0xl3_7117 = Chain{
 
 pub const hth_7118_rpcs = [_][]const u8{};
 
+pub const hth_7118_explorers = [_]Explorer{};
+
 pub const hth_7118 = Chain{
     .name = "Help The Homeless",
     .chain = "mainnet",
@@ -39550,7 +40010,7 @@ pub const hth_7118 = Chain{
         .decimals = 18,
     },
     .info_url = "https://hth.world",
-    .explorers = &.{},
+    .explorers = &hth_7118_explorers,
 };
 
 pub const srx_7119_rpcs = [_][]const u8{
@@ -39728,6 +40188,8 @@ pub const nxra_mainnet_7208_rpcs = [_][]const u8{
     "https://rpc.nexera.network",
 };
 
+pub const nxra_mainnet_7208_explorers = [_]Explorer{};
+
 pub const nxra_mainnet_7208 = Chain{
     .name = "Nexera Mainnet",
     .chain = "Nexera",
@@ -39741,12 +40203,14 @@ pub const nxra_mainnet_7208 = Chain{
         .decimals = 18,
     },
     .info_url = "https://nexera.network",
-    .explorers = &.{},
+    .explorers = &nxra_mainnet_7208_explorers,
 };
 
 pub const nibiru_testnet_1_7210_rpcs = [_][]const u8{
     "https://evm-rpc.testnet-1.nibiru.fi",
 };
+
+pub const nibiru_testnet_1_7210_explorers = [_]Explorer{};
 
 pub const nibiru_testnet_1_7210 = Chain{
     .name = "Nibiru testnet-1",
@@ -39761,12 +40225,14 @@ pub const nibiru_testnet_1_7210 = Chain{
         .decimals = 18,
     },
     .info_url = "https://nibiru.fi",
-    .explorers = &.{},
+    .explorers = &nibiru_testnet_1_7210_explorers,
 };
 
 pub const nibiru_devnet_3_7222_rpcs = [_][]const u8{
     "https://evm-rpc.devnet-3.nibiru.fi",
 };
+
+pub const nibiru_devnet_3_7222_explorers = [_]Explorer{};
 
 pub const nibiru_devnet_3_7222 = Chain{
     .name = "Nibiru devnet-3",
@@ -39781,7 +40247,7 @@ pub const nibiru_devnet_3_7222 = Chain{
         .decimals = 18,
     },
     .info_url = "https://nibiru.fi",
-    .explorers = &.{},
+    .explorers = &nibiru_devnet_3_7222_explorers,
 };
 
 pub const INI_7233_rpcs = [_][]const u8{
@@ -39867,6 +40333,8 @@ pub const ZEUS_Testnet_7244 = Chain{
 
 pub const pckt_7258_rpcs = [_][]const u8{};
 
+pub const pckt_7258_explorers = [_]Explorer{};
+
 pub const pckt_7258 = Chain{
     .name = "Pocket Chain",
     .chain = "PCKT",
@@ -39880,10 +40348,12 @@ pub const pckt_7258 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pocket.fi",
-    .explorers = &.{},
+    .explorers = &pckt_7258_explorers,
 };
 
 pub const pckt_testnet_7259_rpcs = [_][]const u8{};
+
+pub const pckt_testnet_7259_explorers = [_]Explorer{};
 
 pub const pckt_testnet_7259 = Chain{
     .name = "Pocket Chain Testnet",
@@ -39898,7 +40368,7 @@ pub const pckt_testnet_7259 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pocket.fi",
-    .explorers = &.{},
+    .explorers = &pckt_testnet_7259_explorers,
 };
 
 pub const XPLAVERSE_7300_rpcs = [_][]const u8{
@@ -39933,6 +40403,8 @@ pub const kly_7331_rpcs = [_][]const u8{
     "https://evm.klyntarscan.org/kly_evm_rpc",
 };
 
+pub const kly_7331_explorers = [_]Explorer{};
+
 pub const kly_7331 = Chain{
     .name = "KLYNTAR",
     .chain = "KLY",
@@ -39946,10 +40418,12 @@ pub const kly_7331 = Chain{
         .decimals = 18,
     },
     .info_url = "https://klyntar.org",
-    .explorers = &.{},
+    .explorers = &kly_7331_explorers,
 };
 
 pub const EON_7332_rpcs = [_][]const u8{};
+
+pub const EON_7332_explorers = [_]Explorer{};
 
 pub const EON_7332 = Chain{
     .name = "Horizen EON Mainnet",
@@ -39964,7 +40438,7 @@ pub const EON_7332 = Chain{
         .decimals = 18,
     },
     .info_url = "https://horizen.io/",
-    .explorers = &.{},
+    .explorers = &EON_7332_explorers,
 };
 
 pub const pruvtestnet_7336_rpcs = [_][]const u8{
@@ -40106,6 +40580,8 @@ pub const cmxr_l2_7373_rpcs = [_][]const u8{
     "https://rpcl2.cmxofficial.com",
 };
 
+pub const cmxr_l2_7373_explorers = [_]Explorer{};
+
 pub const cmxr_l2_7373 = Chain{
     .name = "CRYMAD Chain Mainnet L2 Network",
     .chain = "CMX",
@@ -40119,7 +40595,7 @@ pub const cmxr_l2_7373 = Chain{
         .decimals = 18,
     },
     .info_url = "https://cmxofficial.com/",
-    .explorers = &.{},
+    .explorers = &cmxr_l2_7373_explorers,
 };
 
 pub const TokClaw_7447_rpcs = [_][]const u8{
@@ -40153,6 +40629,8 @@ pub const libertas_7474_rpcs = [_][]const u8{
     "https://rpc.libertas.network",
 };
 
+pub const libertas_7474_explorers = [_]Explorer{};
+
 pub const libertas_7474 = Chain{
     .name = "LIBERTAS Mainnet",
     .chain = "LBT",
@@ -40166,7 +40644,7 @@ pub const libertas_7474 = Chain{
         .decimals = 18,
     },
     .info_url = "https://closefast.tech",
-    .explorers = &.{},
+    .explorers = &libertas_7474_explorers,
 };
 
 pub const raba_7484_rpcs = [_][]const u8{
@@ -40252,6 +40730,8 @@ pub const rome_rubicon_7531 = Chain{
 
 pub const rome_mainnet_0_aventine_7532_rpcs = [_][]const u8{};
 
+pub const rome_mainnet_0_aventine_7532_explorers = [_]Explorer{};
+
 pub const rome_mainnet_0_aventine_7532 = Chain{
     .name = "Rome Mainnet 0 Aventine",
     .chain = "ROME",
@@ -40265,7 +40745,7 @@ pub const rome_mainnet_0_aventine_7532 = Chain{
         .decimals = 18,
     },
     .info_url = "https://rome.builders",
-    .explorers = &.{},
+    .explorers = &rome_mainnet_0_aventine_7532_explorers,
 };
 
 pub const cyeth_7560_rpcs = [_][]const u8{
@@ -40354,6 +40834,8 @@ pub const skyx_7599_rpcs = [_][]const u8{
     "https://evm-rpc.skytradepro.com",
 };
 
+pub const skyx_7599_explorers = [_]Explorer{};
+
 pub const skyx_7599 = Chain{
     .name = "SkyX Network",
     .chain = "SKYX",
@@ -40367,7 +40849,7 @@ pub const skyx_7599 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pro.skytradepro.com",
-    .explorers = &.{},
+    .explorers = &skyx_7599_explorers,
 };
 
 pub const carrchain_7667_rpcs = [_][]const u8{
@@ -40480,6 +40962,8 @@ pub const rnr_7676 = Chain{
 
 pub const sovl1_7685_rpcs = [_][]const u8{};
 
+pub const sovl1_7685_explorers = [_]Explorer{};
+
 pub const sovl1_7685 = Chain{
     .name = "SOVL1 Mainnet",
     .chain = "SOVL1",
@@ -40493,7 +40977,7 @@ pub const sovl1_7685 = Chain{
         .decimals = 18,
     },
     .info_url = "https://sovereign.com.ky",
-    .explorers = &.{},
+    .explorers = &sovl1_7685_explorers,
 };
 
 pub const canto_7700_rpcs = [_][]const u8{
@@ -41496,6 +41980,8 @@ pub const dos_7979 = Chain{
 
 pub const pyn_7991_rpcs = [_][]const u8{};
 
+pub const pyn_7991_explorers = [_]Explorer{};
+
 pub const pyn_7991 = Chain{
     .name = "Peeryn",
     .chain = "PYN",
@@ -41509,7 +41995,7 @@ pub const pyn_7991 = Chain{
         .decimals = 18,
     },
     .info_url = "https://peeryn.com",
-    .explorers = &.{},
+    .explorers = &pyn_7991_explorers,
 };
 
 pub const teleport_8000_rpcs = [_][]const u8{
@@ -41686,6 +42172,8 @@ pub const mdgl_8029_rpcs = [_][]const u8{
     "https://testnet.mdgl.io",
 };
 
+pub const mdgl_8029_explorers = [_]Explorer{};
+
 pub const mdgl_8029 = Chain{
     .name = "MDGL Testnet",
     .chain = "MDGL",
@@ -41699,7 +42187,7 @@ pub const mdgl_8029 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mdgl.io",
-    .explorers = &.{},
+    .explorers = &mdgl_8029_explorers,
 };
 
 pub const boat_8047_rpcs = [_][]const u8{
@@ -41868,6 +42356,8 @@ pub const Bitcoin_8086_rpcs = [_][]const u8{
     "https://rpc.bitcoinevm.org",
 };
 
+pub const Bitcoin_8086_explorers = [_]Explorer{};
+
 pub const Bitcoin_8086 = Chain{
     .name = "Bitcoin Chain",
     .chain = "BTC",
@@ -41881,12 +42371,14 @@ pub const Bitcoin_8086 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bitcoinevm.org",
-    .explorers = &.{},
+    .explorers = &Bitcoin_8086_explorers,
 };
 
 pub const E_Dollar_8087_rpcs = [_][]const u8{
     "https://rpc.e-dollar.org",
 };
+
+pub const E_Dollar_8087_explorers = [_]Explorer{};
 
 pub const E_Dollar_8087 = Chain{
     .name = "E-Dollar",
@@ -41901,7 +42393,7 @@ pub const E_Dollar_8087 = Chain{
         .decimals = 18,
     },
     .info_url = "https://e-dollar.org",
-    .explorers = &.{},
+    .explorers = &E_Dollar_8087_explorers,
 };
 
 pub const hlx_8088_rpcs = [_][]const u8{
@@ -41935,6 +42427,8 @@ pub const StreamuX_8098_rpcs = [_][]const u8{
     "https://u0ma6t6heb:KDNwOsRDGcyM2Oeui1p431Bteb4rvcWkuPgQNHwB4FM@u0xy4x6x82-u0e2mg517m-rpc.us0-aws.kaleido.io/",
 };
 
+pub const StreamuX_8098_explorers = [_]Explorer{};
+
 pub const StreamuX_8098 = Chain{
     .name = "StreamuX Blockchain",
     .chain = "StreamuX",
@@ -41948,12 +42442,14 @@ pub const StreamuX_8098 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.streamux.cloud",
-    .explorers = &.{},
+    .explorers = &StreamuX_8098_explorers,
 };
 
 pub const bbn_8099_rpcs = [_][]const u8{
     "https://bbnrpc.mainnet.bharatblockchain.io",
 };
+
+pub const bbn_8099_explorers = [_]Explorer{};
 
 pub const bbn_8099 = Chain{
     .name = "Bharat Blockchain Network Mainnet",
@@ -41968,10 +42464,12 @@ pub const bbn_8099 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bharatblockchain.io/",
-    .explorers = &.{},
+    .explorers = &bbn_8099_explorers,
 };
 
 pub const zen_8108_rpcs = [_][]const u8{};
+
+pub const zen_8108_explorers = [_]Explorer{};
 
 pub const zen_8108 = Chain{
     .name = "ZenChain",
@@ -41986,7 +42484,7 @@ pub const zen_8108 = Chain{
         .decimals = 18,
     },
     .info_url = "https://zenchain.io",
-    .explorers = &.{},
+    .explorers = &zen_8108_explorers,
 };
 
 pub const Shardeum_8118_rpcs = [_][]const u8{
@@ -42074,6 +42572,8 @@ pub const meertest_8131 = Chain{
 
 pub const meermix_8132_rpcs = [_][]const u8{};
 
+pub const meermix_8132_explorers = [_]Explorer{};
+
 pub const meermix_8132 = Chain{
     .name = "Qitmeer Network Mixnet",
     .chain = "MEER",
@@ -42087,10 +42587,12 @@ pub const meermix_8132 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &meermix_8132_explorers,
 };
 
 pub const meerpriv_8133_rpcs = [_][]const u8{};
+
+pub const meerpriv_8133_explorers = [_]Explorer{};
 
 pub const meerpriv_8133 = Chain{
     .name = "Qitmeer Network Privnet",
@@ -42105,10 +42607,12 @@ pub const meerpriv_8133 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &meerpriv_8133_explorers,
 };
 
 pub const amana_8134_rpcs = [_][]const u8{};
+
+pub const amana_8134_explorers = [_]Explorer{};
 
 pub const amana_8134 = Chain{
     .name = "Amana",
@@ -42123,10 +42627,12 @@ pub const amana_8134 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &amana_8134_explorers,
 };
 
 pub const flana_8135_rpcs = [_][]const u8{};
+
+pub const flana_8135_explorers = [_]Explorer{};
 
 pub const flana_8135 = Chain{
     .name = "Flana",
@@ -42141,10 +42647,12 @@ pub const flana_8135 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &flana_8135_explorers,
 };
 
 pub const mizana_8136_rpcs = [_][]const u8{};
+
+pub const mizana_8136_explorers = [_]Explorer{};
 
 pub const mizana_8136 = Chain{
     .name = "Mizana",
@@ -42159,7 +42667,7 @@ pub const mizana_8136 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &mizana_8136_explorers,
 };
 
 pub const alpen_8150_rpcs = [_][]const u8{
@@ -42245,6 +42753,8 @@ pub const tBOC_8181 = Chain{
 
 pub const mrsn_8191_rpcs = [_][]const u8{};
 
+pub const mrsn_8191_explorers = [_]Explorer{};
+
 pub const mrsn_8191 = Chain{
     .name = "Mersennet",
     .chain = "MRSN",
@@ -42258,7 +42768,7 @@ pub const mrsn_8191 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mersennet.com",
-    .explorers = &.{},
+    .explorers = &mrsn_8191_explorers,
 };
 
 pub const tqf_8192_rpcs = [_][]const u8{
@@ -42371,6 +42881,8 @@ pub const kaia_mainnet_8217 = Chain{
 
 pub const acme_mainnet_8224_rpcs = [_][]const u8{};
 
+pub const acme_mainnet_8224_explorers = [_]Explorer{};
+
 pub const acme_mainnet_8224 = Chain{
     .name = "ACME Mainnet Stealth",
     .chain = "ASM",
@@ -42384,7 +42896,7 @@ pub const acme_mainnet_8224 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &acme_mainnet_8224_explorers,
 };
 
 pub const space_8227_rpcs = [_][]const u8{
@@ -42443,6 +42955,8 @@ pub const BTON_8272 = Chain{
 
 pub const stablenet_8282_rpcs = [_][]const u8{};
 
+pub const stablenet_8282_explorers = [_]Explorer{};
+
 pub const stablenet_8282 = Chain{
     .name = "StableNet Mainnet",
     .chain = "StableNet",
@@ -42456,7 +42970,7 @@ pub const stablenet_8282 = Chain{
         .decimals = 18,
     },
     .info_url = "https://stablenet.network",
-    .explorers = &.{},
+    .explorers = &stablenet_8282_explorers,
 };
 
 pub const stablenet_testnet_8283_rpcs = [_][]const u8{
@@ -42490,6 +43004,8 @@ pub const Kortho_8285_rpcs = [_][]const u8{
     "https://www.krotho-test.net",
 };
 
+pub const Kortho_8285_explorers = [_]Explorer{};
+
 pub const Kortho_8285 = Chain{
     .name = "KorthoTest",
     .chain = "Kortho",
@@ -42503,7 +43019,7 @@ pub const Kortho_8285 = Chain{
         .decimals = 11,
     },
     .info_url = "https://www.kortho.io/",
-    .explorers = &.{},
+    .explorers = &Kortho_8285_explorers,
 };
 
 pub const lrz_8329_rpcs = [_][]const u8{
@@ -42616,6 +43132,8 @@ pub const bry_8379 = Chain{
 
 pub const xprotocol_8386_rpcs = [_][]const u8{};
 
+pub const xprotocol_8386_explorers = [_]Explorer{};
+
 pub const xprotocol_8386 = Chain{
     .name = "XProtocol",
     .chain = "XPROTOCOL",
@@ -42629,12 +43147,14 @@ pub const xprotocol_8386 = Chain{
         .decimals = 18,
     },
     .info_url = "https://xprotocol.org/",
-    .explorers = &.{},
+    .explorers = &xprotocol_8386_explorers,
 };
 
 pub const fuck_8387_rpcs = [_][]const u8{
     "https://api.dracones.net/",
 };
+
+pub const fuck_8387_explorers = [_]Explorer{};
 
 pub const fuck_8387 = Chain{
     .name = "Dracones Financial Services",
@@ -42649,7 +43169,7 @@ pub const fuck_8387 = Chain{
         .decimals = 18,
     },
     .info_url = "https://wolfery.com",
-    .explorers = &.{},
+    .explorers = &fuck_8387_explorers,
 };
 
 pub const zentest_8408_rpcs = [_][]const u8{
@@ -42787,6 +43307,8 @@ pub const ChakraTN_8545_rpcs = [_][]const u8{
     "https://rpcv1-dn-1.chakrachain.io/",
 };
 
+pub const ChakraTN_8545_explorers = [_]Explorer{};
+
 pub const ChakraTN_8545 = Chain{
     .name = "Chakra Testnet",
     .chain = "Chakra Testnet",
@@ -42800,10 +43322,12 @@ pub const ChakraTN_8545 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &ChakraTN_8545_explorers,
 };
 
 pub const newrl_8569_rpcs = [_][]const u8{};
+
+pub const newrl_8569_explorers = [_]Explorer{};
 
 pub const newrl_8569 = Chain{
     .name = "New Reality Blockchain",
@@ -42818,12 +43342,14 @@ pub const newrl_8569 = Chain{
         .decimals = 18,
     },
     .info_url = "https://newreality.bond/",
-    .explorers = &.{},
+    .explorers = &newrl_8569_explorers,
 };
 
 pub const toki_8654_rpcs = [_][]const u8{
     "https://mainnet.buildwithtoki.com/v0/rpc",
 };
+
+pub const toki_8654_explorers = [_]Explorer{};
 
 pub const toki_8654 = Chain{
     .name = "Toki Network",
@@ -42838,12 +43364,14 @@ pub const toki_8654 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.buildwithtoki.com",
-    .explorers = &.{},
+    .explorers = &toki_8654_explorers,
 };
 
 pub const toki_testnet_8655_rpcs = [_][]const u8{
     "https://testnet.buildwithtoki.com/v0/rpc",
 };
+
+pub const toki_testnet_8655_explorers = [_]Explorer{};
 
 pub const toki_testnet_8655 = Chain{
     .name = "Toki Testnet",
@@ -42858,7 +43386,7 @@ pub const toki_testnet_8655 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.buildwithtoki.com",
-    .explorers = &.{},
+    .explorers = &toki_testnet_8655_explorers,
 };
 
 pub const hela_8668_rpcs = [_][]const u8{
@@ -42973,6 +43501,8 @@ pub const tolo_8724_rpcs = [_][]const u8{
     "https://testnet-web3.wolot.io",
 };
 
+pub const tolo_8724_explorers = [_]Explorer{};
+
 pub const tolo_8724 = Chain{
     .name = "TOOL Global Testnet",
     .chain = "OLO",
@@ -42986,7 +43516,7 @@ pub const tolo_8724 = Chain{
         .decimals = 18,
     },
     .info_url = "https://testnet-explorer.wolot.io",
-    .explorers = &.{},
+    .explorers = &tolo_8724_explorers,
 };
 
 pub const stor_8726_rpcs = [_][]const u8{
@@ -43128,6 +43658,8 @@ pub const tmy_8768_rpcs = [_][]const u8{
     "https://node1.tmyblockchain.org/rpc",
 };
 
+pub const tmy_8768_explorers = [_]Explorer{};
+
 pub const tmy_8768 = Chain{
     .name = "TMY Chain",
     .chain = "TMY",
@@ -43141,7 +43673,7 @@ pub const tmy_8768 = Chain{
         .decimals = 18,
     },
     .info_url = "https://tmychain.org/",
-    .explorers = &.{},
+    .explorers = &tmy_8768_explorers,
 };
 
 pub const aze_8800_rpcs = [_][]const u8{
@@ -43257,6 +43789,8 @@ pub const qvtx_8825_rpcs = [_][]const u8{
     "https://rpc.quantvestrix.io/_rpc/8825",
 };
 
+pub const qvtx_8825_explorers = [_]Explorer{};
+
 pub const qvtx_8825 = Chain{
     .name = "QVTX",
     .chain = "QVTX",
@@ -43270,7 +43804,7 @@ pub const qvtx_8825 = Chain{
         .decimals = 18,
     },
     .info_url = "https://quantvestrix.io",
-    .explorers = &.{},
+    .explorers = &qvtx_8825_explorers,
 };
 
 pub const THYDRA_8844_rpcs = [_][]const u8{
@@ -43590,6 +44124,8 @@ pub const vsc_8889_rpcs = [_][]const u8{
     "https://vsc-dataseed.vyvo.org:8889",
 };
 
+pub const vsc_8889_explorers = [_]Explorer{};
+
 pub const vsc_8889 = Chain{
     .name = "Vyvo Smart Chain",
     .chain = "VSC",
@@ -43603,7 +44139,7 @@ pub const vsc_8889 = Chain{
         .decimals = 18,
     },
     .info_url = "https://vsc-dataseed.vyvo.org",
-    .explorers = &.{},
+    .explorers = &vsc_8889_explorers,
 };
 
 pub const tore_8890_rpcs = [_][]const u8{
@@ -43833,6 +44369,8 @@ pub const berg_8995_rpcs = [_][]const u8{
     "https://core.bloxberg.org",
 };
 
+pub const berg_8995_explorers = [_]Explorer{};
+
 pub const berg_8995 = Chain{
     .name = "bloxberg",
     .chain = "bloxberg",
@@ -43846,7 +44384,7 @@ pub const berg_8995 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bloxberg.org",
-    .explorers = &.{},
+    .explorers = &berg_8995_explorers,
 };
 
 pub const evmos_testnet_9000_rpcs = [_][]const u8{
@@ -44297,6 +44835,8 @@ pub const KPA_9091_rpcs = [_][]const u8{
     "https://testnet-rpc4.kpascan.com/",
 };
 
+pub const KPA_9091_explorers = [_]Explorer{};
+
 pub const KPA_9091 = Chain{
     .name = "KPA Smart Chain Testnet",
     .chain = "KSC",
@@ -44310,12 +44850,14 @@ pub const KPA_9091 = Chain{
         .decimals = 18,
     },
     .info_url = "https://kpachain.com",
-    .explorers = &.{},
+    .explorers = &KPA_9091_explorers,
 };
 
 pub const GENEC_9100_rpcs = [_][]const u8{
     "https://genesis-gn.com",
 };
+
+pub const GENEC_9100_explorers = [_]Explorer{};
 
 pub const GENEC_9100 = Chain{
     .name = "Genesis Coin",
@@ -44330,10 +44872,12 @@ pub const GENEC_9100 = Chain{
         .decimals = 18,
     },
     .info_url = "https://genesis-gn.com",
-    .explorers = &.{},
+    .explorers = &GENEC_9100_explorers,
 };
 
 pub const Destra_9108_rpcs = [_][]const u8{};
+
+pub const Destra_9108_explorers = [_]Explorer{};
 
 pub const Destra_9108 = Chain{
     .name = "Destra Dubai Testnet",
@@ -44348,10 +44892,12 @@ pub const Destra_9108 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &Destra_9108_explorers,
 };
 
 pub const giwa_9134_rpcs = [_][]const u8{};
+
+pub const giwa_9134_explorers = [_]Explorer{};
 
 pub const giwa_9134 = Chain{
     .name = "GIWA",
@@ -44366,10 +44912,12 @@ pub const giwa_9134 = Chain{
         .decimals = 18,
     },
     .info_url = "https://giwa.io",
-    .explorers = &.{},
+    .explorers = &giwa_9134_explorers,
 };
 
 pub const _old_tfire_9170_rpcs = [_][]const u8{};
+
+pub const _old_tfire_9170_explorers = [_]Explorer{};
 
 pub const _old_tfire_9170 = Chain{
     .name = "Rinia Testnet Old",
@@ -44384,7 +44932,7 @@ pub const _old_tfire_9170 = Chain{
         .decimals = 18,
     },
     .info_url = "https://thefirechain.com",
-    .explorers = &.{},
+    .explorers = &_old_tfire_9170_explorers,
 };
 
 pub const xyb_testnet_9194_rpcs = [_][]const u8{
@@ -44987,6 +45535,8 @@ pub const plasma_devnet_9747_rpcs = [_][]const u8{
     "https://devnet-rpc.plasma.to",
 };
 
+pub const plasma_devnet_9747_explorers = [_]Explorer{};
+
 pub const plasma_devnet_9747 = Chain{
     .name = "Plasma Devnet",
     .chain = "Plasma",
@@ -45000,7 +45550,7 @@ pub const plasma_devnet_9747 = Chain{
         .decimals = 18,
     },
     .info_url = "https://plasma.to",
-    .explorers = &.{},
+    .explorers = &plasma_devnet_9747_explorers,
 };
 
 pub const NetZt_9768_rpcs = [_][]const u8{
@@ -45035,6 +45585,8 @@ pub const Nepachain_9770_rpcs = [_][]const u8{
     "https://network.nepachain.com",
 };
 
+pub const Nepachain_9770_explorers = [_]Explorer{};
+
 pub const Nepachain_9770 = Chain{
     .name = "Nepachain",
     .chain = "Nepachain",
@@ -45048,7 +45600,7 @@ pub const Nepachain_9770 = Chain{
         .decimals = 18,
     },
     .info_url = "https://docs.nepachain.org/",
-    .explorers = &.{},
+    .explorers = &Nepachain_9770_explorers,
 };
 
 pub const pn_9779_rpcs = [_][]const u8{
@@ -45136,6 +45688,8 @@ pub const carbon_9790_rpcs = [_][]const u8{
     "https://evm-api.carbon.network/",
 };
 
+pub const carbon_9790_explorers = [_]Explorer{};
+
 pub const carbon_9790 = Chain{
     .name = "Carbon EVM",
     .chain = "Carbon",
@@ -45149,12 +45703,14 @@ pub const carbon_9790 = Chain{
         .decimals = 18,
     },
     .info_url = "https://carbon.network/",
-    .explorers = &.{},
+    .explorers = &carbon_9790_explorers,
 };
 
 pub const carbon_testnet_9792_rpcs = [_][]const u8{
     "https://test-evm-api.carbon.network/",
 };
+
+pub const carbon_testnet_9792_explorers = [_]Explorer{};
 
 pub const carbon_testnet_9792 = Chain{
     .name = "Carbon EVM Testnet",
@@ -45169,7 +45725,7 @@ pub const carbon_testnet_9792 = Chain{
         .decimals = 18,
     },
     .info_url = "https://carbon.network/",
-    .explorers = &.{},
+    .explorers = &carbon_testnet_9792_explorers,
 };
 
 pub const OZ7m_9797_rpcs = [_][]const u8{
@@ -45203,6 +45759,8 @@ pub const qor_testnet_9800_rpcs = [_][]const u8{
     "https://evm-testnet.qore.host",
 };
 
+pub const qor_testnet_9800_explorers = [_]Explorer{};
+
 pub const qor_testnet_9800 = Chain{
     .name = "QoreChain Testnet",
     .chain = "QORE",
@@ -45216,7 +45774,7 @@ pub const qor_testnet_9800 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.qorechain.io",
-    .explorers = &.{},
+    .explorers = &qor_testnet_9800_explorers,
 };
 
 pub const qor_9801_rpcs = [_][]const u8{
@@ -45383,6 +45941,8 @@ pub const pointledger_9889 = Chain{
 
 pub const arena_z_testnet_deprecated_9897_rpcs = [_][]const u8{};
 
+pub const arena_z_testnet_deprecated_9897_explorers = [_]Explorer{};
+
 pub const arena_z_testnet_deprecated_9897 = Chain{
     .name = "arena-z-testnet-deprecated",
     .chain = "arena-z-testnet-deprecated",
@@ -45396,7 +45956,7 @@ pub const arena_z_testnet_deprecated_9897 = Chain{
         .decimals = 18,
     },
     .info_url = "https://raas.gelato.network/rollups/details/public/arena-z-testnet",
-    .explorers = &.{},
+    .explorers = &arena_z_testnet_deprecated_9897_explorers,
 };
 
 pub const lrs_9898_rpcs = [_][]const u8{
@@ -45592,6 +46152,8 @@ pub const uxer_9966 = Chain{
 
 pub const tsnrg_9969_rpcs = [_][]const u8{};
 
+pub const tsnrg_9969_explorers = [_]Explorer{};
+
 pub const tsnrg_9969 = Chain{
     .name = "Synergy Testnet",
     .chain = "SNRG",
@@ -45605,7 +46167,7 @@ pub const tsnrg_9969 = Chain{
         .decimals = 9,
     },
     .info_url = "https://synergy-network.io",
-    .explorers = &.{},
+    .explorers = &tsnrg_9969_explorers,
 };
 
 pub const brevis_network_9973_rpcs = [_][]const u8{
@@ -45745,6 +46307,8 @@ pub const mfevscan_9982 = Chain{
 
 pub const eggy_9988_rpcs = [_][]const u8{};
 
+pub const eggy_9988_explorers = [_]Explorer{};
+
 pub const eggy_9988 = Chain{
     .name = "EGGY Chain",
     .chain = "EGGY",
@@ -45758,10 +46322,12 @@ pub const eggy_9988 = Chain{
         .decimals = 18,
     },
     .info_url = "https://eggychain.com",
-    .explorers = &.{},
+    .explorers = &eggy_9988_explorers,
 };
 
 pub const eggy_testnet_9989_rpcs = [_][]const u8{};
+
+pub const eggy_testnet_9989_explorers = [_]Explorer{};
 
 pub const eggy_testnet_9989 = Chain{
     .name = "EGGY Chain Testnet",
@@ -45776,7 +46342,7 @@ pub const eggy_testnet_9989 = Chain{
         .decimals = 18,
     },
     .info_url = "https://eggychain.com",
-    .explorers = &.{},
+    .explorers = &eggy_testnet_9989_explorers,
 };
 
 pub const AGNG_9990_rpcs = [_][]const u8{
@@ -45871,6 +46437,8 @@ pub const ZTC_9998_rpcs = [_][]const u8{
     "https://zitcoin.us",
 };
 
+pub const ZTC_9998_explorers = [_]Explorer{};
+
 pub const ZTC_9998 = Chain{
     .name = "Ztc Mainnet",
     .chain = "ZTC",
@@ -45884,12 +46452,14 @@ pub const ZTC_9998 = Chain{
         .decimals = 5,
     },
     .info_url = "https://ztc.best",
-    .explorers = &.{},
+    .explorers = &ZTC_9998_explorers,
 };
 
 pub const myn_9999_rpcs = [_][]const u8{
     "https://geth.dev.bccloud.net",
 };
+
+pub const myn_9999_explorers = [_]Explorer{};
 
 pub const myn_9999 = Chain{
     .name = "myOwn Testnet",
@@ -45904,13 +46474,15 @@ pub const myn_9999 = Chain{
         .decimals = 18,
     },
     .info_url = "https://docs.bccloud.net/",
-    .explorers = &.{},
+    .explorers = &myn_9999_explorers,
 };
 
 pub const smartbch_10000_rpcs = [_][]const u8{
     "https://smartbch.greyh.at",
     "https://smartbch.fountainhead.cash/mainnet",
 };
+
+pub const smartbch_10000_explorers = [_]Explorer{};
 
 pub const smartbch_10000 = Chain{
     .name = "Smart Bitcoin Cash",
@@ -45925,7 +46497,7 @@ pub const smartbch_10000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://smartbch.org/",
-    .explorers = &.{},
+    .explorers = &smartbch_10000_explorers,
 };
 
 pub const ethw_10001_rpcs = [_][]const u8{
@@ -45986,6 +46558,8 @@ pub const ward_10010_rpcs = [_][]const u8{
     "https://evm.chiado.wardenprotocol.org",
 };
 
+pub const ward_10010_explorers = [_]Explorer{};
+
 pub const ward_10010 = Chain{
     .name = "Warden Testnet",
     .chain = "WARD",
@@ -45999,12 +46573,14 @@ pub const ward_10010 = Chain{
         .decimals = 18,
     },
     .info_url = "https://wardenprotocol.org",
-    .explorers = &.{},
+    .explorers = &ward_10010_explorers,
 };
 
 pub const DeepSafe_10011_rpcs = [_][]const u8{
     "https://betamainnet-rpc-node-http.deepsafe.network",
 };
+
+pub const DeepSafe_10011_explorers = [_]Explorer{};
 
 pub const DeepSafe_10011 = Chain{
     .name = "DeepSafe Beta Mainnet",
@@ -46019,7 +46595,7 @@ pub const DeepSafe_10011 = Chain{
         .decimals = 18,
     },
     .info_url = "https://deepsafe.network/",
-    .explorers = &.{},
+    .explorers = &DeepSafe_10011_explorers,
 };
 
 pub const gon_10024_rpcs = [_][]const u8{
@@ -46084,6 +46660,8 @@ pub const chainopera_testnet_10066_rpcs = [_][]const u8{
     "http://40.78.123.6:8545",
 };
 
+pub const chainopera_testnet_10066_explorers = [_]Explorer{};
+
 pub const chainopera_testnet_10066 = Chain{
     .name = "Chain Opera Testnet",
     .chain = "Chain Opera Testnet",
@@ -46097,7 +46675,7 @@ pub const chainopera_testnet_10066 = Chain{
         .decimals = 18,
     },
     .info_url = "https://chainopera.ai/",
-    .explorers = &.{},
+    .explorers = &chainopera_testnet_10066_explorers,
 };
 
 pub const joct_10081_rpcs = [_][]const u8{
@@ -46160,6 +46738,8 @@ pub const SJ_10086_rpcs = [_][]const u8{
     "http://geth.free.idcfengye.com",
 };
 
+pub const SJ_10086_explorers = [_]Explorer{};
+
 pub const SJ_10086 = Chain{
     .name = "SJATSH",
     .chain = "ETH",
@@ -46173,7 +46753,7 @@ pub const SJ_10086 = Chain{
         .decimals = 18,
     },
     .info_url = "https://sjis.me",
-    .explorers = &.{},
+    .explorers = &SJ_10086_explorers,
 };
 
 pub const GateLayer_10088_rpcs = [_][]const u8{
@@ -46240,6 +46820,8 @@ pub const GEN_10101_rpcs = [_][]const u8{
     "https://asia.mainnet.xixoio.com",
 };
 
+pub const GEN_10101_explorers = [_]Explorer{};
+
 pub const GEN_10101 = Chain{
     .name = "Blockchain Genesis Mainnet",
     .chain = "GEN",
@@ -46253,7 +46835,7 @@ pub const GEN_10101 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.xixoio.com/",
-    .explorers = &.{},
+    .explorers = &GEN_10101_explorers,
 };
 
 pub const ozone_10120_rpcs = [_][]const u8{
@@ -46885,6 +47467,8 @@ pub const ault_testnet_10904 = Chain{
 
 pub const fuseflash_10920_rpcs = [_][]const u8{};
 
+pub const fuseflash_10920_explorers = [_]Explorer{};
+
 pub const fuseflash_10920 = Chain{
     .name = "Fuse Flash Testnet",
     .chain = "Fuse Flash",
@@ -46898,7 +47482,7 @@ pub const fuseflash_10920 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.fuse.io",
-    .explorers = &.{},
+    .explorers = &fuseflash_10920_explorers,
 };
 
 pub const quadrans_10946_rpcs = [_][]const u8{
@@ -47016,6 +47600,8 @@ pub const BOL_11100_rpcs = [_][]const u8{
     "https://beta-rpc-node-http.bool.network",
 };
 
+pub const BOL_11100_explorers = [_]Explorer{};
+
 pub const BOL_11100 = Chain{
     .name = "Bool Network Beta Mainnet",
     .chain = "BOOL",
@@ -47029,7 +47615,7 @@ pub const BOL_11100 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bool.network/",
-    .explorers = &.{},
+    .explorers = &BOL_11100_explorers,
 };
 
 pub const astra_11110_rpcs = [_][]const u8{
@@ -48094,6 +48680,8 @@ pub const blgchain_12321_rpcs = [_][]const u8{
     "https://rpc.blgchain.com",
 };
 
+pub const blgchain_12321_explorers = [_]Explorer{};
+
 pub const blgchain_12321 = Chain{
     .name = "BLG Testnet",
     .chain = "BLG",
@@ -48107,7 +48695,7 @@ pub const blgchain_12321 = Chain{
         .decimals = 18,
     },
     .info_url = "https://blgchain.com",
-    .explorers = &.{},
+    .explorers = &blgchain_12321_explorers,
 };
 
 pub const huddle01_12323_rpcs = [_][]const u8{
@@ -48465,6 +49053,8 @@ pub const liberland_testnet_12865_rpcs = [_][]const u8{
     "https://testnet.liberland.org:9944",
 };
 
+pub const liberland_testnet_12865_explorers = [_]Explorer{};
+
 pub const liberland_testnet_12865 = Chain{
     .name = "Liberland testnet",
     .chain = "LLT",
@@ -48478,7 +49068,7 @@ pub const liberland_testnet_12865 = Chain{
         .decimals = 18,
     },
     .info_url = "https://testnet.liberland.org",
-    .explorers = &.{},
+    .explorers = &liberland_testnet_12865_explorers,
 };
 
 pub const tqnet_12890_rpcs = [_][]const u8{
@@ -48675,6 +49265,8 @@ pub const cannon_13370_rpcs = [_][]const u8{
     "http://127.0.0.1:8545",
 };
 
+pub const cannon_13370_explorers = [_]Explorer{};
+
 pub const cannon_13370 = Chain{
     .name = "Cannon Testnet",
     .chain = "ETH",
@@ -48688,7 +49280,7 @@ pub const cannon_13370 = Chain{
         .decimals = 18,
     },
     .info_url = "https://usecannon.com",
-    .explorers = &.{},
+    .explorers = &cannon_13370_explorers,
 };
 
 pub const imx_13371_rpcs = [_][]const u8{
@@ -49319,6 +49911,8 @@ pub const hmnd_t5_14853_rpcs = [_][]const u8{
     "https://explorer-rpc-http.testnet5.stages.humanode.io",
 };
 
+pub const hmnd_t5_14853_explorers = [_]Explorer{};
+
 pub const hmnd_t5_14853 = Chain{
     .name = "Humanode Testnet 5 Israfel",
     .chain = "Humanode Testnet 5",
@@ -49332,7 +49926,7 @@ pub const hmnd_t5_14853 = Chain{
         .decimals = 18,
     },
     .info_url = "https://humanode.io",
-    .explorers = &.{},
+    .explorers = &hmnd_t5_14853_explorers,
 };
 
 pub const quait_15000_rpcs = [_][]const u8{
@@ -49772,6 +50366,8 @@ pub const mtt_16000_rpcs = [_][]const u8{
     "https://mainnet.metadot.network",
 };
 
+pub const mtt_16000_explorers = [_]Explorer{};
+
 pub const mtt_16000 = Chain{
     .name = "MetaDot Mainnet",
     .chain = "MTT",
@@ -49785,12 +50381,14 @@ pub const mtt_16000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://metadot.network",
-    .explorers = &.{},
+    .explorers = &mtt_16000_explorers,
 };
 
 pub const mtttest_16001_rpcs = [_][]const u8{
     "https://testnet.metadot.network",
 };
+
+pub const mtttest_16001_explorers = [_]Explorer{};
 
 pub const mtttest_16001 = Chain{
     .name = "MetaDot Testnet",
@@ -49805,7 +50403,7 @@ pub const mtttest_16001 = Chain{
         .decimals = 18,
     },
     .info_url = "https://metadot.network",
-    .explorers = &.{},
+    .explorers = &mtttest_16001_explorers,
 };
 
 pub const DFV_16116_rpcs = [_][]const u8{
@@ -49920,6 +50518,8 @@ pub const tIncentiv_16350_rpcs = [_][]const u8{
     "https://rpc.ankr.com/incentiv_devnet",
 };
 
+pub const tIncentiv_16350_explorers = [_]Explorer{};
+
 pub const tIncentiv_16350 = Chain{
     .name = "Incentiv Devnet",
     .chain = "Incentiv",
@@ -49933,10 +50533,12 @@ pub const tIncentiv_16350 = Chain{
         .decimals = 18,
     },
     .info_url = "https://incentiv.net",
-    .explorers = &.{},
+    .explorers = &tIncentiv_16350_explorers,
 };
 
 pub const _16ane_16463_rpcs = [_][]const u8{};
+
+pub const _16ane_16463_explorers = [_]Explorer{};
 
 pub const _16ane_16463 = Chain{
     .name = "16ane Mainnet",
@@ -49951,7 +50553,7 @@ pub const _16ane_16463 = Chain{
         .decimals = 18,
     },
     .info_url = "https://16ane.net",
-    .explorers = &.{},
+    .explorers = &_16ane_16463_explorers,
 };
 
 pub const pivotal_sepolia_16481_rpcs = [_][]const u8{
@@ -50010,6 +50612,8 @@ pub const Genesys_16507 = Chain{
 
 pub const _0gai_testnet_16600_rpcs = [_][]const u8{};
 
+pub const _0gai_testnet_16600_explorers = [_]Explorer{};
+
 pub const _0gai_testnet_16600 = Chain{
     .name = "0G-Newton-Testnet",
     .chain = "0G-Testnet",
@@ -50023,7 +50627,7 @@ pub const _0gai_testnet_16600 = Chain{
         .decimals = 18,
     },
     .info_url = "https://0g.ai",
-    .explorers = &.{},
+    .explorers = &_0gai_testnet_16600_explorers,
 };
 
 pub const _0g_galileo_16601_rpcs = [_][]const u8{
@@ -50163,6 +50767,8 @@ pub const airdao_16718 = Chain{
 
 pub const ngrx_16868_rpcs = [_][]const u8{};
 
+pub const ngrx_16868_explorers = [_]Explorer{};
+
 pub const ngrx_16868 = Chain{
     .name = "Nagara",
     .chain = "NGRX",
@@ -50176,12 +50782,14 @@ pub const ngrx_16868 = Chain{
         .decimals = 18,
     },
     .info_url = "https://nagara.network",
-    .explorers = &.{},
+    .explorers = &ngrx_16868_explorers,
 };
 
 pub const tngrx_16869_rpcs = [_][]const u8{
     "https://testnet.nagara.network",
 };
+
+pub const tngrx_16869_explorers = [_]Explorer{};
 
 pub const tngrx_16869 = Chain{
     .name = "Nagara Testnet",
@@ -50196,7 +50804,7 @@ pub const tngrx_16869 = Chain{
         .decimals = 18,
     },
     .info_url = "https://nagara.network",
-    .explorers = &.{},
+    .explorers = &tngrx_16869_explorers,
 };
 
 pub const tivar_16888_rpcs = [_][]const u8{
@@ -51283,6 +51891,8 @@ pub const mgt_19527_rpcs = [_][]const u8{
     "https://magnet-rpc.magport.io/",
 };
 
+pub const mgt_19527_explorers = [_]Explorer{};
+
 pub const mgt_19527 = Chain{
     .name = "Magnet Network",
     .chain = "Magnet",
@@ -51296,7 +51906,7 @@ pub const mgt_19527 = Chain{
         .decimals = 18,
     },
     .info_url = "https://magnet.magport.io/",
-    .explorers = &.{},
+    .explorers = &mgt_19527_explorers,
 };
 
 pub const zytron_linea_testnet_19546_rpcs = [_][]const u8{
@@ -51760,6 +52370,8 @@ pub const niza_testnet_20073 = Chain{
 
 pub const mon_devnet_20143_rpcs = [_][]const u8{};
 
+pub const mon_devnet_20143_explorers = [_]Explorer{};
+
 pub const mon_devnet_20143 = Chain{
     .name = "Monad Devnet",
     .chain = "MON",
@@ -51773,7 +52385,7 @@ pub const mon_devnet_20143 = Chain{
         .decimals = 18,
     },
     .info_url = "https://monad.xyz",
-    .explorers = &.{},
+    .explorers = &mon_devnet_20143_explorers,
 };
 
 pub const moli_20226_rpcs = [_][]const u8{
@@ -51808,6 +52420,8 @@ pub const qvtx2_20232_rpcs = [_][]const u8{
     "https://rpc.quantvestrix.io/_rpc/20232",
 };
 
+pub const qvtx2_20232_explorers = [_]Explorer{};
+
 pub const qvtx2_20232 = Chain{
     .name = "QVTX Aeon",
     .chain = "QVTX",
@@ -51821,7 +52435,7 @@ pub const qvtx2_20232 = Chain{
         .decimals = 18,
     },
     .info_url = "https://quantvestrix.io",
-    .explorers = &.{},
+    .explorers = &qvtx2_20232_explorers,
 };
 
 pub const nch_20250_rpcs = [_][]const u8{
@@ -52017,6 +52631,8 @@ pub const CLOTestnet_20729_rpcs = [_][]const u8{
     "https://testnet-rpc.callisto.network/",
 };
 
+pub const CLOTestnet_20729_explorers = [_]Explorer{};
+
 pub const CLOTestnet_20729 = Chain{
     .name = "Callisto Testnet",
     .chain = "CLO",
@@ -52030,7 +52646,7 @@ pub const CLOTestnet_20729 = Chain{
         .decimals = 18,
     },
     .info_url = "https://callisto.network",
-    .explorers = &.{},
+    .explorers = &CLOTestnet_20729_explorers,
 };
 
 pub const p12_20736_rpcs = [_][]const u8{
@@ -52253,6 +52869,8 @@ pub const flashnet_21021_rpcs = [_][]const u8{
     "https://rpc.flashnet.xyz",
 };
 
+pub const flashnet_21021_explorers = [_]Explorer{};
+
 pub const flashnet_21021 = Chain{
     .name = "Flashnet Mainnet",
     .chain = "Flashnet",
@@ -52266,12 +52884,14 @@ pub const flashnet_21021 = Chain{
         .decimals = 18,
     },
     .info_url = "https://flashnet.xyz",
-    .explorers = &.{},
+    .explorers = &flashnet_21021_explorers,
 };
 
 pub const flashnet_testnet_21022_rpcs = [_][]const u8{
     "https://rpc.makebitcoingreatagain.dev",
 };
+
+pub const flashnet_testnet_21022_explorers = [_]Explorer{};
 
 pub const flashnet_testnet_21022 = Chain{
     .name = "Flashnet Testnet",
@@ -52286,7 +52906,7 @@ pub const flashnet_testnet_21022 = Chain{
         .decimals = 18,
     },
     .info_url = "https://flashnet.xyz",
-    .explorers = &.{},
+    .explorers = &flashnet_testnet_21022_explorers,
 };
 
 pub const rivest_testnet_21097_rpcs = [_][]const u8{
@@ -52381,6 +53001,8 @@ pub const _1money_sc_21211_rpcs = [_][]const u8{
     "https://rpc3.sidechain.mainnet.1money.network",
 };
 
+pub const _1money_sc_21211_explorers = [_]Explorer{};
+
 pub const _1money_sc_21211 = Chain{
     .name = "1Money Sidechain Mainnet",
     .chain = "1MoneySidechain",
@@ -52394,7 +53016,7 @@ pub const _1money_sc_21211 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.1moneynetwork.com",
-    .explorers = &.{},
+    .explorers = &_1money_sc_21211_explorers,
 };
 
 pub const DCPm_21223_rpcs = [_][]const u8{
@@ -53246,6 +53868,8 @@ pub const agentscoin_24368 = Chain{
 
 pub const web_24484_rpcs = [_][]const u8{};
 
+pub const web_24484_explorers = [_]Explorer{};
+
 pub const web_24484 = Chain{
     .name = "Webchain",
     .chain = "WEB",
@@ -53259,12 +53883,14 @@ pub const web_24484 = Chain{
         .decimals = 18,
     },
     .info_url = "https://webchain.network",
-    .explorers = &.{},
+    .explorers = &web_24484_explorers,
 };
 
 pub const mintme_24734_rpcs = [_][]const u8{
     "https://node1.mintme.com",
 };
+
+pub const mintme_24734_explorers = [_]Explorer{};
 
 pub const mintme_24734 = Chain{
     .name = "MintMe.com Coin",
@@ -53279,12 +53905,14 @@ pub const mintme_24734 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.mintme.com",
-    .explorers = &.{},
+    .explorers = &mintme_24734_explorers,
 };
 
 pub const recall_24816_rpcs = [_][]const u8{
     "https://evm.node-0.mainnet.recall.network",
 };
+
+pub const recall_24816_explorers = [_]Explorer{};
 
 pub const recall_24816 = Chain{
     .name = "Recall",
@@ -53299,7 +53927,7 @@ pub const recall_24816 = Chain{
         .decimals = 18,
     },
     .info_url = "https://recall.network",
-    .explorers = &.{},
+    .explorers = &recall_24816_explorers,
 };
 
 pub const LILA_25186_rpcs = [_][]const u8{
@@ -53934,6 +54562,8 @@ pub const Nanon_Testnet_27483 = Chain{
 
 pub const arm_27600_rpcs = [_][]const u8{};
 
+pub const arm_27600_explorers = [_]Explorer{};
+
 pub const arm_27600 = Chain{
     .name = "ArmChain Mainnet",
     .chain = "ARM",
@@ -53947,10 +54577,12 @@ pub const arm_27600 = Chain{
         .decimals = 18,
     },
     .info_url = "https://armchain.org",
-    .explorers = &.{},
+    .explorers = &arm_27600_explorers,
 };
 
 pub const tarm_27601_rpcs = [_][]const u8{};
+
+pub const tarm_27601_explorers = [_]Explorer{};
 
 pub const tarm_27601 = Chain{
     .name = "ArmChain Testnet",
@@ -53965,7 +54597,7 @@ pub const tarm_27601 = Chain{
         .decimals = 18,
     },
     .info_url = "https://armchain.org",
-    .explorers = &.{},
+    .explorers = &tarm_27601_explorers,
 };
 
 pub const zeroonemai_27827_rpcs = [_][]const u8{
@@ -54024,6 +54656,8 @@ pub const DPm_28125 = Chain{
 
 pub const trct_test_28282_rpcs = [_][]const u8{};
 
+pub const trct_test_28282_explorers = [_]Explorer{};
+
 pub const trct_test_28282 = Chain{
     .name = "TractSafe Testnet",
     .chain = "TRCT",
@@ -54037,7 +54671,7 @@ pub const trct_test_28282 = Chain{
         .decimals = 18,
     },
     .info_url = "https://tractsafe.com",
-    .explorers = &.{},
+    .explorers = &trct_test_28282_explorers,
 };
 
 pub const gensyn_testnet_28482_rpcs = [_][]const u8{
@@ -54588,6 +55222,8 @@ pub const trxc_30485 = Chain{
 
 pub const dawn_mainnet_30715_rpcs = [_][]const u8{};
 
+pub const dawn_mainnet_30715_explorers = [_]Explorer{};
+
 pub const dawn_mainnet_30715 = Chain{
     .name = "Dawn Mainnet",
     .chain = "Dawn",
@@ -54601,10 +55237,12 @@ pub const dawn_mainnet_30715 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.zksync.io",
-    .explorers = &.{},
+    .explorers = &dawn_mainnet_30715_explorers,
 };
 
 pub const zksync_prividium_mainnet_30716_rpcs = [_][]const u8{};
+
+pub const zksync_prividium_mainnet_30716_explorers = [_]Explorer{};
 
 pub const zksync_prividium_mainnet_30716 = Chain{
     .name = "ZKsync Prividium Mainnet",
@@ -54619,7 +55257,7 @@ pub const zksync_prividium_mainnet_30716 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.zksync.io",
-    .explorers = &.{},
+    .explorers = &zksync_prividium_mainnet_30716_explorers,
 };
 
 pub const moveleg_30730_rpcs = [_][]const u8{};
@@ -54730,6 +55368,8 @@ pub const esn_31102_rpcs = [_][]const u8{
     "https://api.esn.gonspool.com",
 };
 
+pub const esn_31102_explorers = [_]Explorer{};
+
 pub const esn_31102 = Chain{
     .name = "Ethersocial Network",
     .chain = "ESN",
@@ -54743,7 +55383,7 @@ pub const esn_31102 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ethersocial.org",
-    .explorers = &.{},
+    .explorers = &esn_31102_explorers,
 };
 
 pub const CLDTX_31223_rpcs = [_][]const u8{
@@ -54967,6 +55607,8 @@ pub const mezo_31612 = Chain{
 
 pub const INTD_deprecated_31753_rpcs = [_][]const u8{};
 
+pub const INTD_deprecated_31753_explorers = [_]Explorer{};
+
 pub const INTD_deprecated_31753 = Chain{
     .name = "Xchain Mainnet (Deprecated)",
     .chain = "XchainDeprecated",
@@ -54980,10 +55622,12 @@ pub const INTD_deprecated_31753 = Chain{
         .decimals = 18,
     },
     .info_url = "https://chainlist.org/chain/31753",
-    .explorers = &.{},
+    .explorers = &INTD_deprecated_31753_explorers,
 };
 
 pub const tINTD_deprecated_31754_rpcs = [_][]const u8{};
+
+pub const tINTD_deprecated_31754_explorers = [_]Explorer{};
 
 pub const tINTD_deprecated_31754 = Chain{
     .name = "Xchain Testnet (Deprecated)",
@@ -54998,7 +55642,7 @@ pub const tINTD_deprecated_31754 = Chain{
         .decimals = 18,
     },
     .info_url = "https://chainlist.org/chain/31754",
-    .explorers = &.{},
+    .explorers = &tINTD_deprecated_31754_explorers,
 };
 
 pub const w3gamez_32001_rpcs = [_][]const u8{
@@ -55144,6 +55788,8 @@ pub const dgcr_32427_rpcs = [_][]const u8{
     "https://rpc.dgcr.dagcore.net",
 };
 
+pub const dgcr_32427_explorers = [_]Explorer{};
+
 pub const dgcr_32427 = Chain{
     .name = "DAGCore Mainnet",
     .chain = "DGCR",
@@ -55157,7 +55803,7 @@ pub const dgcr_32427 = Chain{
         .decimals = 18,
     },
     .info_url = "https://dagcore.net",
-    .explorers = &.{},
+    .explorers = &dgcr_32427_explorers,
 };
 
 pub const Brise_32520_rpcs = [_][]const u8{
@@ -55327,6 +55973,8 @@ pub const zil_isolated_server_32990 = Chain{
 
 pub const zero_beacon_33000_rpcs = [_][]const u8{};
 
+pub const zero_beacon_33000_explorers = [_]Explorer{};
+
 pub const zero_beacon_33000 = Chain{
     .name = "Zero [Beacon Chain]",
     .chain = "ZERO",
@@ -55340,10 +55988,12 @@ pub const zero_beacon_33000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://layerzero.network",
-    .explorers = &.{},
+    .explorers = &zero_beacon_33000_explorers,
 };
 
 pub const zero_system_33001_rpcs = [_][]const u8{};
+
+pub const zero_system_33001_explorers = [_]Explorer{};
 
 pub const zero_system_33001 = Chain{
     .name = "Zero [System Zone]",
@@ -55358,7 +56008,7 @@ pub const zero_system_33001 = Chain{
         .decimals = 18,
     },
     .info_url = "https://layerzero.network",
-    .explorers = &.{},
+    .explorers = &zero_system_33001_explorers,
 };
 
 pub const zero_evm_33002_rpcs = [_][]const u8{
@@ -55417,6 +56067,8 @@ pub const zero_atlas_33003 = Chain{
 
 pub const zero_payments_33004_rpcs = [_][]const u8{};
 
+pub const zero_payments_33004_explorers = [_]Explorer{};
+
 pub const zero_payments_33004 = Chain{
     .name = "Zero [Payments Zone]",
     .chain = "ZERO",
@@ -55430,7 +56082,7 @@ pub const zero_payments_33004 = Chain{
         .decimals = 18,
     },
     .info_url = "https://layerzero.network",
-    .explorers = &.{},
+    .explorers = &zero_payments_33004_explorers,
 };
 
 pub const ngl_33033_rpcs = [_][]const u8{
@@ -55545,6 +56197,8 @@ pub const tngl_33133_rpcs = [_][]const u8{
     "https://evm-testnet.entangle.fi",
 };
 
+pub const tngl_33133_explorers = [_]Explorer{};
+
 pub const tngl_33133 = Chain{
     .name = "Entangle Testnet",
     .chain = "NGL",
@@ -55558,7 +56212,7 @@ pub const tngl_33133 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.entangle.fi",
-    .explorers = &.{},
+    .explorers = &tngl_33133_explorers,
 };
 
 pub const apechain_33139_rpcs = [_][]const u8{
@@ -55864,6 +56518,8 @@ pub const funki_33979 = Chain{
 
 pub const dapp_sepolia_33999_rpcs = [_][]const u8{};
 
+pub const dapp_sepolia_33999_explorers = [_]Explorer{};
+
 pub const dapp_sepolia_33999 = Chain{
     .name = "Pencils Protocol Sepolia Testnet",
     .chain = "ETH",
@@ -55877,7 +56533,7 @@ pub const dapp_sepolia_33999 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pencilsprotocol.io/",
-    .explorers = &.{},
+    .explorers = &dapp_sepolia_33999_explorers,
 };
 
 pub const mode_34443_rpcs = [_][]const u8{
@@ -56488,6 +57144,8 @@ pub const nrg_39797_rpcs = [_][]const u8{
     "https://nodeapi.energi.network",
 };
 
+pub const nrg_39797_explorers = [_]Explorer{};
+
 pub const nrg_39797 = Chain{
     .name = "Energi Mainnet",
     .chain = "NRG",
@@ -56501,7 +57159,7 @@ pub const nrg_39797 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.energi.world/",
-    .explorers = &.{},
+    .explorers = &nrg_39797_explorers,
 };
 
 pub const oho_39815_rpcs = [_][]const u8{
@@ -56587,6 +57245,8 @@ pub const salt_40204 = Chain{
 
 pub const maroo_preview_41001_rpcs = [_][]const u8{};
 
+pub const maroo_preview_41001_explorers = [_]Explorer{};
+
 pub const maroo_preview_41001 = Chain{
     .name = "Maroo Preview",
     .chain = "MAROO",
@@ -56600,7 +57260,7 @@ pub const maroo_preview_41001 = Chain{
         .decimals = 18,
     },
     .info_url = "https://maroo.io",
-    .explorers = &.{},
+    .explorers = &maroo_preview_41001_explorers,
 };
 
 pub const bwsc_41234_rpcs = [_][]const u8{
@@ -56848,6 +57508,8 @@ pub const donatuz_42026 = Chain{
 
 pub const PC_42069_rpcs = [_][]const u8{};
 
+pub const PC_42069_explorers = [_]Explorer{};
+
 pub const PC_42069 = Chain{
     .name = "pegglecoin",
     .chain = "42069",
@@ -56861,7 +57523,7 @@ pub const PC_42069 = Chain{
         .decimals = 18,
     },
     .info_url = "https://teampeggle.com",
-    .explorers = &.{},
+    .explorers = &PC_42069_explorers,
 };
 
 pub const wmtx_42070_rpcs = [_][]const u8{
@@ -56920,6 +57582,8 @@ pub const agent_42072 = Chain{
 
 pub const HEU_42096_rpcs = [_][]const u8{};
 
+pub const HEU_42096_explorers = [_]Explorer{};
+
 pub const HEU_42096 = Chain{
     .name = "Heurist Testnet",
     .chain = "HEU",
@@ -56933,7 +57597,7 @@ pub const HEU_42096 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &HEU_42096_explorers,
 };
 
 pub const arb1_42161_rpcs = [_][]const u8{
@@ -57182,6 +57846,8 @@ pub const rwa_42421 = Chain{
 
 pub const tempo_andantino_42429_rpcs = [_][]const u8{};
 
+pub const tempo_andantino_42429_explorers = [_]Explorer{};
+
 pub const tempo_andantino_42429 = Chain{
     .name = "Tempo Testnet Andantino (Deprecated)",
     .chain = "ETH",
@@ -57195,7 +57861,7 @@ pub const tempo_andantino_42429 = Chain{
         .decimals = 18,
     },
     .info_url = "https://tempo.xyz",
-    .explorers = &.{},
+    .explorers = &tempo_andantino_42429_explorers,
 };
 
 pub const tempo_moderato_42431_rpcs = [_][]const u8{
@@ -57335,6 +58001,8 @@ pub const keth_42888 = Chain{
 
 pub const zero_beacon_testnet_43000_rpcs = [_][]const u8{};
 
+pub const zero_beacon_testnet_43000_explorers = [_]Explorer{};
+
 pub const zero_beacon_testnet_43000 = Chain{
     .name = "Zero [Beacon Chain] Testnet",
     .chain = "ZERO",
@@ -57348,10 +58016,12 @@ pub const zero_beacon_testnet_43000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://layerzero.network",
-    .explorers = &.{},
+    .explorers = &zero_beacon_testnet_43000_explorers,
 };
 
 pub const zero_system_testnet_43001_rpcs = [_][]const u8{};
+
+pub const zero_system_testnet_43001_explorers = [_]Explorer{};
 
 pub const zero_system_testnet_43001 = Chain{
     .name = "Zero [System Zone] Testnet",
@@ -57366,7 +58036,7 @@ pub const zero_system_testnet_43001 = Chain{
         .decimals = 18,
     },
     .info_url = "https://layerzero.network",
-    .explorers = &.{},
+    .explorers = &zero_system_testnet_43001_explorers,
 };
 
 pub const zero_evm_testnet_43002_rpcs = [_][]const u8{
@@ -57423,6 +58093,8 @@ pub const zero_atlas_testnet_43003 = Chain{
 
 pub const zero_payments_testnet_43004_rpcs = [_][]const u8{};
 
+pub const zero_payments_testnet_43004_explorers = [_]Explorer{};
+
 pub const zero_payments_testnet_43004 = Chain{
     .name = "Zero [Payments Zone] Testnet",
     .chain = "ZERO",
@@ -57436,12 +58108,14 @@ pub const zero_payments_testnet_43004 = Chain{
         .decimals = 18,
     },
     .info_url = "https://layerzero.network",
-    .explorers = &.{},
+    .explorers = &zero_payments_testnet_43004_explorers,
 };
 
 pub const avaeth_43110_rpcs = [_][]const u8{
     "https://ava.network:21015/ext/evm/rpc",
 };
+
+pub const avaeth_43110_explorers = [_]Explorer{};
 
 pub const avaeth_43110 = Chain{
     .name = "Athereum",
@@ -57456,7 +58130,7 @@ pub const avaeth_43110 = Chain{
         .decimals = 18,
     },
     .info_url = "https://athereum.ava.network",
-    .explorers = &.{},
+    .explorers = &avaeth_43110_explorers,
 };
 
 pub const hemi_43111_rpcs = [_][]const u8{
@@ -57624,6 +58298,8 @@ pub const form_43521_rpcs = [_][]const u8{
     "https://rpc.formicarium.memecore.net",
 };
 
+pub const form_43521_explorers = [_]Explorer{};
+
 pub const form_43521 = Chain{
     .name = "Formicarium",
     .chain = "MemeCore",
@@ -57637,7 +58313,7 @@ pub const form_43521 = Chain{
         .decimals = 18,
     },
     .info_url = "https://memecore.com",
-    .explorers = &.{},
+    .explorers = &form_43521_explorers,
 };
 
 pub const insectarium_43522_rpcs = [_][]const u8{
@@ -58429,6 +59105,8 @@ pub const txcl_47294 = Chain{
 
 pub const dagr_testnet_47470_rpcs = [_][]const u8{};
 
+pub const dagr_testnet_47470_explorers = [_]Explorer{};
+
 pub const dagr_testnet_47470 = Chain{
     .name = "DAGREX Testnet",
     .chain = "DAGR",
@@ -58442,7 +59120,7 @@ pub const dagr_testnet_47470 = Chain{
         .decimals = 18,
     },
     .info_url = "https://dagrex.net",
-    .explorers = &.{},
+    .explorers = &dagr_testnet_47470_explorers,
 };
 
 pub const neox_mainnet_47763_rpcs = [_][]const u8{
@@ -58610,6 +59288,8 @@ pub const zircuit_garfield_testnet_48898 = Chain{
 
 pub const zircuit_testnet_48899_rpcs = [_][]const u8{};
 
+pub const zircuit_testnet_48899_explorers = [_]Explorer{};
+
 pub const zircuit_testnet_48899 = Chain{
     .name = "Zircuit Testnet",
     .chain = "Zircuit Testnet",
@@ -58623,7 +59303,7 @@ pub const zircuit_testnet_48899 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.zircuit.com/",
-    .explorers = &.{},
+    .explorers = &zircuit_testnet_48899_explorers,
 };
 
 pub const zircuit_mainnet_48900_rpcs = [_][]const u8{
@@ -58740,6 +59420,8 @@ pub const tnrg_49797_rpcs = [_][]const u8{
     "https://nodeapi.test.energi.network",
 };
 
+pub const tnrg_49797_explorers = [_]Explorer{};
+
 pub const tnrg_49797 = Chain{
     .name = "Energi Testnet",
     .chain = "NRG",
@@ -58753,7 +59435,7 @@ pub const tnrg_49797 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.energi.world/",
-    .explorers = &.{},
+    .explorers = &tnrg_49797_explorers,
 };
 
 pub const citro_50000_rpcs = [_][]const u8{
@@ -58787,6 +59469,8 @@ pub const LOE_50001_rpcs = [_][]const u8{
     "https://rpc.oracle.liveplex.io",
 };
 
+pub const LOE_50001_explorers = [_]Explorer{};
+
 pub const LOE_50001 = Chain{
     .name = "Liveplex OracleEVM",
     .chain = "Liveplex OracleEVM Network",
@@ -58800,7 +59484,7 @@ pub const LOE_50001 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &LOE_50001_explorers,
 };
 
 pub const mnt_hoodi_50002_rpcs = [_][]const u8{
@@ -59241,6 +59925,8 @@ pub const memento_mainnet_51888_rpcs = [_][]const u8{
     "https://rpc.mementoblockchain.com",
 };
 
+pub const memento_mainnet_51888_explorers = [_]Explorer{};
+
 pub const memento_mainnet_51888 = Chain{
     .name = "Memento Mainnet (deprecated)",
     .chain = "Memento",
@@ -59254,7 +59940,7 @@ pub const memento_mainnet_51888 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &memento_mainnet_51888_explorers,
 };
 
 pub const etn_mainnet_52014_rpcs = [_][]const u8{
@@ -59422,6 +60108,8 @@ pub const lazai_52924 = Chain{
 
 pub const rl1_53147_rpcs = [_][]const u8{};
 
+pub const rl1_53147_explorers = [_]Explorer{};
+
 pub const rl1_53147 = Chain{
     .name = "Regulated Layer One",
     .chain = "RL1",
@@ -59435,7 +60123,7 @@ pub const rl1_53147 = Chain{
         .decimals = 18,
     },
     .info_url = "https://rl1.network",
-    .explorers = &.{},
+    .explorers = &rl1_53147_explorers,
 };
 
 pub const DOID_53277_rpcs = [_][]const u8{
@@ -59576,6 +60264,8 @@ pub const DFK_53935 = Chain{
 
 pub const tshn_54004_rpcs = [_][]const u8{};
 
+pub const tshn_54004_explorers = [_]Explorer{};
+
 pub const tshn_54004 = Chain{
     .name = "Shinerium Testnet",
     .chain = "SHN",
@@ -59589,10 +60279,12 @@ pub const tshn_54004 = Chain{
         .decimals = 18,
     },
     .info_url = "https://shinerium.org",
-    .explorers = &.{},
+    .explorers = &tshn_54004_explorers,
 };
 
 pub const shn_54040_rpcs = [_][]const u8{};
+
+pub const shn_54040_explorers = [_]Explorer{};
 
 pub const shn_54040 = Chain{
     .name = "Shinerium Mainnet",
@@ -59607,7 +60299,7 @@ pub const shn_54040 = Chain{
         .decimals = 18,
     },
     .info_url = "https://shinerium.org",
-    .explorers = &.{},
+    .explorers = &shn_54040_explorers,
 };
 
 pub const graphiteTest_54170_rpcs = [_][]const u8{
@@ -60128,6 +60820,8 @@ pub const testnetzer_56400 = Chain{
 
 pub const kons_test_56671_rpcs = [_][]const u8{};
 
+pub const kons_test_56671_explorers = [_]Explorer{};
+
 pub const kons_test_56671 = Chain{
     .name = "Konstellation Testnet",
     .chain = "Konstellation",
@@ -60141,10 +60835,12 @@ pub const kons_test_56671 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Konstellation-Network",
-    .explorers = &.{},
+    .explorers = &kons_test_56671_explorers,
 };
 
 pub const kons_dev_56672_rpcs = [_][]const u8{};
+
+pub const kons_dev_56672_explorers = [_]Explorer{};
 
 pub const kons_dev_56672 = Chain{
     .name = "Konstellation Devnet",
@@ -60159,7 +60855,7 @@ pub const kons_dev_56672 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Konstellation-Network",
-    .explorers = &.{},
+    .explorers = &kons_dev_56672_explorers,
 };
 
 pub const VELO_56789_rpcs = [_][]const u8{
@@ -60249,6 +60945,8 @@ pub const blaze_57054_rpcs = [_][]const u8{
     "https://sonic-blaze-rpc.publicnode.com",
 };
 
+pub const blaze_57054_explorers = [_]Explorer{};
+
 pub const blaze_57054 = Chain{
     .name = "Sonic Blaze Testnet",
     .chain = "blaze-testnet",
@@ -60262,7 +60960,7 @@ pub const blaze_57054 = Chain{
         .decimals = 18,
     },
     .info_url = "https://blaze.soniclabs.com",
-    .explorers = &.{},
+    .explorers = &blaze_57054_explorers,
 };
 
 pub const zktanenbaum_57057_rpcs = [_][]const u8{
@@ -60698,6 +61396,8 @@ pub const TKM_test103_60103 = Chain{
 
 pub const ebla_60186_rpcs = [_][]const u8{};
 
+pub const ebla_60186_explorers = [_]Explorer{};
+
 pub const ebla_60186 = Chain{
     .name = "EBLA Mainnet",
     .chain = "EBLA",
@@ -60711,10 +61411,12 @@ pub const ebla_60186 = Chain{
         .decimals = 18,
     },
     .info_url = "https://eblanetwork.com",
-    .explorers = &.{},
+    .explorers = &ebla_60186_explorers,
 };
 
 pub const tebla_60187_rpcs = [_][]const u8{};
+
+pub const tebla_60187_explorers = [_]Explorer{};
 
 pub const tebla_60187 = Chain{
     .name = "EBLA Testnet",
@@ -60729,10 +61431,12 @@ pub const tebla_60187 = Chain{
         .decimals = 18,
     },
     .info_url = "https://eblanetwork.com",
-    .explorers = &.{},
+    .explorers = &tebla_60187_explorers,
 };
 
 pub const debla_60188_rpcs = [_][]const u8{};
+
+pub const debla_60188_explorers = [_]Explorer{};
 
 pub const debla_60188 = Chain{
     .name = "EBLA Devnet",
@@ -60747,7 +61451,7 @@ pub const debla_60188 = Chain{
         .decimals = 18,
     },
     .info_url = "https://eblanetwork.com",
-    .explorers = &.{},
+    .explorers = &debla_60188_explorers,
 };
 
 pub const potos_testnet_60600_rpcs = [_][]const u8{
@@ -61169,6 +61873,8 @@ pub const frac_62124_rpcs = [_][]const u8{
     "https://api.fractalai.net.co",
 };
 
+pub const frac_62124_explorers = [_]Explorer{};
+
 pub const frac_62124 = Chain{
     .name = "FractalAI",
     .chain = "FRAC",
@@ -61182,7 +61888,7 @@ pub const frac_62124 = Chain{
         .decimals = 18,
     },
     .info_url = "https://fractalai.net.co",
-    .explorers = &.{},
+    .explorers = &frac_62124_explorers,
 };
 
 pub const citrea_devnet_62298_rpcs = [_][]const u8{
@@ -61216,6 +61922,8 @@ pub const BKLV_62320_rpcs = [_][]const u8{
     "https://baklava-forno.celo-testnet.org",
 };
 
+pub const BKLV_62320_explorers = [_]Explorer{};
+
 pub const BKLV_62320 = Chain{
     .name = "Celo Baklava Testnet",
     .chain = "CELO",
@@ -61229,7 +61937,7 @@ pub const BKLV_62320 = Chain{
         .decimals = 18,
     },
     .info_url = "https://docs.celo.org/",
-    .explorers = &.{},
+    .explorers = &BKLV_62320_explorers,
 };
 
 pub const apollo_62606_rpcs = [_][]const u8{
@@ -61863,6 +62571,8 @@ pub const Cosmic_67588_rpcs = [_][]const u8{
     "http://testnet.cosmicchain.site:3344",
 };
 
+pub const Cosmic_67588_explorers = [_]Explorer{};
+
 pub const Cosmic_67588 = Chain{
     .name = "Cosmic Chain",
     .chain = "COSMIC",
@@ -61876,7 +62586,7 @@ pub const Cosmic_67588 = Chain{
         .decimals = 18,
     },
     .info_url = "https://cosmicchain.site",
-    .explorers = &.{},
+    .explorers = &Cosmic_67588_explorers,
 };
 
 pub const nxpc_68414_rpcs = [_][]const u8{
@@ -62404,6 +63114,8 @@ pub const ckb_71393_rpcs = [_][]const u8{
     "https://godwoken-testnet-web3-rpc.ckbapp.dev",
 };
 
+pub const ckb_71393_explorers = [_]Explorer{};
+
 pub const ckb_71393 = Chain{
     .name = "Polyjuice Testnet",
     .chain = "CKB",
@@ -62417,7 +63129,7 @@ pub const ckb_71393 = Chain{
         .decimals = 8,
     },
     .info_url = "https://github.com/nervosnetwork/godwoken",
-    .explorers = &.{},
+    .explorers = &ckb_71393_explorers,
 };
 
 pub const gw_testnet_v1_71401_rpcs = [_][]const u8{
@@ -62506,6 +63218,8 @@ pub const nxra_testnet_72080_rpcs = [_][]const u8{
     "https://rpc.testnet.nexera.network",
 };
 
+pub const nxra_testnet_72080_explorers = [_]Explorer{};
+
 pub const nxra_testnet_72080 = Chain{
     .name = "Nexera Testnet",
     .chain = "Nexera",
@@ -62519,7 +63233,7 @@ pub const nxra_testnet_72080 = Chain{
         .decimals = 18,
     },
     .info_url = "https://testnet.nexera.network",
-    .explorers = &.{},
+    .explorers = &nxra_testnet_72080_explorers,
 };
 
 pub const radius_network_testnet_72344_rpcs = [_][]const u8{
@@ -62802,6 +63516,8 @@ pub const vt_73799_rpcs = [_][]const u8{
     "https://volta-rpc.energyweb.org",
 };
 
+pub const vt_73799_explorers = [_]Explorer{};
+
 pub const vt_73799 = Chain{
     .name = "Energy Web Volta Testnet",
     .chain = "Volta",
@@ -62815,7 +63531,7 @@ pub const vt_73799 = Chain{
         .decimals = 18,
     },
     .info_url = "https://energyweb.org",
-    .explorers = &.{},
+    .explorers = &vt_73799_explorers,
 };
 
 pub const mvm_73927_rpcs = [_][]const u8{
@@ -62980,6 +63696,8 @@ pub const carrchain_76672 = Chain{
 
 pub const tsovl1_76851_rpcs = [_][]const u8{};
 
+pub const tsovl1_76851_explorers = [_]Explorer{};
+
 pub const tsovl1_76851 = Chain{
     .name = "SOVL1 Testnet",
     .chain = "SOVL1",
@@ -62993,7 +63711,7 @@ pub const tsovl1_76851 = Chain{
         .decimals = 18,
     },
     .info_url = "https://sovereign.com.ky",
-    .explorers = &.{},
+    .explorers = &tsovl1_76851_explorers,
 };
 
 pub const BORAchain_77001_rpcs = [_][]const u8{
@@ -63161,6 +63879,8 @@ pub const vscm_77612 = Chain{
 
 pub const Carrchain_Testnet_Deprecated_77652_rpcs = [_][]const u8{};
 
+pub const Carrchain_Testnet_Deprecated_77652_explorers = [_]Explorer{};
+
 pub const Carrchain_Testnet_Deprecated_77652 = Chain{
     .name = "CarrChain Testnet (Deprecated)",
     .chain = "CarrChain Testnet (Deprecated)",
@@ -63174,12 +63894,14 @@ pub const Carrchain_Testnet_Deprecated_77652 = Chain{
         .decimals = 18,
     },
     .info_url = "https://carrchain.io",
-    .explorers = &.{},
+    .explorers = &Carrchain_Testnet_Deprecated_77652_explorers,
 };
 
 pub const cycles_77677_rpcs = [_][]const u8{
     "https://sailboat-rpc-mainnet.cyclenetwork.io",
 };
+
+pub const cycles_77677_explorers = [_]Explorer{};
 
 pub const cycles_77677 = Chain{
     .name = "Cycle Network Mainnet Sailboat",
@@ -63194,7 +63916,7 @@ pub const cycles_77677 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.cyclenetwork.io/",
-    .explorers = &.{},
+    .explorers = &cycles_77677_explorers,
 };
 
 pub const ventures_77717_rpcs = [_][]const u8{
@@ -63226,6 +63948,8 @@ pub const ventures_77717 = Chain{
 
 pub const ecefa_77770_rpcs = [_][]const u8{};
 
+pub const ecefa_77770_explorers = [_]Explorer{};
+
 pub const ecefa_77770 = Chain{
     .name = "eCEFACHAIN Mainnet",
     .chain = "eCEFA",
@@ -63239,7 +63963,7 @@ pub const ecefa_77770 = Chain{
         .decimals = 18,
     },
     .info_url = "https://cefa.app",
-    .explorers = &.{},
+    .explorers = &ecefa_77770_explorers,
 };
 
 pub const Toronet_77777_rpcs = [_][]const u8{
@@ -63327,6 +64051,8 @@ pub const firenze_78110_rpcs = [_][]const u8{
     "https://ethnode.primusmoney.com/firenze",
 };
 
+pub const firenze_78110_explorers = [_]Explorer{};
+
 pub const firenze_78110 = Chain{
     .name = "Firenze test network",
     .chain = "ETH",
@@ -63340,12 +64066,14 @@ pub const firenze_78110 = Chain{
         .decimals = 18,
     },
     .info_url = "https://primusmoney.com",
-    .explorers = &.{},
+    .explorers = &firenze_78110_explorers,
 };
 
 pub const bradi_78168_rpcs = [_][]const u8{
     "https://bradicoin-api.onrender.com",
 };
+
+pub const bradi_78168_explorers = [_]Explorer{};
 
 pub const bradi_78168 = Chain{
     .name = "Bradicoin",
@@ -63360,7 +64088,7 @@ pub const bradi_78168 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.bradichain.com",
-    .explorers = &.{},
+    .explorers = &bradi_78168_explorers,
 };
 
 pub const dfly_78281_rpcs = [_][]const u8{
@@ -63864,6 +64592,8 @@ pub const geo_80451_rpcs = [_][]const u8{
     "https://rpc-geo-genesis-h0q2s21xx8.t.conduit.xyz/",
 };
 
+pub const geo_80451_explorers = [_]Explorer{};
+
 pub const geo_80451 = Chain{
     .name = "Geo Genesis",
     .chain = "Geo Genesis",
@@ -63877,7 +64607,7 @@ pub const geo_80451 = Chain{
         .decimals = 18,
     },
     .info_url = "https://geobrowser.io",
-    .explorers = &.{},
+    .explorers = &geo_80451_explorers,
 };
 
 pub const hpx_80808_rpcs = [_][]const u8{
@@ -64044,6 +64774,8 @@ pub const codex_81224 = Chain{
 
 pub const amanatest_81341_rpcs = [_][]const u8{};
 
+pub const amanatest_81341_explorers = [_]Explorer{};
+
 pub const amanatest_81341 = Chain{
     .name = "Amana Testnet",
     .chain = "MEER",
@@ -64057,10 +64789,12 @@ pub const amanatest_81341 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &amanatest_81341_explorers,
 };
 
 pub const amanamix_81342_rpcs = [_][]const u8{};
+
+pub const amanamix_81342_explorers = [_]Explorer{};
 
 pub const amanamix_81342 = Chain{
     .name = "Amana Mixnet",
@@ -64075,10 +64809,12 @@ pub const amanamix_81342 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &amanamix_81342_explorers,
 };
 
 pub const amanapriv_81343_rpcs = [_][]const u8{};
+
+pub const amanapriv_81343_explorers = [_]Explorer{};
 
 pub const amanapriv_81343 = Chain{
     .name = "Amana Privnet",
@@ -64093,10 +64829,12 @@ pub const amanapriv_81343 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &amanapriv_81343_explorers,
 };
 
 pub const flanatest_81351_rpcs = [_][]const u8{};
+
+pub const flanatest_81351_explorers = [_]Explorer{};
 
 pub const flanatest_81351 = Chain{
     .name = "Flana Testnet",
@@ -64111,10 +64849,12 @@ pub const flanatest_81351 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &flanatest_81351_explorers,
 };
 
 pub const flanamix_81352_rpcs = [_][]const u8{};
+
+pub const flanamix_81352_explorers = [_]Explorer{};
 
 pub const flanamix_81352 = Chain{
     .name = "Flana Mixnet",
@@ -64129,10 +64869,12 @@ pub const flanamix_81352 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &flanamix_81352_explorers,
 };
 
 pub const flanapriv_81353_rpcs = [_][]const u8{};
+
+pub const flanapriv_81353_explorers = [_]Explorer{};
 
 pub const flanapriv_81353 = Chain{
     .name = "Flana Privnet",
@@ -64147,10 +64889,12 @@ pub const flanapriv_81353 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &flanapriv_81353_explorers,
 };
 
 pub const mizanatest_81361_rpcs = [_][]const u8{};
+
+pub const mizanatest_81361_explorers = [_]Explorer{};
 
 pub const mizanatest_81361 = Chain{
     .name = "Mizana Testnet",
@@ -64165,10 +64909,12 @@ pub const mizanatest_81361 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &mizanatest_81361_explorers,
 };
 
 pub const mizanamix_81362_rpcs = [_][]const u8{};
+
+pub const mizanamix_81362_explorers = [_]Explorer{};
 
 pub const mizanamix_81362 = Chain{
     .name = "Mizana Mixnet",
@@ -64183,10 +64929,12 @@ pub const mizanamix_81362 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &mizanamix_81362_explorers,
 };
 
 pub const mizanapriv_81363_rpcs = [_][]const u8{};
+
+pub const mizanapriv_81363_explorers = [_]Explorer{};
 
 pub const mizanapriv_81363 = Chain{
     .name = "Mizana Privnet",
@@ -64201,7 +64949,7 @@ pub const mizanapriv_81363 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Qitmeer",
-    .explorers = &.{},
+    .explorers = &mizanapriv_81363_explorers,
 };
 
 pub const blastmainnet_81457_rpcs = [_][]const u8{
@@ -64300,6 +65048,8 @@ pub const qnet_81720 = Chain{
 
 pub const trct_82228_rpcs = [_][]const u8{};
 
+pub const trct_82228_explorers = [_]Explorer{};
+
 pub const trct_82228 = Chain{
     .name = "TractSafe Mainnet",
     .chain = "TRCT",
@@ -64313,7 +65063,7 @@ pub const trct_82228 = Chain{
         .decimals = 18,
     },
     .info_url = "https://tractsafe.com",
-    .explorers = &.{},
+    .explorers = &trct_82228_explorers,
 };
 
 pub const tSLN_82459_rpcs = [_][]const u8{
@@ -64428,6 +65178,8 @@ pub const Esa_83278_rpcs = [_][]const u8{
     "http://65.108.151.70:8545",
 };
 
+pub const Esa_83278_explorers = [_]Explorer{};
+
 pub const Esa_83278 = Chain{
     .name = "Esa",
     .chain = "Esa",
@@ -64441,7 +65193,7 @@ pub const Esa_83278 = Chain{
         .decimals = 18,
     },
     .info_url = "https://esculap.us",
-    .explorers = &.{},
+    .explorers = &Esa_83278_explorers,
 };
 
 pub const ktn_83592_rpcs = [_][]const u8{
@@ -64474,6 +65226,8 @@ pub const ktn_83592 = Chain{
 
 pub const xprotocolsepolia_83868_rpcs = [_][]const u8{};
 
+pub const xprotocolsepolia_83868_explorers = [_]Explorer{};
+
 pub const xprotocolsepolia_83868 = Chain{
     .name = "Xprotocol Sepolia",
     .chain = "Xprotocol Sepolia",
@@ -64487,7 +65241,7 @@ pub const xprotocolsepolia_83868 = Chain{
         .decimals = 18,
     },
     .info_url = "https://xprotocol.org/",
-    .explorers = &.{},
+    .explorers = &xprotocolsepolia_83868_explorers,
 };
 
 pub const ZEDX_83872_rpcs = [_][]const u8{
@@ -64727,6 +65481,8 @@ pub const Cyber_85449_rpcs = [_][]const u8{
     "http://testnet.cybertrust.space:48501",
 };
 
+pub const Cyber_85449_explorers = [_]Explorer{};
+
 pub const Cyber_85449 = Chain{
     .name = "CYBERTRUST",
     .chain = "CYBER",
@@ -64740,7 +65496,7 @@ pub const Cyber_85449 = Chain{
         .decimals = 18,
     },
     .info_url = "https://cybertrust.space",
-    .explorers = &.{},
+    .explorers = &Cyber_85449_explorers,
 };
 
 pub const cpchain_testnet_86606_rpcs = [_][]const u8{
@@ -64965,6 +65721,8 @@ pub const atmain_88188_rpcs = [_][]const u8{
     "https://explorer.atoshinetwork.xyz/rpc",
 };
 
+pub const atmain_88188_explorers = [_]Explorer{};
+
 pub const atmain_88188 = Chain{
     .name = "Atoshi Original Mainnet",
     .chain = "ATOS",
@@ -64978,10 +65736,12 @@ pub const atmain_88188 = Chain{
         .decimals = 18,
     },
     .info_url = "https://explorer.atoshinetwork.xyz",
-    .explorers = &.{},
+    .explorers = &atmain_88188_explorers,
 };
 
 pub const memento_sepolia_88288_rpcs = [_][]const u8{};
+
+pub const memento_sepolia_88288_explorers = [_]Explorer{};
 
 pub const memento_sepolia_88288 = Chain{
     .name = "Memento Testnet",
@@ -64996,7 +65756,7 @@ pub const memento_sepolia_88288 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mementoblockchain.com",
-    .explorers = &.{},
+    .explorers = &memento_sepolia_88288_explorers,
 };
 
 pub const INO_88559_rpcs = [_][]const u8{
@@ -65030,6 +65790,8 @@ pub const cyclef_88688_rpcs = [_][]const u8{
     "https://frigate-rpc-mainnet.cyclenetwork.io",
 };
 
+pub const cyclef_88688_explorers = [_]Explorer{};
+
 pub const cyclef_88688 = Chain{
     .name = "Cycle Network Mainnet Frigate",
     .chain = "ETH",
@@ -65043,7 +65805,7 @@ pub const cyclef_88688 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.cyclenetwork.io/",
-    .explorers = &.{},
+    .explorers = &cyclef_88688_explorers,
 };
 
 pub const ptek_88788_rpcs = [_][]const u8{
@@ -65104,6 +65866,8 @@ pub const unit0_mainnet_88811_rpcs = [_][]const u8{
     "https://rpc.unit0.dev",
 };
 
+pub const unit0_mainnet_88811_explorers = [_]Explorer{};
+
 pub const unit0_mainnet_88811 = Chain{
     .name = "Unit Zero Mainnet",
     .chain = "Unit Zero",
@@ -65117,7 +65881,7 @@ pub const unit0_mainnet_88811 = Chain{
         .decimals = 18,
     },
     .info_url = "https://units.network",
-    .explorers = &.{},
+    .explorers = &unit0_mainnet_88811_explorers,
 };
 
 pub const unit0_testnet_88817_rpcs = [_][]const u8{
@@ -65373,6 +66137,8 @@ pub const okas_testnet_88991 = Chain{
 
 pub const insan_89001_rpcs = [_][]const u8{};
 
+pub const insan_89001_explorers = [_]Explorer{};
+
 pub const insan_89001 = Chain{
     .name = "INSAN",
     .chain = "INSAN",
@@ -65386,7 +66152,7 @@ pub const insan_89001 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &insan_89001_explorers,
 };
 
 pub const valuex_90000_rpcs = [_][]const u8{
@@ -65474,6 +66240,8 @@ pub const apaw_90025_rpcs = [_][]const u8{
     "https://rpc.aipaw.xyz",
 };
 
+pub const apaw_90025_explorers = [_]Explorer{};
+
 pub const apaw_90025 = Chain{
     .name = "AIPaw Mainnet",
     .chain = "aipaw",
@@ -65487,7 +66255,7 @@ pub const apaw_90025 = Chain{
         .decimals = 18,
     },
     .info_url = "https://aipaw.top",
-    .explorers = &.{},
+    .explorers = &apaw_90025_explorers,
 };
 
 pub const bvhl_90210_rpcs = [_][]const u8{
@@ -65762,6 +66530,8 @@ pub const MIRACLE_92278 = Chain{
 
 pub const wirefluid_devnet_92531_rpcs = [_][]const u8{};
 
+pub const wirefluid_devnet_92531_explorers = [_]Explorer{};
+
 pub const wirefluid_devnet_92531 = Chain{
     .name = "WireFluid Devnet",
     .chain = "WIRE",
@@ -65775,10 +66545,12 @@ pub const wirefluid_devnet_92531 = Chain{
         .decimals = 18,
     },
     .info_url = "https://wirefluid.com",
-    .explorers = &.{},
+    .explorers = &wirefluid_devnet_92531_explorers,
 };
 
 pub const wirefluid_testnet_92532_rpcs = [_][]const u8{};
+
+pub const wirefluid_testnet_92532_explorers = [_]Explorer{};
 
 pub const wirefluid_testnet_92532 = Chain{
     .name = "WireFluid Testnet",
@@ -65793,10 +66565,12 @@ pub const wirefluid_testnet_92532 = Chain{
         .decimals = 18,
     },
     .info_url = "https://wirefluid.com",
-    .explorers = &.{},
+    .explorers = &wirefluid_testnet_92532_explorers,
 };
 
 pub const wirefluid_92533_rpcs = [_][]const u8{};
+
+pub const wirefluid_92533_explorers = [_]Explorer{};
 
 pub const wirefluid_92533 = Chain{
     .name = "WireFluid Mainnet",
@@ -65811,7 +66585,7 @@ pub const wirefluid_92533 = Chain{
         .decimals = 18,
     },
     .info_url = "https://wirefluid.com",
-    .explorers = &.{},
+    .explorers = &wirefluid_92533_explorers,
 };
 
 pub const watr_testnet_92870_rpcs = [_][]const u8{
@@ -65843,6 +66617,8 @@ pub const watr_testnet_92870 = Chain{
 
 pub const zero_beacon_devnet_93000_rpcs = [_][]const u8{};
 
+pub const zero_beacon_devnet_93000_explorers = [_]Explorer{};
+
 pub const zero_beacon_devnet_93000 = Chain{
     .name = "Zero (Beacon Chain) Devnet",
     .chain = "ZERO",
@@ -65856,10 +66632,12 @@ pub const zero_beacon_devnet_93000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://layerzero.network/zero",
-    .explorers = &.{},
+    .explorers = &zero_beacon_devnet_93000_explorers,
 };
 
 pub const zero_system_devnet_93001_rpcs = [_][]const u8{};
+
+pub const zero_system_devnet_93001_explorers = [_]Explorer{};
 
 pub const zero_system_devnet_93001 = Chain{
     .name = "Zero (System Zone) Devnet",
@@ -65874,10 +66652,12 @@ pub const zero_system_devnet_93001 = Chain{
         .decimals = 18,
     },
     .info_url = "https://layerzero.network/zero",
-    .explorers = &.{},
+    .explorers = &zero_system_devnet_93001_explorers,
 };
 
 pub const zero_evm_devnet_93002_rpcs = [_][]const u8{};
+
+pub const zero_evm_devnet_93002_explorers = [_]Explorer{};
 
 pub const zero_evm_devnet_93002 = Chain{
     .name = "Zero (EVM Zone) Devnet",
@@ -65892,10 +66672,12 @@ pub const zero_evm_devnet_93002 = Chain{
         .decimals = 18,
     },
     .info_url = "https://layerzero.network/zero",
-    .explorers = &.{},
+    .explorers = &zero_evm_devnet_93002_explorers,
 };
 
 pub const zero_atlas_devnet_93003_rpcs = [_][]const u8{};
+
+pub const zero_atlas_devnet_93003_explorers = [_]Explorer{};
 
 pub const zero_atlas_devnet_93003 = Chain{
     .name = "Zero (ATLAS Zone) Devnet",
@@ -65910,10 +66692,12 @@ pub const zero_atlas_devnet_93003 = Chain{
         .decimals = 18,
     },
     .info_url = "https://layerzero.network/zero",
-    .explorers = &.{},
+    .explorers = &zero_atlas_devnet_93003_explorers,
 };
 
 pub const zero_payments_devnet_93004_rpcs = [_][]const u8{};
+
+pub const zero_payments_devnet_93004_explorers = [_]Explorer{};
 
 pub const zero_payments_devnet_93004 = Chain{
     .name = "Zero (Payments Zone) Devnet",
@@ -65928,7 +66712,7 @@ pub const zero_payments_devnet_93004 = Chain{
         .decimals = 18,
     },
     .info_url = "https://layerzero.network/zero",
-    .explorers = &.{},
+    .explorers = &zero_payments_devnet_93004_explorers,
 };
 
 pub const tLILA_93572_rpcs = [_][]const u8{
@@ -66481,6 +67265,8 @@ pub const OZ7t_97970 = Chain{
 
 pub const plume_devnet_98864_rpcs = [_][]const u8{};
 
+pub const plume_devnet_98864_explorers = [_]Explorer{};
+
 pub const plume_devnet_98864 = Chain{
     .name = "Plume Devnet (Legacy)",
     .chain = "PLUME Devnet Legacy",
@@ -66494,10 +67280,12 @@ pub const plume_devnet_98864 = Chain{
         .decimals = 18,
     },
     .info_url = "https://plume.org",
-    .explorers = &.{},
+    .explorers = &plume_devnet_98864_explorers,
 };
 
 pub const plume_98865_rpcs = [_][]const u8{};
+
+pub const plume_98865_explorers = [_]Explorer{};
 
 pub const plume_98865 = Chain{
     .name = "Plume (Legacy)",
@@ -66512,7 +67300,7 @@ pub const plume_98865 = Chain{
         .decimals = 18,
     },
     .info_url = "https://plume.org",
-    .explorers = &.{},
+    .explorers = &plume_98865_explorers,
 };
 
 pub const plume_mainnet_98866_rpcs = [_][]const u8{
@@ -66600,6 +67388,8 @@ pub const ebi_98881_rpcs = [_][]const u8{
     "https://rpc.ebi.xyz",
 };
 
+pub const ebi_98881_explorers = [_]Explorer{};
+
 pub const ebi_98881 = Chain{
     .name = "Ebi Chain",
     .chain = "Ebi",
@@ -66613,7 +67403,7 @@ pub const ebi_98881 = Chain{
         .decimals = 18,
     },
     .info_url = "https://ebi.xyz",
-    .explorers = &.{},
+    .explorers = &ebi_98881_explorers,
 };
 
 pub const pay1_98964_rpcs = [_][]const u8{
@@ -66974,6 +67764,8 @@ pub const usctest_99998_rpcs = [_][]const u8{
     "https://testnet.rpc.uschain.network",
 };
 
+pub const usctest_99998_explorers = [_]Explorer{};
+
 pub const usctest_99998 = Chain{
     .name = "UB Smart Chain(testnet)",
     .chain = "USC",
@@ -66987,7 +67779,7 @@ pub const usctest_99998 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.ubchain.site",
-    .explorers = &.{},
+    .explorers = &usctest_99998_explorers,
 };
 
 pub const adi_testnet_99999_rpcs = [_][]const u8{
@@ -67021,6 +67813,8 @@ pub const qkc_r_100000_rpcs = [_][]const u8{
     "http://jrpc.mainnet.quarkchain.io:38391",
 };
 
+pub const qkc_r_100000_explorers = [_]Explorer{};
+
 pub const qkc_r_100000 = Chain{
     .name = "QuarkChain Mainnet Root",
     .chain = "QuarkChain",
@@ -67034,7 +67828,7 @@ pub const qkc_r_100000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.quarkchain.io",
-    .explorers = &.{},
+    .explorers = &qkc_r_100000_explorers,
 };
 
 pub const qkc_s0_100001_rpcs = [_][]const u8{
@@ -67294,6 +68088,8 @@ pub const vechain_100009 = Chain{
 
 pub const vechain_testnet_100010_rpcs = [_][]const u8{};
 
+pub const vechain_testnet_100010_explorers = [_]Explorer{};
+
 pub const vechain_testnet_100010 = Chain{
     .name = "VeChain Testnet",
     .chain = "VeChain",
@@ -67307,12 +68103,14 @@ pub const vechain_testnet_100010 = Chain{
         .decimals = 18,
     },
     .info_url = "https://vechain.org",
-    .explorers = &.{},
+    .explorers = &vechain_testnet_100010_explorers,
 };
 
 pub const qkc_l2_100011_rpcs = [_][]const u8{
     "https://mainnet-l2-ethapi.quarkchain.io",
 };
+
+pub const qkc_l2_100011_explorers = [_]Explorer{};
 
 pub const qkc_l2_100011 = Chain{
     .name = "QuarkChain L2 Mainnet",
@@ -67327,7 +68125,7 @@ pub const qkc_l2_100011 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.quarkchain.io",
-    .explorers = &.{},
+    .explorers = &qkc_l2_100011_explorers,
 };
 
 pub const sova_100021_rpcs = [_][]const u8{
@@ -67359,6 +68157,8 @@ pub const sova_100021 = Chain{
 
 pub const chi1_100100_rpcs = [_][]const u8{};
 
+pub const chi1_100100_explorers = [_]Explorer{};
+
 pub const chi1_100100 = Chain{
     .name = "Deprecated CHI",
     .chain = "CHI1",
@@ -67372,7 +68172,7 @@ pub const chi1_100100 = Chain{
         .decimals = 18,
     },
     .info_url = "https://docs.gnosischain.com",
-    .explorers = &.{},
+    .explorers = &chi1_100100_explorers,
 };
 
 pub const deinfra_mainnet_100501_rpcs = [_][]const u8{
@@ -67512,6 +68312,8 @@ pub const stabilityprotocol_101010 = Chain{
 
 pub const Xitcoin_101088_rpcs = [_][]const u8{};
 
+pub const Xitcoin_101088_explorers = [_]Explorer{};
+
 pub const Xitcoin_101088 = Chain{
     .name = "Xitchain",
     .chain = "XITCOIN",
@@ -67525,7 +68327,7 @@ pub const Xitcoin_101088 = Chain{
         .decimals = 18,
     },
     .info_url = "https://xitcoin.com/chain/",
-    .explorers = &.{},
+    .explorers = &Xitcoin_101088_explorers,
 };
 
 pub const xtct_101089_rpcs = [_][]const u8{
@@ -67613,6 +68415,8 @@ pub const ima_test_101122_rpcs = [_][]const u8{
     "http://20.253.174.32:80/ext/bc/2ALtzRYgRpRWnTgjdrMArkMvU6RTpcjs7VWmupqYaPrHDrHLSd/rpc",
 };
 
+pub const ima_test_101122_explorers = [_]Explorer{};
+
 pub const ima_test_101122 = Chain{
     .name = "Intain Markets Testnet",
     .chain = "IMA",
@@ -67626,7 +68430,7 @@ pub const ima_test_101122 = Chain{
         .decimals = 18,
     },
     .info_url = "https://imuat.intainmarkets.us",
-    .explorers = &.{},
+    .explorers = &ima_test_101122_explorers,
 };
 
 pub const ctc_102030_rpcs = [_][]const u8{
@@ -67881,6 +68685,8 @@ pub const qkc_d_r_110000_rpcs = [_][]const u8{
     "http://jrpc.devnet.quarkchain.io:38391",
 };
 
+pub const qkc_d_r_110000_explorers = [_]Explorer{};
+
 pub const qkc_d_r_110000 = Chain{
     .name = "QuarkChain Devnet Root",
     .chain = "QuarkChain",
@@ -67894,7 +68700,7 @@ pub const qkc_d_r_110000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.quarkchain.io",
-    .explorers = &.{},
+    .explorers = &qkc_d_r_110000_explorers,
 };
 
 pub const qkc_d_s0_110001_rpcs = [_][]const u8{
@@ -68125,6 +68931,8 @@ pub const qkc_l2_t_110011_rpcs = [_][]const u8{
     "https://testnet-l2-ethapi.quarkchain.io",
 };
 
+pub const qkc_l2_t_110011_explorers = [_]Explorer{};
+
 pub const qkc_l2_t_110011 = Chain{
     .name = "QuarkChain L2 Testnet",
     .chain = "QuarkChain",
@@ -68138,7 +68946,7 @@ pub const qkc_l2_t_110011 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.quarkchain.io",
-    .explorers = &.{},
+    .explorers = &qkc_l2_t_110011_explorers,
 };
 
 pub const mars_110110_rpcs = [_][]const u8{
@@ -68315,6 +69123,8 @@ pub const mtf_114514_rpcs = [_][]const u8{
     "https://api.testnet.mtf.exchange/evm",
 };
 
+pub const mtf_114514_explorers = [_]Explorer{};
+
 pub const mtf_114514 = Chain{
     .name = "MetaFlux Testnet",
     .chain = "MetaFluxEVM",
@@ -68328,7 +69138,7 @@ pub const mtf_114514 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mtf.exchange",
-    .explorers = &.{},
+    .explorers = &mtf_114514_explorers,
 };
 
 pub const MetaDAP_T_119139_rpcs = [_][]const u8{
@@ -68468,6 +69278,8 @@ pub const rome_testnet_martius_121214 = Chain{
 
 pub const rome_testnet_caelian_121215_rpcs = [_][]const u8{};
 
+pub const rome_testnet_caelian_121215_explorers = [_]Explorer{};
+
 pub const rome_testnet_caelian_121215 = Chain{
     .name = "Rome Testnet Caelian",
     .chain = "ROME",
@@ -68481,7 +69293,7 @@ pub const rome_testnet_caelian_121215 = Chain{
         .decimals = 18,
     },
     .info_url = "https://rome.builders",
-    .explorers = &.{},
+    .explorers = &rome_testnet_caelian_121215_explorers,
 };
 
 pub const fushuma_121224_rpcs = [_][]const u8{
@@ -68569,6 +69381,8 @@ pub const acechain_testnet_122766_rpcs = [_][]const u8{
     "https://testnet.acechain.io/rpc",
 };
 
+pub const acechain_testnet_122766_explorers = [_]Explorer{};
+
 pub const acechain_testnet_122766 = Chain{
     .name = "ACE Chain Testnet",
     .chain = "ACE",
@@ -68582,12 +69396,14 @@ pub const acechain_testnet_122766 = Chain{
         .decimals = 9,
     },
     .info_url = "https://acechain.io",
-    .explorers = &.{},
+    .explorers = &acechain_testnet_122766_explorers,
 };
 
 pub const acechain_122776_rpcs = [_][]const u8{
     "https://rpc.acechain.io",
 };
+
+pub const acechain_122776_explorers = [_]Explorer{};
 
 pub const acechain_122776 = Chain{
     .name = "ACE Chain",
@@ -68602,7 +69418,7 @@ pub const acechain_122776 = Chain{
         .decimals = 9,
     },
     .info_url = "https://acechain.io",
-    .explorers = &.{},
+    .explorers = &acechain_122776_explorers,
 };
 
 pub const gemchain_123321_rpcs = [_][]const u8{
@@ -68933,6 +69749,8 @@ pub const DIONE_131313_rpcs = [_][]const u8{
     "https://testnode.dioneprotocol.com/ext/bc/D/rpc",
 };
 
+pub const DIONE_131313_explorers = [_]Explorer{};
+
 pub const DIONE_131313 = Chain{
     .name = "Odyssey Chain (Testnet)",
     .chain = "DIONE",
@@ -68946,7 +69764,7 @@ pub const DIONE_131313 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.dioneprotocol.com/",
-    .explorers = &.{},
+    .explorers = &DIONE_131313_explorers,
 };
 
 pub const ETND_131419_rpcs = [_][]const u8{
@@ -69140,6 +69958,8 @@ pub const mag_141319 = Chain{
 
 pub const lattice_testnet_141421_rpcs = [_][]const u8{};
 
+pub const lattice_testnet_141421_explorers = [_]Explorer{};
+
 pub const lattice_testnet_141421 = Chain{
     .name = "Lattice Testnet",
     .chain = "Lattice",
@@ -69153,7 +69973,7 @@ pub const lattice_testnet_141421 = Chain{
         .decimals = 6,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &lattice_testnet_141421_explorers,
 };
 
 pub const BitharvestTestnet_141491_rpcs = [_][]const u8{
@@ -69374,6 +70194,8 @@ pub const openledgertest_161201 = Chain{
 
 pub const playfi_161212_rpcs = [_][]const u8{};
 
+pub const playfi_161212_explorers = [_]Explorer{};
+
 pub const playfi_161212 = Chain{
     .name = "PlayFi Mainnet",
     .chain = "PLAY",
@@ -69387,7 +70209,7 @@ pub const playfi_161212 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.playfi.ai/",
-    .explorers = &.{},
+    .explorers = &playfi_161212_explorers,
 };
 
 pub const Eventum_161803_rpcs = [_][]const u8{
@@ -69419,6 +70241,8 @@ pub const Eventum_161803 = Chain{
 
 pub const _16ane_sep_164632_rpcs = [_][]const u8{};
 
+pub const _16ane_sep_164632_explorers = [_]Explorer{};
+
 pub const _16ane_sep_164632 = Chain{
     .name = "16ane Sepolia Testnet",
     .chain = "ETH",
@@ -69432,7 +70256,7 @@ pub const _16ane_sep_164632 = Chain{
         .decimals = 18,
     },
     .info_url = "https://16ane.net",
-    .explorers = &.{},
+    .explorers = &_16ane_sep_164632_explorers,
 };
 
 pub const ECLAT_165279_rpcs = [_][]const u8{
@@ -69600,6 +70424,8 @@ pub const tko_jolnir_167007 = Chain{
 
 pub const tko_katla_167008_rpcs = [_][]const u8{};
 
+pub const tko_katla_167008_explorers = [_]Explorer{};
+
 pub const tko_katla_167008 = Chain{
     .name = "Taiko Katla L2",
     .chain = "ETH",
@@ -69613,10 +70439,12 @@ pub const tko_katla_167008 = Chain{
         .decimals = 18,
     },
     .info_url = "https://taiko.xyz",
-    .explorers = &.{},
+    .explorers = &tko_katla_167008_explorers,
 };
 
 pub const tko_hekla_167009_rpcs = [_][]const u8{};
+
+pub const tko_hekla_167009_explorers = [_]Explorer{};
 
 pub const tko_hekla_167009 = Chain{
     .name = "Taiko Hekla (deprecated)",
@@ -69631,7 +70459,7 @@ pub const tko_hekla_167009 = Chain{
         .decimals = 18,
     },
     .info_url = "https://taiko.xyz",
-    .explorers = &.{},
+    .explorers = &tko_hekla_167009_explorers,
 };
 
 pub const kasplex_167012_rpcs = [_][]const u8{
@@ -69750,6 +70578,8 @@ pub const fairt_171000_rpcs = [_][]const u8{
     "https://rpc-testnet.xfair.ai",
 };
 
+pub const fairt_171000_explorers = [_]Explorer{};
+
 pub const fairt_171000 = Chain{
     .name = "Fair Testnet",
     .chain = "FAIR",
@@ -69763,7 +70593,7 @@ pub const fairt_171000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://xfair.ai",
-    .explorers = &.{},
+    .explorers = &fairt_171000_explorers,
 };
 
 pub const wcn_171717_rpcs = [_][]const u8{
@@ -69905,6 +70735,8 @@ pub const mfenx_177155_rpcs = [_][]const u8{
     "https://rpc.mfenx.com",
 };
 
+pub const mfenx_177155_explorers = [_]Explorer{};
+
 pub const mfenx_177155 = Chain{
     .name = "mfenx",
     .chain = "MFENX",
@@ -69918,7 +70750,7 @@ pub const mfenx_177155 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mfenx.com/power-house",
-    .explorers = &.{},
+    .explorers = &mfenx_177155_explorers,
 };
 
 pub const clts_179170_rpcs = [_][]const u8{
@@ -70058,6 +70890,8 @@ pub const condor_188881 = Chain{
 
 pub const phase_fabric_190277_rpcs = [_][]const u8{};
 
+pub const phase_fabric_190277_explorers = [_]Explorer{};
+
 pub const phase_fabric_190277 = Chain{
     .name = "Phase Fabric Testnet",
     .chain = "PHASE",
@@ -70071,7 +70905,7 @@ pub const phase_fabric_190277 = Chain{
         .decimals = 18,
     },
     .info_url = "https://phase.xyz",
-    .explorers = &.{},
+    .explorers = &phase_fabric_190277_explorers,
 };
 
 pub const gomchain_mainnet_190278_rpcs = [_][]const u8{
@@ -70159,6 +70993,8 @@ pub const fhet_192940_rpcs = [_][]const u8{
     "https://rpc-testnet.mindnetwork.xyz",
 };
 
+pub const fhet_192940_explorers = [_]Explorer{};
+
 pub const fhet_192940 = Chain{
     .name = "Mind Network Testnet",
     .chain = "FHET",
@@ -70172,7 +71008,7 @@ pub const fhet_192940 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mindnetwork.xyz",
-    .explorers = &.{},
+    .explorers = &fhet_192940_explorers,
 };
 
 pub const r0ar_193939_rpcs = [_][]const u8{
@@ -70204,6 +71040,8 @@ pub const r0ar_193939 = Chain{
 
 pub const alchemy_197197_rpcs = [_][]const u8{};
 
+pub const alchemy_197197_explorers = [_]Explorer{};
+
 pub const alchemy_197197 = Chain{
     .name = "Alchemy L2",
     .chain = "ALCHEMY",
@@ -70217,10 +71055,12 @@ pub const alchemy_197197 = Chain{
         .decimals = 18,
     },
     .info_url = "https://alchemy.xyz",
-    .explorers = &.{},
+    .explorers = &alchemy_197197_explorers,
 };
 
 pub const alchemy_devnet_197198_rpcs = [_][]const u8{};
+
+pub const alchemy_devnet_197198_explorers = [_]Explorer{};
 
 pub const alchemy_devnet_197198 = Chain{
     .name = "Alchemy L2 Devnet",
@@ -70235,7 +71075,7 @@ pub const alchemy_devnet_197198 = Chain{
         .decimals = 18,
     },
     .info_url = "https://alchemy.xyz",
-    .explorers = &.{},
+    .explorers = &alchemy_devnet_197198_explorers,
 };
 
 pub const eadx_198724_rpcs = [_][]const u8{
@@ -70269,6 +71109,8 @@ pub const lydia_testnet_198989_rpcs = [_][]const u8{
     "https://testnet-rpc.lydiacoins.com",
 };
 
+pub const lydia_testnet_198989_explorers = [_]Explorer{};
+
 pub const lydia_testnet_198989 = Chain{
     .name = "Lydia Coin Testnet",
     .chain = "LYDIA-TESTNET",
@@ -70282,7 +71124,7 @@ pub const lydia_testnet_198989 = Chain{
         .decimals = 18,
     },
     .info_url = "https://raas.gelato.network/rollups/details/public/lydia-coin-testnet",
-    .explorers = &.{},
+    .explorers = &lydia_testnet_198989_explorers,
 };
 
 pub const MAZZE_199991_rpcs = [_][]const u8{
@@ -70316,6 +71158,8 @@ pub const fait_200000_rpcs = [_][]const u8{
     "https://rpc_testnet.xfair.ai",
 };
 
+pub const fait_200000_explorers = [_]Explorer{};
+
 pub const fait_200000 = Chain{
     .name = "xFair.AI Testnet",
     .chain = "FAIT",
@@ -70329,7 +71173,7 @@ pub const fait_200000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://xfair.ai",
-    .explorers = &.{},
+    .explorers = &fait_200000_explorers,
 };
 
 pub const nos_200024_rpcs = [_][]const u8{
@@ -70363,6 +71207,8 @@ pub const aegis_200025_rpcs = [_][]const u8{
     "https://rpc.aegscan.com",
 };
 
+pub const aegis_200025_explorers = [_]Explorer{};
+
 pub const aegis_200025 = Chain{
     .name = "Aegis",
     .chain = "AEG",
@@ -70376,7 +71222,7 @@ pub const aegis_200025 = Chain{
         .decimals = 18,
     },
     .info_url = "https://aegscan.com",
-    .explorers = &.{},
+    .explorers = &aegis_200025_explorers,
 };
 
 pub const milkTAda_200101_rpcs = [_][]const u8{
@@ -70468,6 +71314,8 @@ pub const aka_200625_rpcs = [_][]const u8{
     "https://remote.akroma.io",
 };
 
+pub const aka_200625_explorers = [_]Explorer{};
+
 pub const aka_200625 = Chain{
     .name = "Akroma",
     .chain = "AKA",
@@ -70481,7 +71329,7 @@ pub const aka_200625 = Chain{
         .decimals = 18,
     },
     .info_url = "https://akroma.io",
-    .explorers = &.{},
+    .explorers = &aka_200625_explorers,
 };
 
 pub const btrt_200810_rpcs = [_][]const u8{
@@ -70545,6 +71393,8 @@ pub const btr_200901 = Chain{
 
 pub const mmix_devnet_200934_rpcs = [_][]const u8{};
 
+pub const mmix_devnet_200934_explorers = [_]Explorer{};
+
 pub const mmix_devnet_200934 = Chain{
     .name = "MMIX Devnet",
     .chain = "MMIX",
@@ -70558,10 +71408,12 @@ pub const mmix_devnet_200934 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mmix.io/",
-    .explorers = &.{},
+    .explorers = &mmix_devnet_200934_explorers,
 };
 
 pub const mmix_testnet_200955_rpcs = [_][]const u8{};
+
+pub const mmix_testnet_200955_explorers = [_]Explorer{};
 
 pub const mmix_testnet_200955 = Chain{
     .name = "MMIX Testnet",
@@ -70576,10 +71428,12 @@ pub const mmix_testnet_200955 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mmix.io/",
-    .explorers = &.{},
+    .explorers = &mmix_testnet_200955_explorers,
 };
 
 pub const mmix_200989_rpcs = [_][]const u8{};
+
+pub const mmix_200989_explorers = [_]Explorer{};
 
 pub const mmix_200989 = Chain{
     .name = "MMIX Mainnet",
@@ -70594,7 +71448,7 @@ pub const mmix_200989 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mmix.io/",
-    .explorers = &.{},
+    .explorers = &mmix_200989_explorers,
 };
 
 pub const alaya_201018_rpcs = [_][]const u8{
@@ -70823,6 +71677,8 @@ pub const bethel_sydney_202202 = Chain{
 
 pub const Alterscope_202209_rpcs = [_][]const u8{};
 
+pub const Alterscope_202209_explorers = [_]Explorer{};
+
 pub const Alterscope_202209 = Chain{
     .name = "Alterscope",
     .chain = "Alterscope",
@@ -70836,7 +71692,7 @@ pub const Alterscope_202209 = Chain{
         .decimals = 18,
     },
     .info_url = "https://alterscope.org",
-    .explorers = &.{},
+    .explorers = &Alterscope_202209_explorers,
 };
 
 pub const x1_devnet_202212_rpcs = [_][]const u8{
@@ -71223,6 +72079,8 @@ pub const atlas_210049_rpcs = [_][]const u8{
     "https://rpc.gitagi.org",
 };
 
+pub const atlas_210049_explorers = [_]Explorer{};
+
 pub const atlas_210049 = Chain{
     .name = "GitAGI Atlas Testnet",
     .chain = "GitAGI",
@@ -71236,12 +72094,14 @@ pub const atlas_210049 = Chain{
         .decimals = 18,
     },
     .info_url = "https://gitagi.org/",
-    .explorers = &.{},
+    .explorers = &atlas_210049_explorers,
 };
 
 pub const sorian_210209_rpcs = [_][]const u8{
     "https://rpc.sorian.io",
 };
+
+pub const sorian_210209_explorers = [_]Explorer{};
 
 pub const sorian_210209 = Chain{
     .name = "Sorian",
@@ -71256,13 +72116,15 @@ pub const sorian_210209 = Chain{
         .decimals = 18,
     },
     .info_url = "https://sorian.io",
-    .explorers = &.{},
+    .explorers = &sorian_210209_explorers,
 };
 
 pub const sorianTestnet_210210_rpcs = [_][]const u8{
     "https://testnet-rpc.sorian.io",
     "https://testnet.rpc.sorian.io",
 };
+
+pub const sorianTestnet_210210_explorers = [_]Explorer{};
 
 pub const sorianTestnet_210210 = Chain{
     .name = "Sorian Testnet",
@@ -71277,7 +72139,7 @@ pub const sorianTestnet_210210 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mint.sorian.io",
-    .explorers = &.{},
+    .explorers = &sorianTestnet_210210_explorers,
 };
 
 pub const platon_210425_rpcs = [_][]const u8{
@@ -71834,6 +72696,8 @@ pub const hym_234666_rpcs = [_][]const u8{
     "https://testnet1.haymo.network",
 };
 
+pub const hym_234666_explorers = [_]Explorer{};
+
 pub const hym_234666 = Chain{
     .name = "Haymo Testnet",
     .chain = "tHYM",
@@ -71847,7 +72711,7 @@ pub const hym_234666 = Chain{
         .decimals = 18,
     },
     .info_url = "https://haymoswap.web.app/",
-    .explorers = &.{},
+    .explorers = &hym_234666_explorers,
 };
 
 pub const CodeNekt_mainnet_235235_rpcs = [_][]const u8{
@@ -72074,6 +72938,8 @@ pub const ats_246529_rpcs = [_][]const u8{
     "https://rpc.sigma1.artis.network",
 };
 
+pub const ats_246529_explorers = [_]Explorer{};
+
 pub const ats_246529 = Chain{
     .name = "ARTIS sigma1",
     .chain = "ARTIS",
@@ -72087,12 +72953,14 @@ pub const ats_246529 = Chain{
         .decimals = 18,
     },
     .info_url = "https://artis.eco",
-    .explorers = &.{},
+    .explorers = &ats_246529_explorers,
 };
 
 pub const atstau_246785_rpcs = [_][]const u8{
     "https://rpc.tau1.artis.network",
 };
+
+pub const atstau_246785_explorers = [_]Explorer{};
 
 pub const atstau_246785 = Chain{
     .name = "ARTIS Testnet tau1",
@@ -72107,7 +72975,7 @@ pub const atstau_246785 = Chain{
         .decimals = 18,
     },
     .info_url = "https://artis.network",
-    .explorers = &.{},
+    .explorers = &atstau_246785_explorers,
 };
 
 pub const saakuru_testnet_247253_rpcs = [_][]const u8{
@@ -72330,6 +73198,8 @@ pub const mpcq_262144_rpcs = [_][]const u8{
     "https://rpc.moneypoolscash.com",
 };
 
+pub const mpcq_262144_explorers = [_]Explorer{};
+
 pub const mpcq_262144 = Chain{
     .name = "MPCQ Mainnet",
     .chain = "MPCQ",
@@ -72343,7 +73213,7 @@ pub const mpcq_262144 = Chain{
         .decimals = 18,
     },
     .info_url = "https://moneypoolscash.com",
-    .explorers = &.{},
+    .explorers = &mpcq_262144_explorers,
 };
 
 pub const tECLAT_262371_rpcs = [_][]const u8{
@@ -72377,6 +73247,8 @@ pub const gz_testnet_266256_rpcs = [_][]const u8{
     "https://gzn-test.linksme.info",
 };
 
+pub const gz_testnet_266256_explorers = [_]Explorer{};
+
 pub const gz_testnet_266256 = Chain{
     .name = "Gear Zero Network Testnet",
     .chain = "GearZero",
@@ -72390,7 +73262,7 @@ pub const gz_testnet_266256 = Chain{
         .decimals = 18,
     },
     .info_url = "https://token.gearzero.ca/testnet",
-    .explorers = &.{},
+    .explorers = &gz_testnet_266256_explorers,
 };
 
 pub const EGONt_271271_rpcs = [_][]const u8{
@@ -72588,6 +73460,8 @@ pub const brainchain_testnet_274630_rpcs = [_][]const u8{
     "https://rpc.testnet.usebrainchain.com",
 };
 
+pub const brainchain_testnet_274630_explorers = [_]Explorer{};
+
 pub const brainchain_testnet_274630 = Chain{
     .name = "BrainChain Testnet",
     .chain = "ETH",
@@ -72601,12 +73475,14 @@ pub const brainchain_testnet_274630 = Chain{
         .decimals = 18,
     },
     .info_url = "https://usebrainchain.com/testnet",
-    .explorers = &.{},
+    .explorers = &brainchain_testnet_274630_explorers,
 };
 
 pub const brainchain_274663_rpcs = [_][]const u8{
     "https://rpc.usebrainchain.com",
 };
+
+pub const brainchain_274663_explorers = [_]Explorer{};
 
 pub const brainchain_274663 = Chain{
     .name = "BrainChain",
@@ -72621,7 +73497,7 @@ pub const brainchain_274663 = Chain{
         .decimals = 18,
     },
     .info_url = "https://usebrainchain.com",
-    .explorers = &.{},
+    .explorers = &brainchain_274663_explorers,
 };
 
 pub const creator_chain_testnet_278701_rpcs = [_][]const u8{
@@ -72655,6 +73531,8 @@ pub const SoChain_281121_rpcs = [_][]const u8{
     "https://socialsmartchain.digitalnext.business",
 };
 
+pub const SoChain_281121_explorers = [_]Explorer{};
+
 pub const SoChain_281121 = Chain{
     .name = "Social Smart Chain Mainnet",
     .chain = "SoChain",
@@ -72668,7 +73546,7 @@ pub const SoChain_281121 = Chain{
         .decimals = 18,
     },
     .info_url = "https://digitalnext.business/SocialSmartChain",
-    .explorers = &.{},
+    .explorers = &SoChain_281121_explorers,
 };
 
 pub const athene_parthenon_281123_rpcs = [_][]const u8{
@@ -72700,6 +73578,8 @@ pub const athene_parthenon_281123 = Chain{
 
 pub const rl1_testnet_281182_rpcs = [_][]const u8{};
 
+pub const rl1_testnet_281182_explorers = [_]Explorer{};
+
 pub const rl1_testnet_281182 = Chain{
     .name = "Regulated Layer One Testnet",
     .chain = "RL1-TESTNET",
@@ -72713,7 +73593,7 @@ pub const rl1_testnet_281182 = Chain{
         .decimals = 18,
     },
     .info_url = "https://rl1.network",
-    .explorers = &.{},
+    .explorers = &rl1_testnet_281182_explorers,
 };
 
 pub const zillsep_282828_rpcs = [_][]const u8{
@@ -73473,6 +74353,8 @@ pub const sparta_333888_rpcs = [_][]const u8{
     "https://sparta-rpc.polis.tech",
 };
 
+pub const sparta_333888_explorers = [_]Explorer{};
+
 pub const sparta_333888 = Chain{
     .name = "Polis Testnet",
     .chain = "Sparta",
@@ -73486,12 +74368,14 @@ pub const sparta_333888 = Chain{
         .decimals = 18,
     },
     .info_url = "https://polis.tech",
-    .explorers = &.{},
+    .explorers = &sparta_333888_explorers,
 };
 
 pub const olympus_333999_rpcs = [_][]const u8{
     "https://rpc.polis.tech",
 };
+
+pub const olympus_333999_explorers = [_]Explorer{};
 
 pub const olympus_333999 = Chain{
     .name = "Polis Mainnet",
@@ -73506,7 +74390,7 @@ pub const olympus_333999 = Chain{
         .decimals = 18,
     },
     .info_url = "https://polis.tech",
-    .explorers = &.{},
+    .explorers = &olympus_333999_explorers,
 };
 
 pub const scenium_335700_rpcs = [_][]const u8{
@@ -73864,6 +74748,8 @@ pub const CheeseChain_383353_rpcs = [_][]const u8{
     "https://rpc.cheesechain.xyz",
 };
 
+pub const CheeseChain_383353_explorers = [_]Explorer{};
+
 pub const CheeseChain_383353 = Chain{
     .name = "CheeseChain",
     .chain = "CHEESE",
@@ -73877,7 +74763,7 @@ pub const CheeseChain_383353 = Chain{
         .decimals = 18,
     },
     .info_url = "https://cheesechain.xyz",
-    .explorers = &.{},
+    .explorers = &CheeseChain_383353_explorers,
 };
 
 pub const TPBXm_404040_rpcs = [_][]const u8{
@@ -73990,6 +74876,8 @@ pub const Infinaeon_420000 = Chain{
 
 pub const qvtxa_420018_rpcs = [_][]const u8{};
 
+pub const qvtxa_420018_explorers = [_]Explorer{};
+
 pub const qvtxa_420018 = Chain{
     .name = "QVTX ByteID Anchor",
     .chain = "QVTX",
@@ -74003,7 +74891,7 @@ pub const qvtxa_420018 = Chain{
         .decimals = 18,
     },
     .info_url = "https://quantvestrix.com",
-    .explorers = &.{},
+    .explorers = &qvtxa_420018_explorers,
 };
 
 pub const vsg_420042_rpcs = [_][]const u8{
@@ -74172,6 +75060,8 @@ pub const arb_rinkeby_421611_rpcs = [_][]const u8{
     "https://rinkeby.arbitrum.io/rpc",
 };
 
+pub const arb_rinkeby_421611_explorers = [_]Explorer{};
+
 pub const arb_rinkeby_421611 = Chain{
     .name = "Arbitrum Rinkeby",
     .chain = "ETH",
@@ -74185,7 +75075,7 @@ pub const arb_rinkeby_421611 = Chain{
         .decimals = 18,
     },
     .info_url = "https://arbitrum.io",
-    .explorers = &.{},
+    .explorers = &arb_rinkeby_421611_explorers,
 };
 
 pub const arb_goerli_421613_rpcs = [_][]const u8{
@@ -74280,6 +75170,8 @@ pub const ict_428428_rpcs = [_][]const u8{
     "https://evm.incentium.org",
 };
 
+pub const ict_428428_explorers = [_]Explorer{};
+
 pub const ict_428428 = Chain{
     .name = "Incentium",
     .chain = "ICT",
@@ -74293,12 +75185,14 @@ pub const ict_428428 = Chain{
         .decimals = 18,
     },
     .info_url = "https://incentium.org",
-    .explorers = &.{},
+    .explorers = &ict_428428_explorers,
 };
 
 pub const markr_go_431140_rpcs = [_][]const u8{
     "https://rpc.markr.io/ext/",
 };
+
+pub const markr_go_431140_explorers = [_]Explorer{};
 
 pub const markr_go_431140 = Chain{
     .name = "Markr Go",
@@ -74313,7 +75207,7 @@ pub const markr_go_431140 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.markr.io/",
-    .explorers = &.{},
+    .explorers = &markr_go_431140_explorers,
 };
 
 pub const dexalot_testnet_432201_rpcs = [_][]const u8{
@@ -74426,6 +75320,8 @@ pub const syndr_444444 = Chain{
 
 pub const entelekron_444777_rpcs = [_][]const u8{};
 
+pub const entelekron_444777_explorers = [_]Explorer{};
+
 pub const entelekron_444777 = Chain{
     .name = "EnteleKRON Mainnet",
     .chain = "ENK",
@@ -74439,7 +75335,7 @@ pub const entelekron_444777 = Chain{
         .decimals = 18,
     },
     .info_url = "https://entelekron.org",
-    .explorers = &.{},
+    .explorers = &entelekron_444777_explorers,
 };
 
 pub const wlkt_444900_rpcs = [_][]const u8{
@@ -74500,6 +75396,8 @@ pub const psep_471100_rpcs = [_][]const u8{
     "https://test-rpc.patex.io/",
 };
 
+pub const psep_471100_explorers = [_]Explorer{};
+
 pub const psep_471100 = Chain{
     .name = "Patex Sepolia Testnet",
     .chain = "ETH",
@@ -74513,7 +75411,7 @@ pub const psep_471100 = Chain{
         .decimals = 18,
     },
     .info_url = "https://patex.io/",
-    .explorers = &.{},
+    .explorers = &psep_471100_explorers,
 };
 
 pub const ultrapro_473861_rpcs = [_][]const u8{
@@ -74626,6 +75524,8 @@ pub const btcwchain_482120 = Chain{
 
 pub const wcsep_dep_484752_rpcs = [_][]const u8{};
 
+pub const wcsep_dep_484752_explorers = [_]Explorer{};
+
 pub const wcsep_dep_484752 = Chain{
     .name = "World Chain Sepolia Testnet Deprecated",
     .chain = "ETH",
@@ -74639,7 +75539,7 @@ pub const wcsep_dep_484752 = Chain{
         .decimals = 18,
     },
     .info_url = "https://worldcoin.org/",
-    .explorers = &.{},
+    .explorers = &wcsep_dep_484752_explorers,
 };
 
 pub const gully_test_485590_rpcs = [_][]const u8{
@@ -74700,6 +75600,8 @@ pub const ATN_deprecated_490000_rpcs = [_][]const u8{
     "https://auto-evm.taurus.autonomys.xyz/ws",
 };
 
+pub const ATN_deprecated_490000_explorers = [_]Explorer{};
+
 pub const ATN_deprecated_490000 = Chain{
     .name = "Autonomys Taurus Testnet",
     .chain = "autonomys-taurus-testnet",
@@ -74713,7 +75615,7 @@ pub const ATN_deprecated_490000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.autonomys.xyz",
-    .explorers = &.{},
+    .explorers = &ATN_deprecated_490000_explorers,
 };
 
 pub const pumpfi_testnet_490092_rpcs = [_][]const u8{
@@ -74880,6 +75782,8 @@ pub const ethf_513100 = Chain{
 
 pub const mrsnp_524287_rpcs = [_][]const u8{};
 
+pub const mrsnp_524287_explorers = [_]Explorer{};
+
 pub const mrsnp_524287 = Chain{
     .name = "Mersennet Privacy Testnet",
     .chain = "MRSN",
@@ -74893,7 +75797,7 @@ pub const mrsnp_524287 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mersennet.com",
-    .explorers = &.{},
+    .explorers = &mrsnp_524287_explorers,
 };
 
 pub const DoCoin_526916_rpcs = [_][]const u8{
@@ -75018,6 +75922,8 @@ pub const scr_alpha_534353 = Chain{
 
 pub const scr_prealpha_534354_rpcs = [_][]const u8{};
 
+pub const scr_prealpha_534354_explorers = [_]Explorer{};
+
 pub const scr_prealpha_534354 = Chain{
     .name = "Scroll Pre-Alpha Testnet",
     .chain = "ETH",
@@ -75031,7 +75937,7 @@ pub const scr_prealpha_534354 = Chain{
         .decimals = 18,
     },
     .info_url = "https://scroll.io",
-    .explorers = &.{},
+    .explorers = &scr_prealpha_534354_explorers,
 };
 
 pub const shi_534849_rpcs = [_][]const u8{
@@ -75167,6 +76073,8 @@ pub const supra_devnet_535600 = Chain{
 
 pub const ecefa_testnet_535618_rpcs = [_][]const u8{};
 
+pub const ecefa_testnet_535618_explorers = [_]Explorer{};
+
 pub const ecefa_testnet_535618 = Chain{
     .name = "eCEFACHAIN Testnet",
     .chain = "eCEFA",
@@ -75180,7 +76088,7 @@ pub const ecefa_testnet_535618 = Chain{
         .decimals = 18,
     },
     .info_url = "https://cefa.app",
-    .explorers = &.{},
+    .explorers = &ecefa_testnet_535618_explorers,
 };
 
 pub const overprotocol_testnet_541764_rpcs = [_][]const u8{
@@ -75867,6 +76775,8 @@ pub const vpioneer_666666_rpcs = [_][]const u8{
     "https://vpioneer.infragrid.v.network/ethereum/compatible",
 };
 
+pub const vpioneer_666666_explorers = [_]Explorer{};
+
 pub const vpioneer_666666 = Chain{
     .name = "Vision - Vpioneer Test Chain",
     .chain = "Vision-Vpioneer",
@@ -75880,7 +76790,7 @@ pub const vpioneer_666666 = Chain{
         .decimals = 18,
     },
     .info_url = "https://visionscan.org",
-    .explorers = &.{},
+    .explorers = &vpioneer_666666_explorers,
 };
 
 pub const hela_testnet_666888_rpcs = [_][]const u8{
@@ -76158,6 +77068,8 @@ pub const goldpn_698369_rpcs = [_][]const u8{
     "https://rpc.primeanetwork.com/rpc-https",
 };
 
+pub const goldpn_698369_explorers = [_]Explorer{};
+
 pub const goldpn_698369 = Chain{
     .name = "Primea Network Mainnet",
     .chain = "Primea Network Mainnet",
@@ -76171,7 +77083,7 @@ pub const goldpn_698369 = Chain{
         .decimals = 18,
     },
     .info_url = "https://primeanetwork.com",
-    .explorers = &.{},
+    .explorers = &goldpn_698369_explorers,
 };
 
 pub const marschain_704851_rpcs = [_][]const u8{
@@ -76786,6 +77698,8 @@ pub const inksepolia_763373 = Chain{
 
 pub const surge_deprecated_testnet_763374_rpcs = [_][]const u8{};
 
+pub const surge_deprecated_testnet_763374_explorers = [_]Explorer{};
+
 pub const surge_deprecated_testnet_763374 = Chain{
     .name = "Surge deprecated Testnet",
     .chain = "Surge deprecated Testnet",
@@ -76799,7 +77713,7 @@ pub const surge_deprecated_testnet_763374 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &surge_deprecated_testnet_763374_explorers,
 };
 
 pub const surge_testnet_763375_rpcs = [_][]const u8{
@@ -76858,6 +77772,8 @@ pub const lamina1test_764984 = Chain{
 
 pub const liberium_767366_rpcs = [_][]const u8{};
 
+pub const liberium_767366_explorers = [_]Explorer{};
+
 pub const liberium_767366 = Chain{
     .name = "Liberium",
     .chain = "LIB",
@@ -76871,7 +77787,7 @@ pub const liberium_767366 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/ozgurcuk/Liberium-Network",
-    .explorers = &.{},
+    .explorers = &liberium_767366_explorers,
 };
 
 pub const lamina1idtest_767368_rpcs = [_][]const u8{
@@ -77892,6 +78808,8 @@ pub const bloqs4good_846000_rpcs = [_][]const u8{
     "https://chain.deptofgood.com",
 };
 
+pub const bloqs4good_846000_explorers = [_]Explorer{};
+
 pub const bloqs4good_846000 = Chain{
     .name = "4GoodNetwork",
     .chain = "4GN",
@@ -77905,7 +78823,7 @@ pub const bloqs4good_846000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bloqs4good.com",
-    .explorers = &.{},
+    .explorers = &bloqs4good_846000_explorers,
 };
 
 pub const haqq_testethiq_853211_rpcs = [_][]const u8{
@@ -78160,6 +79078,8 @@ pub const cryptochain_900190_rpcs = [_][]const u8{
     "http://13.233.105.56:8545",
 };
 
+pub const cryptochain_900190_explorers = [_]Explorer{};
+
 pub const cryptochain_900190 = Chain{
     .name = "CryptoChain",
     .chain = "CRTC",
@@ -78173,7 +79093,7 @@ pub const cryptochain_900190 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &cryptochain_900190_explorers,
 };
 
 pub const psc_t_s0_910000_rpcs = [_][]const u8{
@@ -78261,6 +79181,8 @@ pub const owshen_mainnet_918273_rpcs = [_][]const u8{
     "https://rpc.owshen.io",
 };
 
+pub const owshen_mainnet_918273_explorers = [_]Explorer{};
+
 pub const owshen_mainnet_918273 = Chain{
     .name = "Owshen Mainnet",
     .chain = "ETH",
@@ -78274,7 +79196,7 @@ pub const owshen_mainnet_918273 = Chain{
         .decimals = 18,
     },
     .info_url = "https://owshen.io",
-    .explorers = &.{},
+    .explorers = &owshen_mainnet_918273_explorers,
 };
 
 pub const psc_d_s0_920000_rpcs = [_][]const u8{
@@ -78532,6 +79454,8 @@ pub const qantera_974621 = Chain{
 
 pub const treasure_ruby_978657_rpcs = [_][]const u8{};
 
+pub const treasure_ruby_978657_explorers = [_]Explorer{};
+
 pub const treasure_ruby_978657 = Chain{
     .name = "Treasure Ruby",
     .chain = "TRS",
@@ -78545,7 +79469,7 @@ pub const treasure_ruby_978657 = Chain{
         .decimals = 18,
     },
     .info_url = "https://app.treasure.lol",
-    .explorers = &.{},
+    .explorers = &treasure_ruby_978657_explorers,
 };
 
 pub const treasure_topaz_978658_rpcs = [_][]const u8{
@@ -78793,6 +79717,8 @@ pub const xo_1000101 = Chain{
 
 pub const dexpace_1001001_rpcs = [_][]const u8{};
 
+pub const dexpace_1001001_explorers = [_]Explorer{};
+
 pub const dexpace_1001001 = Chain{
     .name = "Dexpace",
     .chain = "DEX",
@@ -78806,7 +79732,7 @@ pub const dexpace_1001001 = Chain{
         .decimals = 18,
     },
     .info_url = "https://dexpace.io",
-    .explorers = &.{},
+    .explorers = &dexpace_1001001_explorers,
 };
 
 pub const wirex_testnet_1001996_rpcs = [_][]const u8{
@@ -78892,6 +79818,8 @@ pub const nmtTest_1100789 = Chain{
 
 pub const dogeos_1122005_rpcs = [_][]const u8{};
 
+pub const dogeos_1122005_explorers = [_]Explorer{};
+
 pub const dogeos_1122005 = Chain{
     .name = "DogeOS",
     .chain = "DogeOS",
@@ -78905,7 +79833,7 @@ pub const dogeos_1122005 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.dogeos.com",
-    .explorers = &.{},
+    .explorers = &dogeos_1122005_explorers,
 };
 
 pub const tiltyard_1127469_rpcs = [_][]const u8{
@@ -78972,6 +79900,8 @@ pub const _1money_sc_testnet_1212111_rpcs = [_][]const u8{
     "https://rpc3.sidechain.testnet.1money.network",
 };
 
+pub const _1money_sc_testnet_1212111_explorers = [_]Explorer{};
+
 pub const _1money_sc_testnet_1212111 = Chain{
     .name = "1Money Sidechain Testnet",
     .chain = "1MoneySidechain",
@@ -78985,7 +79915,7 @@ pub const _1money_sc_testnet_1212111 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.1moneynetwork.com",
-    .explorers = &.{},
+    .explorers = &_1money_sc_testnet_1212111_explorers,
 };
 
 pub const shr_1234567_rpcs = [_][]const u8{
@@ -79106,6 +80036,8 @@ pub const xero_1313500_rpcs = [_][]const u8{
     "https://rpc.xerom.org",
 };
 
+pub const xero_1313500_explorers = [_]Explorer{};
+
 pub const xero_1313500 = Chain{
     .name = "Xerom",
     .chain = "XERO",
@@ -79119,7 +80051,7 @@ pub const xero_1313500 = Chain{
         .decimals = 18,
     },
     .info_url = "https://xerom.org",
-    .explorers = &.{},
+    .explorers = &xero_1313500_explorers,
 };
 
 pub const roonchain_1314520_rpcs = [_][]const u8{
@@ -79153,6 +80085,8 @@ pub const kintsugi_1337702_rpcs = [_][]const u8{
     "https://rpc.kintsugi.themerge.dev",
 };
 
+pub const kintsugi_1337702_explorers = [_]Explorer{};
+
 pub const kintsugi_1337702 = Chain{
     .name = "Kintsugi",
     .chain = "ETH",
@@ -79166,7 +80100,7 @@ pub const kintsugi_1337702 = Chain{
         .decimals = 18,
     },
     .info_url = "https://kintsugi.themerge.dev/",
-    .explorers = &.{},
+    .explorers = &kintsugi_1337702_explorers,
 };
 
 pub const kiln_1337802_rpcs = [_][]const u8{
@@ -79499,6 +80433,8 @@ pub const test_goldpn_1698369_rpcs = [_][]const u8{
     "https://test-rpc.primeanetwork.com/rpc-https",
 };
 
+pub const test_goldpn_1698369_explorers = [_]Explorer{};
+
 pub const test_goldpn_1698369 = Chain{
     .name = "Primea Network Testnet",
     .chain = "Primea Network Testnet",
@@ -79512,10 +80448,12 @@ pub const test_goldpn_1698369 = Chain{
         .decimals = 18,
     },
     .info_url = "https://primeanetwork.com",
-    .explorers = &.{},
+    .explorers = &test_goldpn_1698369_explorers,
 };
 
 pub const qpc_1716125_rpcs = [_][]const u8{};
+
+pub const qpc_1716125_explorers = [_]Explorer{};
 
 pub const qpc_1716125 = Chain{
     .name = "QuantPay Chain",
@@ -79530,12 +80468,14 @@ pub const qpc_1716125 = Chain{
         .decimals = 18,
     },
     .info_url = "https://quantpay.sh",
-    .explorers = &.{},
+    .explorers = &qpc_1716125_explorers,
 };
 
 pub const TDD_1731313_rpcs = [_][]const u8{
     "https://devchain-poa.huabeizhenxuan.com",
 };
+
+pub const TDD_1731313_explorers = [_]Explorer{};
 
 pub const TDD_1731313 = Chain{
     .name = "Turkey Demo Dev",
@@ -79550,12 +80490,14 @@ pub const TDD_1731313 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &TDD_1731313_explorers,
 };
 
 pub const xp_test_1998991_rpcs = [_][]const u8{
     "http://testnet.x-phere.com",
 };
+
+pub const xp_test_1998991_explorers = [_]Explorer{};
 
 pub const xp_test_1998991 = Chain{
     .name = "Xphere Testnet",
@@ -79570,12 +80512,14 @@ pub const xp_test_1998991 = Chain{
         .decimals = 18,
     },
     .info_url = "https://x-phere.com/",
-    .explorers = &.{},
+    .explorers = &xp_test_1998991_explorers,
 };
 
 pub const aegis_testnet_2000251_rpcs = [_][]const u8{
     "https://rpc-testnet.aegscan.com",
 };
+
+pub const aegis_testnet_2000251_explorers = [_]Explorer{};
 
 pub const aegis_testnet_2000251 = Chain{
     .name = "Aegis Testnet",
@@ -79590,7 +80534,7 @@ pub const aegis_testnet_2000251 = Chain{
         .decimals = 18,
     },
     .info_url = "https://testnet.aegscan.com",
-    .explorers = &.{},
+    .explorers = &aegis_testnet_2000251_explorers,
 };
 
 pub const jovay_sepolia_2019775_rpcs = [_][]const u8{
@@ -79649,6 +80593,8 @@ pub const dbk_2021398 = Chain{
 
 pub const AlterscopeTest_2022091_rpcs = [_][]const u8{};
 
+pub const AlterscopeTest_2022091_explorers = [_]Explorer{};
+
 pub const AlterscopeTest_2022091 = Chain{
     .name = "Alterscope Testnet",
     .chain = "AlterscopeTest",
@@ -79662,7 +80608,7 @@ pub const AlterscopeTest_2022091 = Chain{
         .decimals = 18,
     },
     .info_url = "https://alterscope.org",
-    .explorers = &.{},
+    .explorers = &AlterscopeTest_2022091_explorers,
 };
 
 pub const duck_2026001_rpcs = [_][]const u8{
@@ -79885,6 +80831,8 @@ pub const DPU_2611555_rpcs = [_][]const u8{
     "https://sc-rpc.dpu.ac.th",
 };
 
+pub const DPU_2611555_explorers = [_]Explorer{};
+
 pub const DPU_2611555 = Chain{
     .name = "DPU Chain",
     .chain = "DPU",
@@ -79898,7 +80846,7 @@ pub const DPU_2611555 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &DPU_2611555_explorers,
 };
 
 pub const coti_2632500_rpcs = [_][]const u8{
@@ -80040,6 +80988,8 @@ pub const sahara_3132023_rpcs = [_][]const u8{
     "https://mainnet.saharalabs.ai",
 };
 
+pub const sahara_3132023_explorers = [_]Explorer{};
+
 pub const sahara_3132023 = Chain{
     .name = "Sahara AI",
     .chain = "Sahara",
@@ -80053,10 +81003,12 @@ pub const sahara_3132023 = Chain{
         .decimals = 18,
     },
     .info_url = "https://saharalabs.ai",
-    .explorers = &.{},
+    .explorers = &sahara_3132023_explorers,
 };
 
 pub const filecoin_butterfly_3141592_rpcs = [_][]const u8{};
+
+pub const filecoin_butterfly_3141592_explorers = [_]Explorer{};
 
 pub const filecoin_butterfly_3141592 = Chain{
     .name = "Filecoin - Butterfly testnet",
@@ -80071,7 +81023,7 @@ pub const filecoin_butterfly_3141592 = Chain{
         .decimals = 18,
     },
     .info_url = "https://filecoin.io",
-    .explorers = &.{},
+    .explorers = &filecoin_butterfly_3141592_explorers,
 };
 
 pub const funkisepolia_3397901_rpcs = [_][]const u8{
@@ -80249,6 +81201,8 @@ pub const worldscal_4281033_rpcs = [_][]const u8{
     "https://worlds-test.calderachain.xyz/http",
 };
 
+pub const worldscal_4281033_explorers = [_]Explorer{};
+
 pub const worldscal_4281033 = Chain{
     .name = "Worlds Caldera",
     .chain = "WCal",
@@ -80262,7 +81216,7 @@ pub const worldscal_4281033 = Chain{
         .decimals = 18,
     },
     .info_url = "https://caldera.xyz/",
-    .explorers = &.{},
+    .explorers = &worldscal_4281033_explorers,
 };
 
 pub const zuuxchain_4284265_rpcs = [_][]const u8{
@@ -80853,6 +81807,8 @@ pub const dogeos_chikyu_6281971 = Chain{
 
 pub const aci_testnet_6567731_rpcs = [_][]const u8{};
 
+pub const aci_testnet_6567731_explorers = [_]Explorer{};
+
 pub const aci_testnet_6567731 = Chain{
     .name = "ACI Network Testnet",
     .chain = "ETH",
@@ -80866,7 +81822,7 @@ pub const aci_testnet_6567731 = Chain{
         .decimals = 18,
     },
     .info_url = "https://aci-token.net",
-    .explorers = &.{},
+    .explorers = &aci_testnet_6567731_explorers,
 };
 
 pub const SafeMainnet_6666665_rpcs = [_][]const u8{
@@ -80952,6 +81908,8 @@ pub const ting_testnet_6666689 = Chain{
 
 pub const eni_test_deprecated_6912115_rpcs = [_][]const u8{};
 
+pub const eni_test_deprecated_6912115_explorers = [_]Explorer{};
+
 pub const eni_test_deprecated_6912115 = Chain{
     .name = "ENI Testnet (Deprecated)",
     .chain = "ENI",
@@ -80965,7 +81923,7 @@ pub const eni_test_deprecated_6912115 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &eni_test_deprecated_6912115_explorers,
 };
 
 pub const hpold_6985385_rpcs = [_][]const u8{
@@ -81190,6 +82148,8 @@ pub const music_7762959_rpcs = [_][]const u8{
     "https://mewapi.musicoin.tw",
 };
 
+pub const music_7762959_explorers = [_]Explorer{};
+
 pub const music_7762959 = Chain{
     .name = "Musicoin",
     .chain = "MUSIC",
@@ -81203,7 +82163,7 @@ pub const music_7762959 = Chain{
         .decimals = 18,
     },
     .info_url = "https://musicoin.tw",
-    .explorers = &.{},
+    .explorers = &music_7762959_explorers,
 };
 
 pub const dogita_7770777_rpcs = [_][]const u8{
@@ -81378,6 +82338,8 @@ pub const maki_8000008_rpcs = [_][]const u8{
     "https://rpc.makiai.app",
 };
 
+pub const maki_8000008_explorers = [_]Explorer{};
+
 pub const maki_8000008 = Chain{
     .name = "MAKI Chain",
     .chain = "MAKI",
@@ -81391,7 +82353,7 @@ pub const maki_8000008 = Chain{
         .decimals = 18,
     },
     .info_url = "https://makiai.app",
-    .explorers = &.{},
+    .explorers = &maki_8000008_explorers,
 };
 
 pub const tjmdt_8000800_rpcs = [_][]const u8{
@@ -81506,6 +82468,8 @@ pub const waterfall_8601152_rpcs = [_][]const u8{
     "https://rpc.testnet8.waterfall.network/",
 };
 
+pub const waterfall_8601152_explorers = [_]Explorer{};
+
 pub const waterfall_8601152 = Chain{
     .name = "Waterfall 8 Test Network",
     .chain = "Waterfall Testnet8",
@@ -81519,7 +82483,7 @@ pub const waterfall_8601152 = Chain{
         .decimals = 18,
     },
     .info_url = "https://waterfall.network",
-    .explorers = &.{},
+    .explorers = &waterfall_8601152_explorers,
 };
 
 pub const vpc_8678671_rpcs = [_][]const u8{
@@ -81605,6 +82569,8 @@ pub const hap_8794598 = Chain{
 
 pub const quarix_testnet_8888881_rpcs = [_][]const u8{};
 
+pub const quarix_testnet_8888881_explorers = [_]Explorer{};
+
 pub const quarix_testnet_8888881 = Chain{
     .name = "Quarix Testnet",
     .chain = "Quarix",
@@ -81618,10 +82584,12 @@ pub const quarix_testnet_8888881 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &quarix_testnet_8888881_explorers,
 };
 
 pub const quarix_8888888_rpcs = [_][]const u8{};
+
+pub const quarix_8888888_explorers = [_]Explorer{};
 
 pub const quarix_8888888 = Chain{
     .name = "Quarix",
@@ -81636,7 +82604,7 @@ pub const quarix_8888888 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &quarix_8888888_explorers,
 };
 
 pub const xcap_9322252_rpcs = [_][]const u8{
@@ -81722,6 +82690,8 @@ pub const fluence_9999999 = Chain{
 
 pub const spotlight_10058111_rpcs = [_][]const u8{};
 
+pub const spotlight_10058111_explorers = [_]Explorer{};
+
 pub const spotlight_10058111 = Chain{
     .name = "Spotlight",
     .chain = "ETH",
@@ -81735,10 +82705,12 @@ pub const spotlight_10058111 = Chain{
         .decimals = 18,
     },
     .info_url = "https://spotlightchain.com/",
-    .explorers = &.{},
+    .explorers = &spotlight_10058111_explorers,
 };
 
 pub const spotlightsep_10058112_rpcs = [_][]const u8{};
+
+pub const spotlightsep_10058112_explorers = [_]Explorer{};
 
 pub const spotlightsep_10058112 = Chain{
     .name = "Spotlight Sepolia Testnet",
@@ -81753,7 +82725,7 @@ pub const spotlightsep_10058112 = Chain{
         .decimals = 18,
     },
     .info_url = "https://spotlightchain.com/",
-    .explorers = &.{},
+    .explorers = &spotlightsep_10058112_explorers,
 };
 
 pub const plian_testnet_l2_10067275_rpcs = [_][]const u8{
@@ -81897,6 +82869,8 @@ pub const cc_testnet_11111110_rpcs = [_][]const u8{
     "https://evm-testnet.clawcoin.com",
 };
 
+pub const cc_testnet_11111110_explorers = [_]Explorer{};
+
 pub const cc_testnet_11111110 = Chain{
     .name = "ClawCoin Testnet",
     .chain = "CC",
@@ -81910,12 +82884,14 @@ pub const cc_testnet_11111110 = Chain{
         .decimals = 18,
     },
     .info_url = "https://clawcoin.com",
-    .explorers = &.{},
+    .explorers = &cc_testnet_11111110_explorers,
 };
 
 pub const cc_11111111_rpcs = [_][]const u8{
     "https://evm.clawcoin.com",
 };
+
+pub const cc_11111111_explorers = [_]Explorer{};
 
 pub const cc_11111111 = Chain{
     .name = "ClawCoin",
@@ -81930,7 +82906,7 @@ pub const cc_11111111 = Chain{
         .decimals = 18,
     },
     .info_url = "https://clawcoin.com",
-    .explorers = &.{},
+    .explorers = &cc_11111111_explorers,
 };
 
 pub const cwn_testnet_11111327_rpcs = [_][]const u8{
@@ -81964,6 +82940,8 @@ pub const celo_sep_11142220_rpcs = [_][]const u8{
     "https://forno.celo-sepolia.celo-testnet.org",
 };
 
+pub const celo_sep_11142220_explorers = [_]Explorer{};
+
 pub const celo_sep_11142220 = Chain{
     .name = "Celo Sepolia Testnet",
     .chain = "CELO",
@@ -81977,7 +82955,7 @@ pub const celo_sep_11142220 = Chain{
         .decimals = 18,
     },
     .info_url = "https://sepolia.celoscan.io/",
-    .explorers = &.{},
+    .explorers = &celo_sep_11142220_explorers,
 };
 
 pub const bless_sepolia_11145513_rpcs = [_][]const u8{
@@ -82168,6 +83146,8 @@ pub const lummio_12020498 = Chain{
 
 pub const memento_test_12052024_rpcs = [_][]const u8{};
 
+pub const memento_test_12052024_explorers = [_]Explorer{};
+
 pub const memento_test_12052024 = Chain{
     .name = "Memento Testnet (deprecated)",
     .chain = "Memento",
@@ -82181,7 +83161,7 @@ pub const memento_test_12052024 = Chain{
         .decimals = 18,
     },
     .info_url = null,
-    .explorers = &.{},
+    .explorers = &memento_test_12052024_explorers,
 };
 
 pub const onfachain_12082025_rpcs = [_][]const u8{
@@ -82352,6 +83332,8 @@ pub const tpep_13371337_rpcs = [_][]const u8{
     "https://churchill-rpc.pepchain.io",
 };
 
+pub const tpep_13371337_explorers = [_]Explorer{};
+
 pub const tpep_13371337 = Chain{
     .name = "PepChain Churchill",
     .chain = "PEP",
@@ -82365,7 +83347,7 @@ pub const tpep_13371337 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pepchain.io",
-    .explorers = &.{},
+    .explorers = &tpep_13371337_explorers,
 };
 
 pub const ethereal_testnet_0_13374202_rpcs = [_][]const u8{
@@ -82643,6 +83625,8 @@ pub const ilt_18289463_rpcs = [_][]const u8{
     "https://net.iolite.io",
 };
 
+pub const ilt_18289463_explorers = [_]Explorer{};
+
 pub const ilt_18289463 = Chain{
     .name = "IOLite",
     .chain = "ILT",
@@ -82656,12 +83640,14 @@ pub const ilt_18289463 = Chain{
         .decimals = 18,
     },
     .info_url = "https://iolite.io",
-    .explorers = &.{},
+    .explorers = &ilt_18289463_explorers,
 };
 
 pub const crynux_base_18896214_rpcs = [_][]const u8{
     "https://json-rpc.base.crynux.io",
 };
+
+pub const crynux_base_18896214_explorers = [_]Explorer{};
 
 pub const crynux_base_18896214 = Chain{
     .name = "Crynux on Base",
@@ -82676,7 +83662,7 @@ pub const crynux_base_18896214 = Chain{
         .decimals = 18,
     },
     .info_url = "https://crynux.io",
-    .explorers = &.{},
+    .explorers = &crynux_base_18896214_explorers,
 };
 
 pub const crynux_rh_18896215_rpcs = [_][]const u8{
@@ -83238,6 +84224,8 @@ pub const ict_testnet_20261118_rpcs = [_][]const u8{
     "https://evm-testnet.incentium.org",
 };
 
+pub const ict_testnet_20261118_explorers = [_]Explorer{};
+
 pub const ict_testnet_20261118 = Chain{
     .name = "Incentium Testnet",
     .chain = "ICT",
@@ -83251,7 +84239,7 @@ pub const ict_testnet_20261118 = Chain{
         .decimals = 18,
     },
     .info_url = "https://incentium.org",
-    .explorers = &.{},
+    .explorers = &ict_testnet_20261118_explorers,
 };
 
 pub const hokum_testnet_20482050_rpcs = [_][]const u8{
@@ -83460,6 +84448,8 @@ pub const nowa_testnet_22052010 = Chain{
 
 pub const xmtp_24132016_rpcs = [_][]const u8{};
 
+pub const xmtp_24132016_explorers = [_]Explorer{};
+
 pub const xmtp_24132016 = Chain{
     .name = "XMTP",
     .chain = "ETH",
@@ -83473,7 +84463,7 @@ pub const xmtp_24132016 = Chain{
         .decimals = 18,
     },
     .info_url = "https://xmtp.org",
-    .explorers = &.{},
+    .explorers = &xmtp_24132016_explorers,
 };
 
 pub const _6dotest_24772477_rpcs = [_][]const u8{
@@ -83615,6 +84605,8 @@ pub const auxi_28945486_rpcs = [_][]const u8{
     "https://rpc.auxilium.global",
 };
 
+pub const auxi_28945486_explorers = [_]Explorer{};
+
 pub const auxi_28945486 = Chain{
     .name = "Auxilium Network Mainnet",
     .chain = "AUX",
@@ -83628,7 +84620,7 @@ pub const auxi_28945486 = Chain{
         .decimals = 18,
     },
     .info_url = "https://auxilium.global",
-    .explorers = &.{},
+    .explorers = &auxi_28945486_explorers,
 };
 
 pub const fla_29032022_rpcs = [_][]const u8{
@@ -83660,6 +84652,8 @@ pub const fla_29032022 = Chain{
 
 pub const filecoin_local_31415926_rpcs = [_][]const u8{};
 
+pub const filecoin_local_31415926_explorers = [_]Explorer{};
+
 pub const filecoin_local_31415926 = Chain{
     .name = "Filecoin - Local testnet",
     .chain = "FIL",
@@ -83673,7 +84667,7 @@ pub const filecoin_local_31415926 = Chain{
         .decimals = 18,
     },
     .info_url = "https://filecoin.io",
-    .explorers = &.{},
+    .explorers = &filecoin_local_31415926_explorers,
 };
 
 pub const suave_toliman_33626250_rpcs = [_][]const u8{
@@ -83763,6 +84757,8 @@ pub const JOYS_35855456_rpcs = [_][]const u8{
     "https://node.joys.digital",
 };
 
+pub const JOYS_35855456_explorers = [_]Explorer{};
+
 pub const JOYS_35855456 = Chain{
     .name = "Joys Digital Mainnet",
     .chain = "JOYS",
@@ -83776,7 +84772,7 @@ pub const JOYS_35855456 = Chain{
         .decimals = 18,
     },
     .info_url = "https://joys.digital",
-    .explorers = &.{},
+    .explorers = &JOYS_35855456_explorers,
 };
 
 pub const nebula_testnet_37084624_rpcs = [_][]const u8{
@@ -83862,6 +84858,8 @@ pub const kchain_39916801 = Chain{
 
 pub const bb84_42069000_rpcs = [_][]const u8{};
 
+pub const bb84_42069000_explorers = [_]Explorer{};
+
 pub const bb84_42069000 = Chain{
     .name = "BB84",
     .chain = "ETH",
@@ -83875,7 +84873,7 @@ pub const bb84_42069000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://bb84.com",
-    .explorers = &.{},
+    .explorers = &bb84_42069000_explorers,
 };
 
 pub const genlayer_42424242_rpcs = [_][]const u8{
@@ -83962,6 +84960,8 @@ pub const tensora_44444444 = Chain{
 
 pub const entelekron_testnet_44477701_rpcs = [_][]const u8{};
 
+pub const entelekron_testnet_44477701_explorers = [_]Explorer{};
+
 pub const entelekron_testnet_44477701 = Chain{
     .name = "EnteleKRON Testnet",
     .chain = "ENK",
@@ -83975,7 +84975,7 @@ pub const entelekron_testnet_44477701 = Chain{
         .decimals = 18,
     },
     .info_url = "https://entelekron.org",
-    .explorers = &.{},
+    .explorers = &entelekron_testnet_44477701_explorers,
 };
 
 pub const spcx_46630022_rpcs = [_][]const u8{
@@ -84063,6 +85063,8 @@ pub const dtbc_52027071_rpcs = [_][]const u8{
     "https://rpc.devianttoken.net",
 };
 
+pub const dtbc_52027071_explorers = [_]Explorer{};
+
 pub const dtbc_52027071 = Chain{
     .name = "Deviant Token Blockchain",
     .chain = "DTBC",
@@ -84076,12 +85078,14 @@ pub const dtbc_52027071 = Chain{
         .decimals = 18,
     },
     .info_url = "https://devianttoken.net",
-    .explorers = &.{},
+    .explorers = &dtbc_52027071_explorers,
 };
 
 pub const tdtbc_52027080_rpcs = [_][]const u8{
     "https://trpc.devianttoken.net",
 };
+
+pub const tdtbc_52027080_explorers = [_]Explorer{};
 
 pub const tdtbc_52027080 = Chain{
     .name = "Deviant Token Blockchain Testnet",
@@ -84096,7 +85100,7 @@ pub const tdtbc_52027080 = Chain{
         .decimals = 18,
     },
     .info_url = "https://devianttoken.net",
-    .explorers = &.{},
+    .explorers = &tdtbc_52027080_explorers,
 };
 
 pub const fluence_testnet_52164803_rpcs = [_][]const u8{
@@ -84157,6 +85161,8 @@ pub const dkargowarehouse_61022448_rpcs = [_][]const u8{
     "https://rpc.warehouse.dkargo.io",
 };
 
+pub const dkargowarehouse_61022448_explorers = [_]Explorer{};
+
 pub const dkargowarehouse_61022448 = Chain{
     .name = "dKargo Warehouse Testnet",
     .chain = "dKargo Warehouse",
@@ -84170,13 +85176,15 @@ pub const dkargowarehouse_61022448 = Chain{
         .decimals = 18,
     },
     .info_url = "https://dkargo.io",
-    .explorers = &.{},
+    .explorers = &dkargowarehouse_61022448_explorers,
 };
 
 pub const aqua_61717561_rpcs = [_][]const u8{
     "https://c.onical.org",
     "https://tx.aquacha.in/api",
 };
+
+pub const aqua_61717561_explorers = [_]Explorer{};
 
 pub const aqua_61717561 = Chain{
     .name = "Aquachain",
@@ -84191,7 +85199,7 @@ pub const aqua_61717561 = Chain{
         .decimals = 18,
     },
     .info_url = "https://aquachain.github.io",
-    .explorers = &.{},
+    .explorers = &aqua_61717561_explorers,
 };
 
 pub const aut_65000000_rpcs = [_][]const u8{
@@ -84453,6 +85461,8 @@ pub const piccadilly_03_65100003 = Chain{
 
 pub const piccadilly_04_65100004_rpcs = [_][]const u8{};
 
+pub const piccadilly_04_65100004_explorers = [_]Explorer{};
+
 pub const piccadilly_04_65100004 = Chain{
     .name = "Autonity Piccadilly (Tiber) Testnet",
     .chain = "AUT",
@@ -84466,7 +85476,7 @@ pub const piccadilly_04_65100004 = Chain{
         .decimals = 18,
     },
     .info_url = "https://autonity.org/",
-    .explorers = &.{},
+    .explorers = &piccadilly_04_65100004_explorers,
 };
 
 pub const sovra_65536001_rpcs = [_][]const u8{
@@ -84581,6 +85591,8 @@ pub const lumera_76857769_rpcs = [_][]const u8{
     "https://evm-rpc.lumera.io",
 };
 
+pub const lumera_76857769_explorers = [_]Explorer{};
+
 pub const lumera_76857769 = Chain{
     .name = "Lumera",
     .chain = "LUMERA",
@@ -84594,7 +85606,7 @@ pub const lumera_76857769 = Chain{
         .decimals = 18,
     },
     .info_url = "https://lumera.io",
-    .explorers = &.{},
+    .explorers = &lumera_76857769_explorers,
 };
 
 pub const cryptos_testnet_beta_77777777_rpcs = [_][]const u8{
@@ -84680,6 +85692,8 @@ pub const sx_toronto_79479957 = Chain{
 
 pub const recasep_82696765_rpcs = [_][]const u8{};
 
+pub const recasep_82696765_explorers = [_]Explorer{};
+
 pub const recasep_82696765 = Chain{
     .name = "Recyclefarm Carbon Network Sepolia",
     .chain = "ETH",
@@ -84693,7 +85707,7 @@ pub const recasep_82696765 = Chain{
         .decimals = 18,
     },
     .info_url = "https://recyclefarm.org/",
-    .explorers = &.{},
+    .explorers = &recasep_82696765_explorers,
 };
 
 pub const base_vibenet_84538453_rpcs = [_][]const u8{
@@ -84727,6 +85741,8 @@ pub const backstop_testnet_88558801_rpcs = [_][]const u8{
     "https://testnet.rpc.backstop.technology",
 };
 
+pub const backstop_testnet_88558801_explorers = [_]Explorer{};
+
 pub const backstop_testnet_88558801 = Chain{
     .name = "Backstop Testnet",
     .chain = "backstopTestnet",
@@ -84740,7 +85756,7 @@ pub const backstop_testnet_88558801 = Chain{
         .decimals = 18,
     },
     .info_url = "https://backstop.technology/testnet",
-    .explorers = &.{},
+    .explorers = &backstop_testnet_88558801_explorers,
 };
 
 pub const team_88888888_rpcs = [_][]const u8{
@@ -84830,6 +85846,8 @@ pub const shinzo_testnet_91273001_rpcs = [_][]const u8{
     "http://testnet.shinzo.network:8545",
 };
 
+pub const shinzo_testnet_91273001_explorers = [_]Explorer{};
+
 pub const shinzo_testnet_91273001 = Chain{
     .name = "Shinzo Testnet",
     .chain = "SHNZ",
@@ -84843,7 +85861,7 @@ pub const shinzo_testnet_91273001 = Chain{
         .decimals = 18,
     },
     .info_url = "https://shinzo.network",
-    .explorers = &.{},
+    .explorers = &shinzo_testnet_91273001_explorers,
 };
 
 pub const mst_testnet_91562037_rpcs = [_][]const u8{
@@ -84931,6 +85949,8 @@ pub const chad_97912060_rpcs = [_][]const u8{
     "https://rpc.chadchain.org",
 };
 
+pub const chad_97912060_explorers = [_]Explorer{};
+
 pub const chad_97912060 = Chain{
     .name = "ChadChain",
     .chain = "CHAD",
@@ -84944,12 +85964,14 @@ pub const chad_97912060 = Chain{
         .decimals = 18,
     },
     .info_url = "https://chadchain.org",
-    .explorers = &.{},
+    .explorers = &chad_97912060_explorers,
 };
 
 pub const TOYS_99415706_rpcs = [_][]const u8{
     "https://toys.joys.cash/",
 };
+
+pub const TOYS_99415706_explorers = [_]Explorer{};
 
 pub const TOYS_99415706 = Chain{
     .name = "Joys Digital TestNet",
@@ -84964,7 +85986,7 @@ pub const TOYS_99415706 = Chain{
         .decimals = 18,
     },
     .info_url = "https://joys.digital",
-    .explorers = &.{},
+    .explorers = &TOYS_99415706_explorers,
 };
 
 pub const ETHOS_100000000_rpcs = [_][]const u8{
@@ -85050,6 +86072,8 @@ pub const Oraichain_108160679_rpcs = [_][]const u8{
     "https://evm.orai.io",
 };
 
+pub const Oraichain_108160679_explorers = [_]Explorer{};
+
 pub const Oraichain_108160679 = Chain{
     .name = "Oraichain Mainnet",
     .chain = "Oraichain",
@@ -85063,7 +86087,7 @@ pub const Oraichain_108160679 = Chain{
         .decimals = 18,
     },
     .info_url = "https://orai.io",
-    .explorers = &.{},
+    .explorers = &Oraichain_108160679_explorers,
 };
 
 pub const cysep_111557560_rpcs = [_][]const u8{
@@ -85123,6 +86147,8 @@ pub const opcelestia_raspberry_123420111 = Chain{
 
 pub const plume_testnet_legacy_161221135_rpcs = [_][]const u8{};
 
+pub const plume_testnet_legacy_161221135_explorers = [_]Explorer{};
+
 pub const plume_testnet_legacy_161221135 = Chain{
     .name = "Plume Testnet (Legacy)",
     .chain = "PLUME Testnet Legacy",
@@ -85136,7 +86162,7 @@ pub const plume_testnet_legacy_161221135 = Chain{
         .decimals = 18,
     },
     .info_url = "https://plume.org",
-    .explorers = &.{},
+    .explorers = &plume_testnet_legacy_161221135_explorers,
 };
 
 pub const blastsepolia_168587773_rpcs = [_][]const u8{
@@ -85171,6 +86197,8 @@ pub const crynux_base_sepolia_188962142_rpcs = [_][]const u8{
     "https://json-rpc.base-sepolia.crynux.io",
 };
 
+pub const crynux_base_sepolia_188962142_explorers = [_]Explorer{};
+
 pub const crynux_base_sepolia_188962142 = Chain{
     .name = "Crynux on Base Sepolia",
     .chain = "ETH",
@@ -85184,12 +86212,14 @@ pub const crynux_base_sepolia_188962142 = Chain{
         .decimals = 18,
     },
     .info_url = "https://crynux.io",
-    .explorers = &.{},
+    .explorers = &crynux_base_sepolia_188962142_explorers,
 };
 
 pub const crynux_rh_testnet_188962150_rpcs = [_][]const u8{
     "https://json-rpc.rh-testnet.crynux.io",
 };
+
+pub const crynux_rh_testnet_188962150_explorers = [_]Explorer{};
 
 pub const crynux_rh_testnet_188962150 = Chain{
     .name = "Crynux on RH Testnet",
@@ -85204,7 +86234,7 @@ pub const crynux_rh_testnet_188962150 = Chain{
         .decimals = 18,
     },
     .info_url = "https://crynux.io",
-    .explorers = &.{},
+    .explorers = &crynux_rh_testnet_188962150_explorers,
 };
 
 pub const GTH_192837465_rpcs = [_][]const u8{
@@ -85267,6 +86297,8 @@ pub const kanazawa_222000222 = Chain{
 
 pub const xmtp_sepolia_241320161_rpcs = [_][]const u8{};
 
+pub const xmtp_sepolia_241320161_explorers = [_]Explorer{};
+
 pub const xmtp_sepolia_241320161 = Chain{
     .name = "XMTP Sepolia",
     .chain = "ETH",
@@ -85280,10 +86312,12 @@ pub const xmtp_sepolia_241320161 = Chain{
         .decimals = 18,
     },
     .info_url = "https://xmtp.org",
-    .explorers = &.{},
+    .explorers = &xmtp_sepolia_241320161_explorers,
 };
 
 pub const neonevm_devnet_245022926_rpcs = [_][]const u8{};
+
+pub const neonevm_devnet_245022926_explorers = [_]Explorer{};
 
 pub const neonevm_devnet_245022926 = Chain{
     .name = "Neon EVM Devnet",
@@ -85298,12 +86332,14 @@ pub const neonevm_devnet_245022926 = Chain{
         .decimals = 18,
     },
     .info_url = "https://neon-labs.org",
-    .explorers = &.{},
+    .explorers = &neonevm_devnet_245022926_explorers,
 };
 
 pub const neonevm_devnet_rollup_245022929_rpcs = [_][]const u8{
     "https://devnet.rollup.neonevm.org/",
 };
+
+pub const neonevm_devnet_rollup_245022929_explorers = [_]Explorer{};
 
 pub const neonevm_devnet_rollup_245022929 = Chain{
     .name = "Neon EVM Devnet Rollup",
@@ -85318,7 +86354,7 @@ pub const neonevm_devnet_rollup_245022929 = Chain{
         .decimals = 18,
     },
     .info_url = "https://neonevm.org/",
-    .explorers = &.{},
+    .explorers = &neonevm_devnet_rollup_245022929_explorers,
 };
 
 pub const neonevm_mainnet_245022934_rpcs = [_][]const u8{
@@ -85813,6 +86849,8 @@ pub const wst_420420421 = Chain{
 
 pub const pash_420420422_rpcs = [_][]const u8{};
 
+pub const pash_420420422_explorers = [_]Explorer{};
+
 pub const pash_420420422 = Chain{
     .name = "Paseo PassetHub",
     .chain = "PAS",
@@ -85826,7 +86864,7 @@ pub const pash_420420422 = Chain{
         .decimals = 18,
     },
     .info_url = "https://polkadot.network",
-    .explorers = &.{},
+    .explorers = &pash_420420422_explorers,
 };
 
 pub const infinite_testnet_421018001_rpcs = [_][]const u8{
@@ -86051,6 +87089,8 @@ pub const degen_chain_666666666_rpcs = [_][]const u8{
     "https://rpc.degen.tips",
 };
 
+pub const degen_chain_666666666_explorers = [_]Explorer{};
+
 pub const degen_chain_666666666 = Chain{
     .name = "Degen Chain",
     .chain = "Degen",
@@ -86064,7 +87104,7 @@ pub const degen_chain_666666666 = Chain{
         .decimals = 18,
     },
     .info_url = "https://degen.tips",
-    .explorers = &.{},
+    .explorers = &degen_chain_666666666_explorers,
 };
 
 pub const tron_728126428_rpcs = [_][]const u8{
@@ -86151,6 +87191,8 @@ pub const zen_845320009 = Chain{
 
 pub const memento_886229927_rpcs = [_][]const u8{};
 
+pub const memento_886229927_explorers = [_]Explorer{};
+
 pub const memento_886229927 = Chain{
     .name = "Memento Mainnet",
     .chain = "Memento",
@@ -86164,7 +87206,7 @@ pub const memento_886229927 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mementoblockchain.com",
-    .explorers = &.{},
+    .explorers = &memento_886229927_explorers,
 };
 
 pub const ancient8_888888888_rpcs = [_][]const u8{
@@ -86415,6 +87457,8 @@ pub const ipos_1122334455_rpcs = [_][]const u8{
     "https://rpc2.iposlab.com",
 };
 
+pub const ipos_1122334455_explorers = [_]Explorer{};
+
 pub const ipos_1122334455 = Chain{
     .name = "IPOS Network",
     .chain = "IPOS",
@@ -86428,7 +87472,7 @@ pub const ipos_1122334455 = Chain{
         .decimals = 18,
     },
     .info_url = "https://iposlab.com",
-    .explorers = &.{},
+    .explorers = &ipos_1122334455_explorers,
 };
 
 pub const cyb_1146703430_rpcs = [_][]const u8{
@@ -86679,6 +87723,8 @@ pub const aurora_testnet_1313161555 = Chain{
 
 pub const aurora_betanet_1313161556_rpcs = [_][]const u8{};
 
+pub const aurora_betanet_1313161556_explorers = [_]Explorer{};
+
 pub const aurora_betanet_1313161556 = Chain{
     .name = "Aurora Betanet",
     .chain = "NEAR",
@@ -86692,7 +87738,7 @@ pub const aurora_betanet_1313161556 = Chain{
         .decimals = 18,
     },
     .info_url = "https://aurora.dev",
-    .explorers = &.{},
+    .explorers = &aurora_betanet_1313161556_explorers,
 };
 
 pub const powergold_1313161560_rpcs = [_][]const u8{
@@ -86780,6 +87826,8 @@ pub const crynux_near_1313161911_rpcs = [_][]const u8{
     "https://json-rpc.near.crynux.io",
 };
 
+pub const crynux_near_1313161911_explorers = [_]Explorer{};
+
 pub const crynux_near_1313161911 = Chain{
     .name = "Crynux on Near",
     .chain = "ETH",
@@ -86793,7 +87841,7 @@ pub const crynux_near_1313161911 = Chain{
         .decimals = 18,
     },
     .info_url = "https://crynux.io",
-    .explorers = &.{},
+    .explorers = &crynux_near_1313161911_explorers,
 };
 
 pub const omega_1313161916_rpcs = [_][]const u8{
@@ -86962,6 +88010,8 @@ pub const twix_1415006552_rpcs = [_][]const u8{
     "https://evm.twixchain.com",
 };
 
+pub const twix_1415006552_explorers = [_]Explorer{};
+
 pub const twix_1415006552 = Chain{
     .name = "TWIX Mainnet",
     .chain = "TWIX",
@@ -86975,7 +88025,7 @@ pub const twix_1415006552 = Chain{
         .decimals = 18,
     },
     .info_url = "https://twixchain.com",
-    .explorers = &.{},
+    .explorers = &twix_1415006552_explorers,
 };
 
 pub const zephyr_1417429182_rpcs = [_][]const u8{
@@ -87393,6 +88443,8 @@ pub const hmy_ps_s0_1666900000_rpcs = [_][]const u8{
     "https://api.s0.ps.hmny.io",
 };
 
+pub const hmy_ps_s0_1666900000_explorers = [_]Explorer{};
+
 pub const hmy_ps_s0_1666900000 = Chain{
     .name = "Harmony Devnet Shard 0",
     .chain = "Harmony",
@@ -87406,12 +88458,14 @@ pub const hmy_ps_s0_1666900000 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.harmony.one/",
-    .explorers = &.{},
+    .explorers = &hmy_ps_s0_1666900000_explorers,
 };
 
 pub const hmy_ps_s1_1666900001_rpcs = [_][]const u8{
     "https://api.s1.ps.hmny.io",
 };
+
+pub const hmy_ps_s1_1666900001_explorers = [_]Explorer{};
 
 pub const hmy_ps_s1_1666900001 = Chain{
     .name = "Harmony Devnet Shard 1",
@@ -87426,7 +88480,7 @@ pub const hmy_ps_s1_1666900001 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.harmony.one/",
-    .explorers = &.{},
+    .explorers = &hmy_ps_s1_1666900001_explorers,
 };
 
 pub const Witness_1702448187_rpcs = [_][]const u8{
@@ -87598,6 +88652,8 @@ pub const hop_2021121117_rpcs = [_][]const u8{
     "https://23.92.21.121:8545",
 };
 
+pub const hop_2021121117_explorers = [_]Explorer{};
+
 pub const hop_2021121117 = Chain{
     .name = "DataHopper",
     .chain = "HOP",
@@ -87611,13 +88667,15 @@ pub const hop_2021121117 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.DataHopper.com",
-    .explorers = &.{},
+    .explorers = &hop_2021121117_explorers,
 };
 
 pub const mfenx2026_2026092601_rpcs = [_][]const u8{
     "https://rpc.mfenx.com/2026/",
     "https://license.mfenx.com/network/2026/",
 };
+
+pub const mfenx2026_2026092601_explorers = [_]Explorer{};
 
 pub const mfenx2026_2026092601 = Chain{
     .name = "MFENX Native 2026",
@@ -87632,7 +88690,7 @@ pub const mfenx2026_2026092601 = Chain{
         .decimals = 18,
     },
     .info_url = "https://mfenx.com/status.html",
-    .explorers = &.{},
+    .explorers = &mfenx2026_2026092601_explorers,
 };
 
 pub const lumia_beam_testnet_2030232745_rpcs = [_][]const u8{
@@ -87801,6 +88859,8 @@ pub const pirl_3125659152_rpcs = [_][]const u8{
     "https://wallrpc.pirl.io",
 };
 
+pub const pirl_3125659152_explorers = [_]Explorer{};
+
 pub const pirl_3125659152 = Chain{
     .name = "Pirl",
     .chain = "PIRL",
@@ -87814,7 +88874,7 @@ pub const pirl_3125659152 = Chain{
         .decimals = 18,
     },
     .info_url = "https://pirl.io",
-    .explorers = &.{},
+    .explorers = &pirl_3125659152_explorers,
 };
 
 pub const ultima_3416255149_rpcs = [_][]const u8{};
@@ -88098,6 +89158,8 @@ pub const GS_ETH_28872323069_rpcs = [_][]const u8{
     "https://testnet.gitswarm.com:2096",
 };
 
+pub const GS_ETH_28872323069_explorers = [_]Explorer{};
+
 pub const GS_ETH_28872323069 = Chain{
     .name = "GitSwarm Test Network",
     .chain = "ETH",
@@ -88111,7 +89173,7 @@ pub const GS_ETH_28872323069 = Chain{
         .decimals = 18,
     },
     .info_url = "https://gitswarm.com/",
-    .explorers = &.{},
+    .explorers = &GS_ETH_28872323069_explorers,
 };
 
 pub const BUB_30143370385_rpcs = [_][]const u8{
@@ -88278,6 +89340,8 @@ pub const ald_96737205180 = Chain{
 
 pub const kkrt_sepolia_deprecated_107107114116_rpcs = [_][]const u8{};
 
+pub const kkrt_sepolia_deprecated_107107114116_explorers = [_]Explorer{};
+
 pub const kkrt_sepolia_deprecated_107107114116 = Chain{
     .name = "Kakarot Sepolia Deprecated",
     .chain = "ETH",
@@ -88291,7 +89355,7 @@ pub const kkrt_sepolia_deprecated_107107114116 = Chain{
         .decimals = 18,
     },
     .info_url = "https://kakarot.org",
-    .explorers = &.{},
+    .explorers = &kkrt_sepolia_deprecated_107107114116_explorers,
 };
 
 pub const alphabet_111222333444_rpcs = [_][]const u8{
@@ -88681,6 +89745,8 @@ pub const SmartPay_666301179999_rpcs = [_][]const u8{
     "https://network.uat.smartmoneyewallet.com/",
 };
 
+pub const SmartPay_666301179999_explorers = [_]Explorer{};
+
 pub const SmartPay_666301179999 = Chain{
     .name = "SmartPay Mobile Money",
     .chain = "Mobile Money",
@@ -88694,12 +89760,14 @@ pub const SmartPay_666301179999 = Chain{
         .decimals = 18,
     },
     .info_url = "https://network.uat.smartmoneyewallet.com/",
-    .explorers = &.{},
+    .explorers = &SmartPay_666301179999_explorers,
 };
 
 pub const mole_6022140761023_rpcs = [_][]const u8{
     "https://molereum.jdubedition.com",
 };
+
+pub const mole_6022140761023_explorers = [_]Explorer{};
 
 pub const mole_6022140761023 = Chain{
     .name = "Molereum Network",
@@ -88714,7 +89782,7 @@ pub const mole_6022140761023 = Chain{
         .decimals = 18,
     },
     .info_url = "https://github.com/Jdubedition/molereum",
-    .explorers = &.{},
+    .explorers = &mole_6022140761023_explorers,
 };
 
 pub const flame_testnet_16604737732183_rpcs = [_][]const u8{
@@ -88802,6 +89870,8 @@ pub const yomi_428962654539583_rpcs = [_][]const u8{
     "https://jsonrpc-yominet-1.anvil.asia-southeast.initia.xyz",
 };
 
+pub const yomi_428962654539583_explorers = [_]Explorer{};
+
 pub const yomi_428962654539583 = Chain{
     .name = "Yominet",
     .chain = "YOMINET",
@@ -88815,7 +89885,7 @@ pub const yomi_428962654539583 = Chain{
         .decimals = 18,
     },
     .info_url = "https://www.kamigotchi.io/",
-    .explorers = &.{},
+    .explorers = &yomi_428962654539583_explorers,
 };
 
 pub const gw_testnet_v1_deprecated_868455272153094_rpcs = [_][]const u8{
@@ -88934,6 +90004,8 @@ pub const dffc_2716446429837001_rpcs = [_][]const u8{
     "https://main-duckchain.zeninhost.xyz",
 };
 
+pub const dffc_2716446429837001_explorers = [_]Explorer{};
+
 pub const dffc_2716446429837001 = Chain{
     .name = "DuckFourFourChain",
     .chain = "DFFC",
@@ -88947,7 +90019,7 @@ pub const dffc_2716446429837001 = Chain{
         .decimals = 18,
     },
     .info_url = "https://duckfourfourchain.zeninhost.xyz",
-    .explorers = &.{},
+    .explorers = &dffc_2716446429837001_explorers,
 };
 
 pub const CHAIN_ID_STABLE_2201 = CHAIN_ID_STABLE_TESTNET_2201;
@@ -88968,6 +90040,7 @@ pub const zero_interop_33002_explorers = zero_evm_33002_explorers;
 pub const CHAIN_ID_ZERO_PRIVATE_33004 = CHAIN_ID_ZERO_PAYMENTS_33004;
 pub const zero_private_33004 = zero_payments_33004;
 pub const zero_private_33004_rpcs = zero_payments_33004_rpcs;
+pub const zero_private_33004_explorers = zero_payments_33004_explorers;
 
 pub const CHAIN_ID_ZERO_INTEROP_TESTNET_43002 = CHAIN_ID_ZERO_EVM_TESTNET_43002;
 pub const zero_interop_testnet_43002 = zero_evm_testnet_43002;
@@ -88977,6 +90050,7 @@ pub const zero_interop_testnet_43002_explorers = zero_evm_testnet_43002_explorer
 pub const CHAIN_ID_ZERO_PRIVATE_TESTNET_43004 = CHAIN_ID_ZERO_PAYMENTS_TESTNET_43004;
 pub const zero_private_testnet_43004 = zero_payments_testnet_43004;
 pub const zero_private_testnet_43004_rpcs = zero_payments_testnet_43004_rpcs;
+pub const zero_private_testnet_43004_explorers = zero_payments_testnet_43004_explorers;
 
 pub const CHAIN_ID_TCROSS_612044 = CHAIN_ID_TONE_612044;
 pub const tcross_612044 = tone_612044;

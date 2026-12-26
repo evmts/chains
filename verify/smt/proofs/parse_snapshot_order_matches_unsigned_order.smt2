@@ -8,7 +8,7 @@
 ;;   increasing in the integer order the Zig and Go binary searches rely on.
 ;; Method  : assert hypotheses and NOT(claim). Expected `unsat`: no counterexample exists over the whole input space.
 ;; Modeled source:
-;; --- scripts/chainlist.ts:93 (parseSnapshot)
+;; --- scripts/chainlist.ts::parseSnapshot
 ;;   | export function parseSnapshot(value: unknown): ChainlistSnapshot {
 ;;   |   const snapshot = record(value);
 ;;   |   assertString(snapshot.revision, "revision");

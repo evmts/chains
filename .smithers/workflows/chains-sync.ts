@@ -35,11 +35,11 @@ const tsSuite = CiJob.make("ts-suite", {
   steps: [
     {
       name: "install-and-verify-generated",
-      run: "if command -v bun >/dev/null 2>&1; then bun install --frozen-lockfile && if command -v zig >/dev/null 2>&1 && command -v gofmt >/dev/null 2>&1; then bun run check:generated; else echo 'skipping check:generated (zig/gofmt unavailable)'; fi && bun run typecheck && bun run build; else echo 'bun unavailable in container'; fi",
+      run: "command -v bun && command -v zig && command -v gofmt && bun install --frozen-lockfile && bun run check:generated && bun run typecheck && bun run build",
     },
     {
       name: "run-ts-unit-property-e2e",
-      run: "if command -v bun >/dev/null 2>&1; then bun run test && bun run test:property && bun run test:e2e; else echo 'bun unavailable in container'; fi",
+      run: "bun run test && bun run test:property && bun run test:e2e",
     },
   ],
 })
@@ -49,11 +49,11 @@ const zigAndGoSuite = CiJob.make("zig-go-suite", {
   steps: [
     {
       name: "verify-zig",
-      run: "if command -v zig >/dev/null 2>&1; then zig fmt --check build.zig build.zig.zon src/*.zig && zig build && zig build test; else echo 'zig unavailable in container'; fi",
+      run: "zig fmt --check build.zig build.zig.zon src/*.zig && zig build && zig build test",
     },
     {
       name: "verify-go-and-fuzz",
-      run: "if command -v go >/dev/null 2>&1; then test -z \"$(gofmt -l src/*.go)\" && go vet ./... && go build ./... && go test ./... && go test ./src -run '^$' -fuzz '^FuzzGetChainByID$' -fuzztime 5s -parallel 2; else echo 'go unavailable in container'; fi",
+      run: "files=$(gofmt -l src/*.go cmd) && test -z \"$files\" && go vet ./... && go build ./... && go test ./... && go test ./src -run '^$' -fuzz '^FuzzGetChainByID$' -fuzztime 5s -parallel 2",
     },
   ],
 })

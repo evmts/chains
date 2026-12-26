@@ -10,7 +10,7 @@
 ;;   The loop therefore terminates, and the window at least halves on every probe.
 ;; Method  : assert hypotheses and NOT(claim). Expected `unsat`: no counterexample exists over the whole input space.
 ;; Modeled source:
-;; --- src/chains.zig:92261 (getChainById)
+;; --- src/chains.zig::getChainById
 ;;   | pub fn getChainById(chain_id: u64) ?Chain {
 ;;   |     var low: usize = 0;
 ;;   |     var high: usize = all_chains.len;
@@ -26,7 +26,7 @@
 ;;   |     }
 ;;   |     return null;
 ;;   | }
-;; --- scripts/generate.ts:165 (emit:zig:getChainById)
+;; --- scripts/generate.ts::emit:zig:getChainById
 ;;   |   // Generate lookup function
 ;;   |   zig.push("pub fn getChainById(chain_id: u64) ?Chain {");
 ;;   |   zig.push("    var low: usize = 0;");

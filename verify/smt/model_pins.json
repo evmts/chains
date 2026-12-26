@@ -7,11 +7,11 @@
   "scripts/generate.ts::emit:ts:getChainById": "a4a6f00da419195f",
   "scripts/generate.ts::emit:zig:getChainById": "b740b4e35aff3cd4",
   "scripts/generate.ts::httpRpcs": "9e71f480769a4647",
-  "scripts/generate.ts::merge-and-sort": "85cdcb8d9a622d1b",
+  "scripts/generate.ts::merge-and-sort": "91d03236d7657cd9",
   "src/chains.go::ChainByID": "949c9da5be539e49",
   "src/chains.go::GetChainByID": "744a68b1bb2d5d8f",
   "src/chains.js::getChainById": "2514e20c418af673",
-  "src/chains.ts::chainById": "a94b1056d600bdf2",
+  "src/chains.ts::chainById": "1d0047514cc4f221",
   "src/chains.ts::getChainById": "91ddc9ca8d3046a2",
   "src/chains.zig::getChainById": "6f568474ba7f83b5"
 }

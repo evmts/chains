@@ -18,6 +18,7 @@ const goSource = await Bun.file(join(root, "src/chains.go")).text();
 const manifest = (await Bun.file(join(root, "package.json")).json()) as {
   exports: { ".": { default: string } };
   files: string[];
+  packageManager: string;
 };
 const exported: Record<string, unknown> = chains;
 
@@ -174,4 +175,18 @@ test("the package and the README carry the skill", () => {
     // An installed skill sits outside this repository, so a relative link would not resolve.
     expect(link).toMatch(/^https:\/\//);
   }
+});
+
+test("documented toolchains follow the manifests used by CI", async () => {
+  const zon = await Bun.file(join(root, "build.zig.zon")).text();
+  const zig = /\.minimum_zig_version = "([^"]+)"/.exec(zon)?.[1];
+  const bun = /^bun@(.+)$/.exec(manifest.packageManager)?.[1];
+  expect(zig).toBeDefined();
+  expect(bun).toBeDefined();
+  expect(skill).toContain(`| Zig ${zig} `);
+  expect(readme).toContain(`Use Zig ${zig}.`);
+  expect(readme).toContain(`Install Bun ${bun}, Zig ${zig} `);
+  const ci = await Bun.file(join(root, ".github/workflows/ci.yml")).text();
+  expect(ci).toContain("bun-version-file: package.json");
+  expect(ci).toContain(`Install Zig ${zig}`);
 });

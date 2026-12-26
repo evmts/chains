@@ -10,15 +10,14 @@
 ;;   comparisons assume.
 ;; Method  : assert hypotheses and NOT(claim). Expected `unsat`: no counterexample exists over the whole input space.
 ;; Modeled source:
-;; --- scripts/generate.ts:21 (merge-and-sort)
-;;   | const byId = new Map(legacy.chains.map((chain) => [chain.chainId, chain]));
-;;   | for (const chain of ethereumLists.chains) byId.set(chain.chainId, chain);
-;;   | for (const chain of snapshot.chains) byId.set(chain.chainId, chain);
-;;   | const chains = Array.from(byId.values()).sort(
-;;   |   (left, right) => left.chainId - right.chainId,
-;;   | );
-;;   | assertNoTemplateRpcs(chains);
-;; --- src/chains.zig:92261 (getChainById)
+;; --- scripts/generate.ts::merge-and-sort
+;;   |   const byId = new Map(legacy.chains.map((chain) => [chain.chainId, chain]));
+;;   |   for (const chain of ethereumLists.chains) byId.set(chain.chainId, chain);
+;;   |   for (const chain of snapshot.chains) byId.set(chain.chainId, chain);
+;;   |   const chains = Array.from(byId.values()).sort(
+;;   |     (left, right) => left.chainId - right.chainId,
+;;   |   );
+;; --- src/chains.zig::getChainById
 ;;   | pub fn getChainById(chain_id: u64) ?Chain {
 ;;   |     var low: usize = 0;
 ;;   |     var high: usize = all_chains.len;
@@ -34,7 +33,7 @@
 ;;   |     }
 ;;   |     return null;
 ;;   | }
-;; --- src/chains.go:82519 (GetChainByID)
+;; --- src/chains.go::GetChainByID
 ;;   | func GetChainByID(chainID uint64) *Chain {
 ;;   | 	low, high := 0, len(AllChains)
 ;;   | 	for low < high {

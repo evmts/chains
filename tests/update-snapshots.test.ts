@@ -1,3 +1,5 @@
+import { renameSync } from "node:fs";
+import { withWriter } from "../scripts/publish";
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import {
   cp,
@@ -127,7 +129,7 @@ globalThis.fetch = (async (url: unknown) => {
   appendFileSync(scratch + "/requests", String(url) + "\\n");
   const reply = JSON.parse(process.env.TEST_REPLY!);
   if (reply.kind === "offline") throw new TypeError("network unreachable");
-  const body = readFileSync(scratch + "/archive.tar.gz");
+  const body = readFileSync(scratch + "/" + (reply.file ?? "archive.tar.gz"));
   if (reply.kind === "archive")
     return new Response(body, { status: reply.status ?? 200 });
   let sent = false;
@@ -232,10 +234,162 @@ globalThis.fetch = (async (url: unknown) => {
     expect(await readdir(temporary)).toEqual([]);
   }
 
+  test("a failed second replacement restores every previous byte", async () => {
+    const before = await recorded();
+    for (const source of sources) {
+      let calls = 0;
+      await expect(
+        withWriter(
+          project,
+          async (publish) => {
+            publish({
+              [source.license]: newLicense,
+              [source.snapshot]: "new snapshot",
+            });
+          },
+          (from, to) => {
+            if (++calls === 2) throw new Error("injected failure");
+            renameSync(from, to);
+          },
+        ),
+      ).rejects.toThrow("injected failure");
+      expect(calls).toBe(2);
+      expect(await recorded()).toEqual(before);
+    }
+  });
+
+  test("the five-output batch rolls back existing and absent files", async () => {
+    const outputs = {
+      "src/chains.ts": "ts",
+      "src/chains.js": "js",
+      "src/chains.d.ts": "declarations",
+      "src/chains.zig": "zig",
+      "src/chains.go": "go",
+    };
+    await mkdir(join(project, "src"));
+    const path = join(project, "src/chains.ts");
+    await writeFile(path, "previous");
+    let calls = 0;
+    await expect(
+      withWriter(
+        project,
+        async (publish) => publish(outputs),
+        (from, to) => {
+          if (++calls === 5) throw new Error("last rename failed");
+          renameSync(from, to);
+        },
+      ),
+    ).rejects.toThrow("last rename failed");
+    expect(await readdir(join(project, "src"))).toEqual(["chains.ts"]);
+    expect(await Bun.file(path).text()).toBe("previous");
+  });
+
+  test("a new writer recovers interrupted replacements before reading", async () => {
+    const before = await recorded();
+    const worker = join(project, "interrupt.ts");
+    await writeFile(
+      worker,
+      `import { withWriter } from "./scripts/publish";
+       import { renameSync } from "node:fs";
+       await withWriter(".", async publish => publish({
+         "LICENSE.chainlist": "interrupted",
+         "data/chainlist.json": "unfinished"
+       }), (from, to) => {
+         renameSync(from, to);
+         process.exit(23);
+       });`,
+    );
+    const result = Bun.spawnSync([process.execPath, worker], { cwd: project });
+    expect(result.exitCode).toBe(23);
+    expect((await recorded())["LICENSE.chainlist"]).toBe("interrupted");
+    await withWriter(project, async () => {
+      expect(await recorded()).toEqual(before);
+    });
+  });
+
+  test("overlapping fixture writers serialize both replacements", async () => {
+    const worker = join(project, "overlap.ts");
+    await writeFile(
+      worker,
+      `import { withWriter } from "./scripts/publish";
+       import { readFileSync, renameSync, writeFileSync } from "node:fs";
+       const revision = Bun.argv[2];
+       await withWriter(".", async publish => {
+         const license = readFileSync("LICENSE.chainlist", "utf8");
+         const snapshot = readFileSync("data/chainlist.json", "utf8");
+         if (revision === "second" && (license !== "first" || snapshot !== "first"))
+           throw new Error("writer saw an incomplete refresh");
+         publish({ "LICENSE.chainlist": revision, "data/chainlist.json": revision });
+       }, (from, to) => {
+         renameSync(from, to);
+         if (revision === "first" && to.endsWith("LICENSE.chainlist")) {
+           writeFileSync("started", "");
+           Bun.sleepSync(250);
+         }
+       });`,
+    );
+    const launch = (value: string) =>
+      Bun.spawn([process.execPath, worker, value], { cwd: project });
+    const first = launch("first");
+    while (!(await Bun.file(join(project, "started")).exists())) {
+      if (first.exitCode !== null) throw new Error("first writer failed");
+      await Bun.sleep(10);
+    }
+    const second = launch("second");
+    expect(await Promise.all([first.exited, second.exited])).toEqual([0, 0]);
+    expect(await recorded()).toMatchObject({
+      "LICENSE.chainlist": "second",
+      "data/chainlist.json": "second",
+    });
+  });
+
   for (const source of sources) {
     test(
       `${source.script} records the pinned registry in chain ID order with its license`,
       () => expectRefreshed(source),
+      TIMEOUT,
+    );
+
+    test(
+      `${source.script} keeps a matching license under concurrent refreshes`,
+      async () => {
+        const revisions = [revision, "a".repeat(40)];
+        for (const pin of revisions) {
+          const fixture = {
+            ...source,
+            directory: source.directory.replace(revision, pin),
+          };
+          const files = upstream(fixture);
+          files[0] = [source.upstreamLicense, pin];
+          await writeFile(join(scratch, pin), await pack(fixture, files));
+        }
+        const runs = revisions.map((pin) =>
+          Bun.spawn(
+            [
+              process.execPath,
+              "--preload",
+              join(scratch, "fetch.ts"),
+              join(project, "scripts", source.script),
+              pin,
+            ],
+            {
+              cwd: project,
+              env: {
+                ...process.env,
+                TMPDIR: temporary,
+                TEST_REPLY: JSON.stringify({ kind: "archive", file: pin }),
+              },
+            },
+          ),
+        );
+        expect(await Promise.all(runs.map((child) => child.exited))).toEqual([
+          0, 0,
+        ]);
+        const result = await recorded();
+        const pin = JSON.parse(result[source.snapshot]!).revision;
+        expect(revisions).toContain(pin);
+        expect(result[source.license]).toBe(pin);
+      },
       TIMEOUT,
     );
 

@@ -1,3 +1,4 @@
+import { missingIds } from "../bench/misses";
 import { expect, test } from "bun:test";
 import { CHAIN_ID_FLR14, flr14, getChainById } from "../index";
 import {
@@ -127,4 +128,16 @@ test("requires an explorer standard to be a string when supplied", () => {
   expect(() =>
     validateChain({ ...chain, explorers: [{ ...explorer, standard: 3091 }] }),
   ).toThrow("Expected a string for explorer.standard");
+});
+
+test("packed smoke and benchmark misses skip registered high IDs", () => {
+  const max = Number.MAX_SAFE_INTEGER;
+  const ids = [1, 2, 3, 4, 5, max - 3, max];
+  const misses = missingIds(ids);
+  expect(new Set(misses).size).toBe(ids.length);
+  expect(missingIds(ids, 1)).toEqual(misses.slice(0, 1));
+  for (const id of misses) {
+    expect(Number.isSafeInteger(id) && id > 0).toBe(true);
+    expect(ids).not.toContain(id);
+  }
 });

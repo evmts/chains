@@ -1,3 +1,4 @@
+import { missingIds } from "../bench/misses";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -12,6 +13,10 @@ function run(command: string[], cwd: string) {
   if (result.exitCode !== 0) throw new Error(`Failed: ${command.join(" ")}`);
 }
 
+const [missing] = missingIds(
+  allChains.map((chain) => chain.chainId),
+  1,
+);
 const root = join(import.meta.dir, "..");
 const consumer = await mkdtemp(join(tmpdir(), "chains-consumer-"));
 try {
@@ -44,7 +49,8 @@ const eth: Chain | undefined = getChainById(CHAIN_ID_ETH1);
 const base: Chain | undefined = getChainById(CHAIN_ID_BASE8453);
 if (chain?.nativeCurrency.symbol !== "FLR" || chainById[14] !== chain ||
     eth?.name !== "Ethereum Mainnet" || base?.name !== "Base" ||
-    allChains.length !== ${allChains.length} || getChainById(Number.MAX_SAFE_INTEGER) !== undefined) {
+    allChains.length !== ${allChains.length} || getChainById(Number.MAX_SAFE_INTEGER + 1) !== undefined ||
+    chainById[${missing}] !== undefined || getChainById(${missing}) !== undefined) {
   throw new Error("Installed package returned unexpected chain data");
 }
 `,
@@ -102,7 +108,7 @@ main().catch((error) => {
   await Bun.write(
     join(consumer, "types.ts"),
     `
-import { getChainById, type Chain, type Explorer, type NativeCurrency } from "@tevm/chains";
+import { chainById, getChainById, type Chain, type Explorer, type NativeCurrency } from "@tevm/chains";
 
 // A strict TypeScript consumer can use the public metadata types in its own API.
 export function describeChain(chain: Chain) {
@@ -120,6 +126,8 @@ export function describeKnownChain(id: number) {
 getChainById("8453");
 // @ts-expect-error The result must be checked before reading metadata.
 getChainById(8453).name;
+// @ts-expect-error Direct numeric indexing can miss under ordinary --strict.
+chainById[${missing}].name;
 `,
   );
   await Bun.write(

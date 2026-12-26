@@ -74,7 +74,7 @@ def main (args : List String) : IO UInt32 := do
     let chainlist ← readLayer chainlistPath
     let merged := buildRegistryList compat eth chainlist
     let registry := merged.toArray
-    let templated := merged.foldl
+    let templated := (compat ++ eth ++ chainlist).foldl
       (fun acc record => acc + (record.rpcs.length - (stripTemplateRpcs record.rpcs).length)) 0
     let sorted := if strictlySortedB merged then "1" else "0"
     let stdout ← IO.getStdout

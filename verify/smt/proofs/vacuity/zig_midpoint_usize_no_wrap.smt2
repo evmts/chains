@@ -9,7 +9,7 @@
 ;;   so `all_chains[middle]` is always in bounds while `high <= all_chains.len`.
 ;; Method  : assert the hypotheses ONLY. Expected `sat`: the hypotheses are jointly satisfiable, so the theorem is not vacuous.
 ;; Modeled source:
-;; --- src/chains.zig:92261 (getChainById)
+;; --- src/chains.zig::getChainById
 ;;   | pub fn getChainById(chain_id: u64) ?Chain {
 ;;   |     var low: usize = 0;
 ;;   |     var high: usize = all_chains.len;
@@ -25,7 +25,7 @@
 ;;   |     }
 ;;   |     return null;
 ;;   | }
-;; --- scripts/generate.ts:165 (emit:zig:getChainById)
+;; --- scripts/generate.ts::emit:zig:getChainById
 ;;   |   // Generate lookup function
 ;;   |   zig.push("pub fn getChainById(chain_id: u64) ?Chain {");
 ;;   |   zig.push("    var low: usize = 0;");

@@ -15,7 +15,7 @@ const count = (file: string, pattern: RegExp) =>
 // 1. TypeScript test blocks
 let tsTests = 0;
 for (const file of new Glob("tests/*.test.ts").scanSync("."))
-  tsTests += count(file, /^test\(/gm);
+  tsTests += count(file, /^[ \t]*test\(/gm);
 lines.push(`ts-tests ${tsTests}`);
 
 // 2. Fuzz targets: TypeScript fuzz tests, Zig fuzz test blocks and the Zig
@@ -32,7 +32,10 @@ lines.push(`fuzz-targets ${fuzzTargets}`);
 const gates: [string, RegExp][] = [
   ["bench/run.ts", /Parity gate:/],
   ["src/bench.zig", /fn parityGate\(/],
-  ["src/chains_test.go", /func TestLookupParityGate\(/],
+  [
+    "src/chains_test.go",
+    /func BenchmarkLookup\(b \*testing\.B\) \{\s+requireLookupParity\(b\)/,
+  ],
 ];
 for (const [file, pattern] of gates) {
   lines.push(

@@ -47,3 +47,6 @@ verify/smt/proofs/registry/
 
 # Python caches
 __pycache__/
+
+# Local registry writer lock and interruption recovery data
+.chains-publish/

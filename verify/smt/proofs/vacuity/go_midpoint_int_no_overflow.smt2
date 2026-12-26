@@ -9,7 +9,7 @@
 ;;   so `AllChains[mid]` never panics with an index out of range.
 ;; Method  : assert the hypotheses ONLY. Expected `sat`: the hypotheses are jointly satisfiable, so the theorem is not vacuous.
 ;; Modeled source:
-;; --- src/chains.go:82519 (GetChainByID)
+;; --- src/chains.go::GetChainByID
 ;;   | func GetChainByID(chainID uint64) *Chain {
 ;;   | 	low, high := 0, len(AllChains)
 ;;   | 	for low < high {
@@ -25,7 +25,7 @@
 ;;   | 	}
 ;;   | 	return nil
 ;;   | }
-;; --- scripts/generate.ts:488 (emit:go:GetChainByID)
+;; --- scripts/generate.ts::emit:go:GetChainByID
 ;;   |   // Generate lookup function (O(log n) binary search on strictly sorted AllChains)
 ;;   |   go.push("// GetChainByID returns a chain by its chain ID");
 ;;   |   go.push("func GetChainByID(chainID uint64) *Chain {");

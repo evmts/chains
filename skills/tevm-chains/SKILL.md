@@ -14,7 +14,7 @@ Use it instead of memory. Chain IDs, RPC URLs and explorer URLs written from mem
 | Language   | Command                                                                               |
 | ---------- | ------------------------------------------------------------------------------------- |
 | TypeScript | `bun add github:evmts/chains`                                                         |
-| Zig 0.15   | `zig fetch --save=chains https://github.com/evmts/chains/archive/<commit-sha>.tar.gz` |
+| Zig 0.17.1 | `zig fetch --save=chains https://github.com/evmts/chains/archive/<commit-sha>.tar.gz` |
 | Go 1.23.4+ | `go get github.com/evmts/chains/src@main`                                             |
 
 Check the npm version before you use `bun add @tevm/chains`: run `npm view @tevm/chains version`. Version `0.0.1` has 163 chains and has no constant for Ethereum or Base, so the examples below do not give these results against it. The GitHub install gives the full registry.
@@ -34,7 +34,7 @@ console.log(base?.explorers?.[0]?.url); // https://basescan.org
 console.log(getChainById(0)); // undefined
 ```
 
-`getChainById` returns `undefined` for an unknown ID and for any value that is not a positive safe integer. `chainById[id]` is the same index without the guard. `allChains` is the whole registry in ascending chain ID order.
+`getChainById` returns `undefined` for an unknown ID and for any value that is not a positive safe integer. Direct indexing with `chainById[id]` also returns `Chain | undefined` and skips the input guard. `allChains` is the whole registry in ascending chain ID order.
 
 ## Find a chain by name
 
@@ -75,7 +75,7 @@ console.log(CHAIN_ID_ARB142161); // 42161
 console.log(getChainById(CHAIN_ID_ARB142161) === arb142161); // true
 ```
 
-A published constant is never removed or renamed. A chain that upstream renames keeps its old name as an alias.
+A published constant is never removed or renamed. A chain that upstream renames keeps its old names as aliases. If two names collide, the existing export keeps its spelling and the new symbol gets a suffix. Look up the exact identifier in the shipped declarations. Zig always exposes a typed explorer array, which can be empty.
 
 ## RPC URLs
 

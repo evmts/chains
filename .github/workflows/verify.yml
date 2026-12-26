@@ -47,6 +47,7 @@ jobs:
       - name: Build and kernel-check the proofs, the axiom audit, and the oracle
         working-directory: formal
         run: |
+          set -o pipefail
           lake build 2>&1 | tee "$RUNNER_TEMP/lake.log"
           grep -q 'ChainsFormal audit: .* 0 sorryAx dependencies' "$RUNNER_TEMP/lake.log"
 

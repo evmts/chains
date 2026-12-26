@@ -22,6 +22,7 @@
 // Timings are reported, never gated: thresholds are machine-specific. Only
 // correctness gates the exit code.
 
+import { missingIds } from "./misses";
 import compatibility from "../data/compatibility.json";
 import { type Chain, allChains, chainById, getChainById } from "../index";
 
@@ -98,14 +99,8 @@ function probeBound(size: number): number {
 const hitIds = allChains.map((chain) => chain.chainId);
 
 // 2. Guaranteed misses: high IDs, interior gaps, 0, negative and unsafe numbers
-const missIds = hitIds.map((id, index) => {
-  if (index === 0) return 0;
-  if (index === 1) return -1;
-  if (index === 2) return Number.MAX_SAFE_INTEGER + 1;
-  const candidate = id + 1;
-  if (chainById[candidate] === undefined) return candidate;
-  return Number.MAX_SAFE_INTEGER - index;
-});
+const missIds = missingIds(hitIds);
+missIds.splice(0, 3, 0, -1, Number.MAX_SAFE_INTEGER + 1);
 
 // 3. Backwards-compatibility alias IDs from data/compatibility.json
 const aliasIds = Object.keys(compatibility.shortNames).map((id) => Number(id));

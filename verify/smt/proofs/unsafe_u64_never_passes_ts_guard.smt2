@@ -8,18 +8,18 @@
 ;;   return null/nil because no registry ID exceeds 2^53 - 1.
 ;; Method  : assert hypotheses and NOT(claim). Expected `unsat`: no counterexample exists over the whole input space.
 ;; Modeled source:
-;; --- src/chains.ts:103046 (getChainById)
+;; --- src/chains.ts::getChainById
 ;;   | export function getChainById(chainId: number): Chain | undefined {
 ;;   |   if (!Number.isSafeInteger(chainId) || chainId <= 0) return undefined;
 ;;   |   return chainById[chainId];
 ;;   | }
-;; --- src/chains.js:99750 (getChainById)
+;; --- src/chains.js::getChainById
 ;;   | export function getChainById(chainId) {
 ;;   |     if (!Number.isSafeInteger(chainId) || chainId <= 0)
 ;;   |         return undefined;
 ;;   |     return chainById[chainId];
 ;;   | }
-;; --- scripts/chainlist.ts:45 (assertUint)
+;; --- scripts/chainlist.ts::assertUint
 ;;   | function assertUint(
 ;;   |   value: unknown,
 ;;   |   field: string,

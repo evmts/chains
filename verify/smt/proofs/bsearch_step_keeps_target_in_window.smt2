@@ -13,7 +13,7 @@
 ;;   So a registered chain ID is never discarded from the search window.
 ;; Method  : assert hypotheses and NOT(claim). Expected `unsat`: no counterexample exists over the whole input space.
 ;; Modeled source:
-;; --- src/chains.zig:92261 (getChainById)
+;; --- src/chains.zig::getChainById
 ;;   | pub fn getChainById(chain_id: u64) ?Chain {
 ;;   |     var low: usize = 0;
 ;;   |     var high: usize = all_chains.len;
@@ -29,7 +29,7 @@
 ;;   |     }
 ;;   |     return null;
 ;;   | }
-;; --- src/chains.go:82519 (GetChainByID)
+;; --- src/chains.go::GetChainByID
 ;;   | func GetChainByID(chainID uint64) *Chain {
 ;;   | 	low, high := 0, len(AllChains)
 ;;   | 	for low < high {
@@ -45,7 +45,7 @@
 ;;   | 	}
 ;;   | 	return nil
 ;;   | }
-;; --- scripts/generate.ts:165 (emit:zig:getChainById)
+;; --- scripts/generate.ts::emit:zig:getChainById
 ;;   |   // Generate lookup function
 ;;   |   zig.push("pub fn getChainById(chain_id: u64) ?Chain {");
 ;;   |   zig.push("    var low: usize = 0;");
@@ -63,7 +63,7 @@
 ;;   |   zig.push("    return null;");
 ;;   |   zig.push("}");
 ;;   | 
-;; --- scripts/generate.ts:488 (emit:go:GetChainByID)
+;; --- scripts/generate.ts::emit:go:GetChainByID
 ;;   |   // Generate lookup function (O(log n) binary search on strictly sorted AllChains)
 ;;   |   go.push("// GetChainByID returns a chain by its chain ID");
 ;;   |   go.push("func GetChainByID(chainID uint64) *Chain {");

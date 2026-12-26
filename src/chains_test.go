@@ -2,6 +2,7 @@ package chains_test
 
 import (
 	"encoding/json"
+	"fmt"
 	"math"
 	"os"
 	"reflect"
@@ -144,10 +145,10 @@ func FuzzGetChainByID(f *testing.F) {
 	})
 }
 
-// TestLookupParityGate is the zero-tolerance gate for the benchmarks: the binary
+// lookupParity is the zero-tolerance gate for the benchmarks: the binary
 // search, the map index and a linear scan must agree on every registered ID, on
 // both neighbors of every registered ID, and on the benchmark's miss IDs.
-func TestLookupParityGate(t *testing.T) {
+func lookupParity(index map[uint64]*chains.Chain) error {
 	linear := func(id uint64) *chains.Chain {
 		for i := range chains.AllChains {
 			if chains.AllChains[i].ChainID == id {
@@ -156,25 +157,47 @@ func TestLookupParityGate(t *testing.T) {
 		}
 		return nil
 	}
-	checked := 0
 	for i, chain := range chains.AllChains {
 		for _, id := range []uint64{chain.ChainID - 1, chain.ChainID, chain.ChainID + 1, math.MaxUint64 - uint64(i)} {
 			want := linear(id)
 			if got := chains.GetChainByID(id); got != want {
-				t.Fatalf("GetChainByID(%d) = %p, linear scan = %p", id, got, want)
+				return fmt.Errorf("GetChainByID(%d) = %p, linear scan = %p", id, got, want)
 			}
-			if got := chains.ChainByID[id]; got != want {
-				t.Fatalf("ChainByID[%d] = %p, linear scan = %p", id, got, want)
+			if got := index[id]; got != want {
+				return fmt.Errorf("ChainByID[%d] = %p, linear scan = %p", id, got, want)
 			}
-			checked++
 		}
 	}
-	t.Logf("parity gate: %d lookups x 3 paths, 0 divergences", checked)
+	return nil
+}
+
+func requireLookupParity(t testing.TB) {
+	t.Helper()
+	if err := lookupParity(chains.ChainByID); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("parity gate: %d lookups x 3 paths, 0 divergences", 4*len(chains.AllChains))
+}
+
+func TestLookupParityGate(t *testing.T) {
+	requireLookupParity(t)
+}
+
+func TestLookupParityRejectsInteriorDisagreement(t *testing.T) {
+	index := make(map[uint64]*chains.Chain, len(chains.ChainByID))
+	for id, chain := range chains.ChainByID {
+		index[id] = chain
+	}
+	delete(index, chains.AllChains[len(chains.AllChains)/2].ChainID)
+	if err := lookupParity(index); err == nil {
+		t.Fatal("benchmark gate accepted a missing interior entry")
+	}
 }
 
 var lookupResult *chains.Chain
 
 func BenchmarkLookup(b *testing.B) {
+	requireLookupParity(b)
 	b.Run("Hit", func(b *testing.B) {
 		b.ReportAllocs()
 		for i := 0; i < b.N; i++ {
@@ -196,7 +219,7 @@ func BenchmarkLookup(b *testing.B) {
 	b.Run("Miss", func(b *testing.B) {
 		b.ReportAllocs()
 		for i := 0; i < b.N; i++ {
-			lookupResult = chains.GetChainByID(math.MaxUint64 - uint64(i))
+			lookupResult = chains.GetChainByID(math.MaxUint64 - uint64(i%len(chains.AllChains)))
 		}
 		if lookupResult != nil {
 			b.Fatal("miss benchmark returned a chain")

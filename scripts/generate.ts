@@ -3,7 +3,8 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import compatibility from "../data/compatibility.json";
+import { withWriter } from "./publish";
+import { planSymbols, type History, type Symbols } from "./symbols";
 import {
   assertNoTemplateRpcs,
   type ChainData,
@@ -11,28 +12,6 @@ import {
 } from "./chainlist";
 
 const root = join(import.meta.dir, "..");
-const ethereumLists = parseSnapshot(
-  await Bun.file(join(root, "data/ethereum-lists.json")).json(),
-);
-const snapshot = parseSnapshot(
-  await Bun.file(join(root, "data/chainlist.json")).json(),
-);
-const legacy = parseSnapshot(compatibility);
-const byId = new Map(legacy.chains.map((chain) => [chain.chainId, chain]));
-for (const chain of ethereumLists.chains) byId.set(chain.chainId, chain);
-for (const chain of snapshot.chains) byId.set(chain.chainId, chain);
-const chains = Array.from(byId.values()).sort(
-  (left, right) => left.chainId - right.chainId,
-);
-assertNoTemplateRpcs(chains);
-const aliases = Object.entries(compatibility.shortNames).flatMap(
-  ([id, oldName]) => {
-    const chain = byId.get(Number(id));
-    if (!chain)
-      throw new Error(`Missing chain ${id} for compatibility alias ${oldName}`);
-    return chain.shortName === oldName ? [] : [{ chain, oldName }];
-  },
-);
 
 function httpRpcs(chain: ChainData): string[] {
   return chain.rpc.filter(
@@ -40,7 +19,7 @@ function httpRpcs(chain: ChainData): string[] {
   );
 }
 
-function generateZigCode(chains: ChainData[]): string {
+function generateZigCode(chains: ChainData[], symbols: Symbols): string {
   const zig: string[] = [];
 
   zig.push(
@@ -80,38 +59,27 @@ function generateZigCode(chains: ChainData[]): string {
   // Generate chain ID constants
   zig.push("// Chain IDs");
   for (const chain of chains) {
-    const constName = sanitizeForZig(
-      chain.shortName || chain.name,
-      chain.chainId,
-    );
-    zig.push(
-      `pub const CHAIN_ID_${constName.toUpperCase()}: u64 = ${chain.chainId};`,
-    );
+    zig.push(`pub const ${symbols.get(chain).id}: u64 = ${chain.chainId};`);
   }
   zig.push("");
 
   // Generate individual chain constants
   for (const chain of chains) {
-    const constName = sanitizeForZig(
-      chain.shortName || chain.name,
-      chain.chainId,
-    );
+    const { record: constName } = symbols.get(chain);
     zig.push(`pub const ${constName}_rpcs = [_][]const u8{`);
     for (const rpc of httpRpcs(chain)) zig.push(`    "${escapeString(rpc)}",`);
     zig.push("};");
     zig.push("");
 
-    if (chain.explorers && chain.explorers.length > 0) {
-      zig.push(`pub const ${constName}_explorers = [_]Explorer{`);
-      for (const explorer of chain.explorers) {
-        zig.push("    .{");
-        zig.push(`        .name = "${escapeString(explorer.name)}",`);
-        zig.push(`        .url = "${escapeString(explorer.url)}",`);
-        zig.push("    },");
-      }
-      zig.push("};");
-      zig.push("");
+    zig.push(`pub const ${constName}_explorers = [_]Explorer{`);
+    for (const explorer of chain.explorers ?? []) {
+      zig.push("    .{");
+      zig.push(`        .name = "${escapeString(explorer.name)}",`);
+      zig.push(`        .url = "${escapeString(explorer.url)}",`);
+      zig.push("    },");
     }
+    zig.push("};");
+    zig.push("");
 
     zig.push(`pub const ${constName} = Chain{`);
     zig.push(`    .name = "${escapeString(chain.name)}",`);
@@ -130,33 +98,24 @@ function generateZigCode(chains: ChainData[]): string {
     zig.push(
       `    .info_url = ${chain.infoURL ? `"${escapeString(chain.infoURL)}"` : "null"},`,
     );
-    zig.push(
-      `    .explorers = ${chain.explorers && chain.explorers.length > 0 ? `&${constName}_explorers` : "&.{}"},`,
-    );
+    zig.push(`    .explorers = &${constName}_explorers,`);
     zig.push("};");
     zig.push("");
   }
 
-  for (const { chain, oldName } of aliases) {
-    const oldSymbol = sanitizeForZig(oldName, chain.chainId);
-    const newSymbol = sanitizeForZig(chain.shortName, chain.chainId);
-    zig.push(
-      `pub const CHAIN_ID_${oldSymbol.toUpperCase()} = CHAIN_ID_${newSymbol.toUpperCase()};`,
-    );
-    zig.push(`pub const ${oldSymbol} = ${newSymbol};`);
-    zig.push(`pub const ${oldSymbol}_rpcs = ${newSymbol}_rpcs;`);
-    if (chain.explorers?.length)
-      zig.push(`pub const ${oldSymbol}_explorers = ${newSymbol}_explorers;`);
-    zig.push("");
+  for (const { id, record, target } of symbols.aliases) {
+    if (id) zig.push(`pub const ${id} = ${target.id};`);
+    if (record) {
+      for (const suffix of ["", "_rpcs", "_explorers"])
+        zig.push(`pub const ${record}${suffix} = ${target.record}${suffix};`);
+    }
+    if (id || record) zig.push("");
   }
 
   // Generate chains array
   zig.push("pub const all_chains = [_]Chain{");
   for (const chain of chains) {
-    const constName = sanitizeForZig(
-      chain.shortName || chain.name,
-      chain.chainId,
-    );
+    const { record: constName } = symbols.get(chain);
     zig.push(`    ${constName},`);
   }
   zig.push("};");
@@ -182,7 +141,7 @@ function generateZigCode(chains: ChainData[]): string {
   return zig.join("\n");
 }
 
-function generateTypeScriptCode(chains: ChainData[]): string {
+function generateTypeScriptCode(chains: ChainData[], symbols: Symbols): string {
   const ts: string[] = [];
 
   ts.push(
@@ -225,44 +184,29 @@ function generateTypeScriptCode(chains: ChainData[]): string {
   // Generate chain ID constants
   ts.push("// Chain IDs");
   for (const chain of chains) {
-    const constName = sanitizeForTypeScript(
-      chain.shortName || chain.name,
-      chain.chainId,
-    );
-    const constantName = screamingSnakeCase(constName);
-    ts.push(`export const CHAIN_ID_${constantName} = ${chain.chainId};`);
+    ts.push(`export const ${symbols.get(chain).id} = ${chain.chainId};`);
   }
   ts.push("");
 
   // Generate chain objects
   for (const chain of chains) {
-    const constName = sanitizeForTypeScript(
-      chain.shortName || chain.name,
-      chain.chainId,
-    );
+    const { record: constName } = symbols.get(chain);
     ts.push(
       `export const ${constName}: Chain = ${JSON.stringify(chain, null, 2)};`,
     );
     ts.push("");
   }
 
-  for (const { chain, oldName } of aliases) {
-    const oldSymbol = sanitizeForTypeScript(oldName, chain.chainId);
-    const newSymbol = sanitizeForTypeScript(chain.shortName, chain.chainId);
-    ts.push(
-      `export const CHAIN_ID_${screamingSnakeCase(oldSymbol)} = CHAIN_ID_${screamingSnakeCase(newSymbol)};`,
-    );
-    ts.push(`export const ${oldSymbol} = ${newSymbol};`);
+  for (const { id, record, target } of symbols.aliases) {
+    if (id) ts.push(`export const ${id} = ${target.id};`);
+    if (record) ts.push(`export const ${record} = ${target.record};`);
   }
   ts.push("");
 
   // Generate chains array
   ts.push("export const allChains: Chain[] = [");
   for (const chain of chains) {
-    const constName = sanitizeForTypeScript(
-      chain.shortName || chain.name,
-      chain.chainId,
-    );
+    const { record: constName } = symbols.get(chain);
     ts.push(`  ${constName},`);
   }
   ts.push("];");
@@ -270,7 +214,7 @@ function generateTypeScriptCode(chains: ChainData[]): string {
 
   // Generate chain ID to chain map
   ts.push(
-    "export const chainById: Record<number, Chain> = Object.fromEntries(",
+    "export const chainById: Record<number, Chain | undefined> = Object.fromEntries(",
   );
   ts.push("  allChains.map((chain) => [chain.chainId, chain])");
   ts.push(");");
@@ -287,69 +231,7 @@ function generateTypeScriptCode(chains: ChainData[]): string {
   return ts.join("\n");
 }
 
-function sanitizeForZig(name: string, chainId?: number): string {
-  let sanitized = name
-    .replace(/[^a-zA-Z0-9_]/g, "_")
-    .replace(/^(\d)/, "_$1")
-    .replace(/_+/g, "_");
-
-  // Append chain ID to ensure uniqueness
-  if (chainId !== undefined) {
-    sanitized = `${sanitized}_${chainId}`;
-  }
-
-  return sanitized;
-}
-
-function sanitizeForTypeScript(name: string, chainId?: number): string {
-  // Convert to camelCase
-  let sanitized = name
-    .replace(/[^a-zA-Z0-9]+(.)/g, (_, char) => char.toUpperCase())
-    .replace(/[^a-zA-Z0-9]/g, "")
-    .replace(/^(\d)/, "_$1");
-
-  // Ensure first character is lowercase (camelCase convention)
-  if (sanitized.length > 0 && sanitized[0] !== "_") {
-    sanitized = sanitized.charAt(0).toLowerCase() + sanitized.slice(1);
-  }
-
-  // Append chain ID to ensure uniqueness
-  if (chainId !== undefined) {
-    sanitized = `${sanitized}${chainId}`;
-  }
-
-  return sanitized;
-}
-
-function sanitizeForGo(name: string, chainId?: number): string {
-  // Convert to PascalCase for exported identifiers
-  let sanitized = name
-    .replace(/[^a-zA-Z0-9]+(.)/g, (_, char) => char.toUpperCase())
-    .replace(/[^a-zA-Z0-9]/g, "")
-    .replace(/^(\d)/, "_$1");
-
-  // Ensure first character is uppercase (PascalCase convention)
-  if (sanitized.length > 0 && sanitized[0] !== "_") {
-    sanitized = sanitized.charAt(0).toUpperCase() + sanitized.slice(1);
-  }
-
-  // Append chain ID to ensure uniqueness
-  if (chainId !== undefined) {
-    sanitized = `${sanitized}${chainId}`;
-  }
-
-  return sanitized;
-}
-
-// Preserve existing ChainID names. Record variables must start with an
-// uppercase letter to be visible to Go consumers.
-function goRecordName(identifier: string): string {
-  return /^[A-Z]/.test(identifier)
-    ? identifier
-    : "Chain" + identifier.replace(/^_/, "");
-}
-
-function generateGoCode(chains: ChainData[]): string {
+function generateGoCode(chains: ChainData[], symbols: Symbols): string {
   const go: string[] = [];
 
   go.push(
@@ -392,12 +274,7 @@ function generateGoCode(chains: ChainData[]): string {
   go.push("// Chain IDs");
   go.push("const (");
   for (const chain of chains) {
-    const constName = sanitizeForGo(
-      chain.shortName || chain.name,
-      chain.chainId,
-    );
-    const constantName = screamingSnakeCase(constName);
-    go.push(`\tChainID${constantName} uint64 = ${chain.chainId}`);
+    go.push(`\t${symbols.get(chain).id} uint64 = ${chain.chainId}`);
   }
   go.push(")");
   go.push("");
@@ -405,11 +282,8 @@ function generateGoCode(chains: ChainData[]): string {
   // Generate chain variables
   go.push("// Chain constants");
   for (const chain of chains) {
-    const constName = sanitizeForGo(
-      chain.shortName || chain.name,
-      chain.chainId,
-    );
-    go.push(`var ${goRecordName(constName)} = Chain{`);
+    const { record: constName } = symbols.get(chain);
+    go.push(`var ${constName} = Chain{`);
     go.push(`\tName:      "${escapeString(chain.name)}",`);
     go.push(`\tChain:     "${escapeString(chain.chain)}",`);
     go.push(`\tChainID:   ${chain.chainId},`);
@@ -462,13 +336,9 @@ function generateGoCode(chains: ChainData[]): string {
     go.push("");
   }
 
-  for (const { chain, oldName } of aliases) {
-    const oldSymbol = sanitizeForGo(oldName, chain.chainId);
-    const newSymbol = sanitizeForGo(chain.shortName, chain.chainId);
-    go.push(
-      `const ChainID${screamingSnakeCase(oldSymbol)} = ChainID${screamingSnakeCase(newSymbol)}`,
-    );
-    go.push(`var ${goRecordName(oldSymbol)} = ${goRecordName(newSymbol)}`);
+  for (const { id, record, target } of symbols.aliases) {
+    if (id) go.push(`const ${id} = ${target.id}`);
+    if (record) go.push(`var ${record} = ${target.record}`);
   }
   go.push("");
 
@@ -476,11 +346,8 @@ function generateGoCode(chains: ChainData[]): string {
   go.push("// AllChains contains all chain configurations");
   go.push("var AllChains = []Chain{");
   for (const chain of chains) {
-    const constName = sanitizeForGo(
-      chain.shortName || chain.name,
-      chain.chainId,
-    );
-    go.push(`\t${goRecordName(constName)},`);
+    const { record: constName } = symbols.get(chain);
+    go.push(`\t${constName},`);
   }
   go.push("}");
   go.push("");
@@ -517,13 +384,6 @@ function generateGoCode(chains: ChainData[]): string {
   return go.join("\n");
 }
 
-function screamingSnakeCase(name: string): string {
-  return name
-    .replace(/([A-Z])/g, "_$1")
-    .replace(/^_/, "")
-    .toUpperCase();
-}
-
 function escapeString(value: string): string {
   return value.replace(/["\\\u0000-\u001f\u007f]/g, (character) => {
     if (character === '"' || character === "\\") return `\\${character}`;
@@ -550,47 +410,81 @@ if (args.length > 1 || (args.length === 1 && args[0] !== "--check")) {
   throw new Error("Usage: bun run generate [--check]");
 }
 const check = args[0] === "--check";
-const scratch = await mkdtemp(join(tmpdir(), "chains-generate-"));
-try {
-  const typescript = generateTypeScriptCode(chains);
-  await Bun.write(join(scratch, "chains.ts"), typescript);
-  await Bun.write(
-    join(scratch, "tsconfig.json"),
-    JSON.stringify({
-      extends: join(root, "tsconfig.build.json"),
-      compilerOptions: { rootDir: ".", outDir: "out" },
-      include: ["chains.ts"],
-    }),
+
+async function generate(publish?: (files: Record<string, string>) => void) {
+  const compatibility: History = await Bun.file(
+    join(root, "data/compatibility.json"),
+  ).json();
+  const ethereumLists = parseSnapshot(
+    await Bun.file(join(root, "data/ethereum-lists.json")).json(),
   );
-  run([
-    process.execPath,
-    join(root, "node_modules/typescript/bin/tsc"),
-    "-p",
-    join(scratch, "tsconfig.json"),
-  ]);
-  const outputs = {
-    "chains.ts": typescript,
-    "chains.js": await Bun.file(join(scratch, "out/chains.js")).text(),
-    "chains.d.ts": await Bun.file(join(scratch, "out/chains.d.ts")).text(),
-    "chains.zig": run(["zig", "fmt", "--stdin"], generateZigCode(chains)),
-    "chains.go": run(["gofmt"], generateGoCode(chains)),
-  };
-  const stale: string[] = [];
-  for (const [name, output] of Object.entries(outputs)) {
-    const path = join(root, "src", name);
-    if (check) {
-      const file = Bun.file(path);
-      if (!(await file.exists()) || (await file.text()) !== output)
-        stale.push(`src/${name}`);
-    } else {
-      await Bun.write(path, output);
-    }
+  const snapshot = parseSnapshot(
+    await Bun.file(join(root, "data/chainlist.json")).json(),
+  );
+  const legacy = parseSnapshot(compatibility);
+  for (const layer of [legacy, ethereumLists, snapshot])
+    assertNoTemplateRpcs(layer.chains);
+  const byId = new Map(legacy.chains.map((chain) => [chain.chainId, chain]));
+  for (const chain of ethereumLists.chains) byId.set(chain.chainId, chain);
+  for (const chain of snapshot.chains) byId.set(chain.chainId, chain);
+  const chains = Array.from(byId.values()).sort(
+    (left, right) => left.chainId - right.chainId,
+  );
+  const { symbols, owners } = planSymbols(root, byId, compatibility);
+  let outputs: Record<string, string>;
+  const scratch = await mkdtemp(join(tmpdir(), "chains-generate-"));
+  try {
+    const typescript = generateTypeScriptCode(chains, symbols("ts"));
+    await Bun.write(join(scratch, "chains.ts"), typescript);
+    await Bun.write(
+      join(scratch, "tsconfig.json"),
+      JSON.stringify({
+        extends: join(root, "tsconfig.build.json"),
+        compilerOptions: { rootDir: ".", outDir: "out" },
+        include: ["chains.ts"],
+      }),
+    );
+    run([
+      process.execPath,
+      join(root, "node_modules/typescript/bin/tsc"),
+      "-p",
+      join(scratch, "tsconfig.json"),
+    ]);
+    outputs = {
+      "src/chains.ts": typescript,
+      "src/chains.js": await Bun.file(join(scratch, "out/chains.js")).text(),
+      "src/chains.d.ts": await Bun.file(
+        join(scratch, "out/chains.d.ts"),
+      ).text(),
+      "src/chains.zig": run(
+        ["zig", "fmt", "--stdin"],
+        generateZigCode(chains, symbols("zig")),
+      ),
+      "src/chains.go": run(["gofmt"], generateGoCode(chains, symbols("go"))),
+    };
+  } finally {
+    await rm(scratch, { recursive: true, force: true });
   }
-  if (stale.length)
-    throw new Error(`Run bun run generate to refresh: ${stale.join(", ")}`);
+  if (owners) {
+    outputs["data/compatibility.json"] =
+      `${JSON.stringify({ ...compatibility, symbolOwners: owners }, null, 2)}\n`;
+  }
+  if (publish) {
+    publish(outputs);
+  } else {
+    const stale: string[] = [];
+    for (const [name, output] of Object.entries(outputs)) {
+      const file = Bun.file(join(root, name));
+      if (!(await file.exists()) || (await file.text()) !== output)
+        stale.push(name);
+    }
+    if (stale.length)
+      throw new Error(`Run bun run generate to refresh: ${stale.join(", ")}`);
+  }
   console.log(
     `${check ? "Verified" : "Generated"} ${chains.length} chain constants from ethereum-lists@${ethereumLists.revision.slice(0, 12)} + chainlist@${snapshot.revision.slice(0, 12)}`,
   );
-} finally {
-  await rm(scratch, { recursive: true, force: true });
 }
+
+if (check) await generate();
+else await withWriter(root, generate);

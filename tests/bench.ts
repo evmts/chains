@@ -1,7 +1,8 @@
+import { missingIds } from "../bench/misses";
 import { allChains, getChainById } from "../index";
 
 const hitIds = allChains.map((chain) => chain.chainId);
-const missIds = hitIds.map((_, index) => Number.MAX_SAFE_INTEGER - index);
+const missIds = missingIds(hitIds);
 
 for (const [label, ids, expected] of [
   ["hit", hitIds, hitIds.length],

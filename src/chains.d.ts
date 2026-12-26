@@ -6565,5 +6565,5 @@ export declare const cross612055: Chain;
 export declare const CHAIN_ID_SOPHON_TESTNET531050204 = 531050204;
 export declare const sophonTestnet531050204: Chain;
 export declare const allChains: Chain[];
-export declare const chainById: Record<number, Chain>;
+export declare const chainById: Record<number, Chain | undefined>;
 export declare function getChainById(chainId: number): Chain | undefined;

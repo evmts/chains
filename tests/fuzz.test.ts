@@ -1,3 +1,4 @@
+import { planSymbols } from "../scripts/symbols";
 import { expect, setDefaultTimeout, test } from "bun:test";
 import { allChains, chainById, getChainById } from "../index";
 import {
@@ -148,6 +149,12 @@ test("fuzz: randomized slugs and shortNames through validateChain & normalizeReg
     expect(normalized.shortName).toBe(shortName);
     expect(normalized.chain).toBe(chainLabel ?? shortName);
     expect(validateChain(normalized)).toBe(normalized);
+    const { symbols } = planSymbols(".", new Map([[chainId, normalized]]), {
+      shortNames: {},
+    });
+    expect(symbols("ts").get(normalized).record).toMatch(/^[a-z_]\w+$/);
+    expect(symbols("go").get(normalized).record).toMatch(/^[A-Z]\w+$/);
+    expect(symbols("zig").get(normalized).record).toMatch(/^[A-Za-z_]\w+$/);
 
     // Mismatched filename must always be rejected
     expect(() =>

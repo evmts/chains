@@ -8,7 +8,7 @@
 ;;   the Zig `decimals: u8` and Go `Decimals uint8` fields without truncation.
 ;; Method  : assert the hypotheses ONLY. Expected `sat`: the hypotheses are jointly satisfiable, so the theorem is not vacuous.
 ;; Modeled source:
-;; --- scripts/chainlist.ts:45 (assertUint)
+;; --- scripts/chainlist.ts::assertUint
 ;;   | function assertUint(
 ;;   |   value: unknown,
 ;;   |   field: string,
@@ -23,7 +23,7 @@
 ;;   |     throw new Error(`Expected an unsigned integer for ${field}`);
 ;;   |   }
 ;;   | }
-;; --- scripts/chainlist.ts:60 (validateChain)
+;; --- scripts/chainlist.ts::validateChain
 ;;   | export function validateChain(value: unknown): ChainData {
 ;;   |   const chain = record(value);
 ;;   |   assertString(chain.name, "name");

@@ -4,14 +4,14 @@
 
 ## Data Sources and Merge Precedence
 
-All generated sources derive strictly from three checked-in JSON snapshots in `data/`, making builds, tests, and verification completely offline and reproducible:
+The three checked-in JSON snapshots in `data/` supply the records and naming decisions for offline regeneration.
 
 1. **`data/compatibility.json`** _(lowest precedence, preserved forever)_
    - Retains chains removed upstream since initial publication so downstream imports never break.
    - Maps deprecated `shortName` slugs (`shortNames` table) to canonical chain IDs so renamed constants remain exported as backwards-compatible aliases.
 2. **`data/ethereum-lists.json`** _(base canonical registry)_
    - Pinned snapshot of [`ethereum-lists/chains`](https://github.com/ethereum-lists/chains) validated via `normalizeEthereumListsEntry`.
-   - Strips all RPC URLs containing `${` API-key placeholders before writing the snapshot.
+   - Strips RPC URLs containing a raw `{` before writing the snapshot.
 3. **`data/chainlist.json`** _(highest precedence overlay)_
    - Pinned snapshot of [`DefiLlama/chainlist`](https://github.com/DefiLlama/chainlist) `constants/additionalChainRegistry` parsed via a TypeScript AST literal evaluator (`readRegistryEntry`) without `eval` or dynamic code execution.
    - Overlays `ethereum-lists/chains` on shared chain IDs (e.g. HyperEVM `999`, Monad `143`, MegaETH `4326`).
@@ -36,7 +36,8 @@ data/chainlist.json ──────┘              │
 Public identifiers are never deleted or renamed across releases:
 
 - Each chain generates a primary constant derived from `(shortName || name, chainId)` (e.g., `CHAIN_ID_ETH1` / `eth1` in TS, `CHAIN_ID_ETH_1` / `eth_1` in Zig, `ChainIDETH1` / `Eth1` in Go).
-- Every entry in `data/compatibility.json`'s `shortNames` map where `oldName !== chain.shortName` emits an alias constant pointing directly to the canonical constant (e.g., `zeroInterop33002 = zeroEvm33002`, `cross612055 = one612055`) across all three languages.
+- `shortNames` accepts a single historical slug or an array per ID. For a chain previously named by its display name, preserve that display name as the slug. Aliases point to the canonical declaration. Each language emits each distinct record and ID name once. Zig also keeps RPC and explorer arrays for every record, including empty arrays.
+- A slug that sanitizes to nothing uses `chain` in TypeScript and `Chain` in Go. When two declarations claim a name for the first time, the generator reads the last generated declarations to identify its owner. If neither has been published, the lower chain ID wins. Other declarations gain a suffix containing their kind and ID. The generator saves `symbolOwners` in the compatibility snapshot so subsequent runs reproduce the same names from the snapshots alone.
 - `scripts/generate.ts` fails fast if any compatibility alias references a missing chain ID.
 
 ## Lookup Complexity and Language Parity
@@ -53,10 +54,10 @@ All three targets store chains in strictly ascending `chainId` order (`allChains
 
 1. **Snapshot ingestion** (`scripts/update-ethereum-lists.ts`, `scripts/update-chainlist.ts`, `scripts/chainlist.ts`):
    - `readRegistryEntry` parses DefiLlama `.js` modules via the TypeScript compiler AST and accepts only pure data literals (rejecting executable expressions, extra statements, and `__proto__` keys).
-   - `normalizeEthereumListsEntry` defaults missing `chain` to `shortName`, unwraps structured `{ url }` RPC objects, strips any RPC containing `${`, validates schema fields, and checks filename-to-`chainId` consistency.
+   - `normalizeEthereumListsEntry` defaults missing `chain` to `shortName`, unwraps structured `{ url }` RPC objects, strips any RPC containing a raw `{`, validates schema fields, and checks filename-to-`chainId` consistency.
    - `parseSnapshot` enforces a 40-char hex commit revision, positive safe-integer `chainId`, and strictly increasing ordering.
 2. **Multi-language codegen** (`scripts/generate.ts`):
-   - Merges the three snapshots, sorts strictly by `chainId`, and emits TypeScript, compiled JS + `.d.ts` (via `tsc`), Zig (formatted with `zig fmt --stdin`), and Go (formatted with `gofmt`).
+   - Checks every layer for template RPCs before merging, sorts strictly by `chainId`, and emits TypeScript, compiled JS + `.d.ts` (via `tsc`), Zig (formatted with `zig fmt --stdin`), and Go (formatted with `gofmt`).
    - `bun run check:generated` runs the entire pipeline into a temporary directory and asserts byte-for-byte identity with checked-in `src/chains.*`.
 
 ## Verification Architecture

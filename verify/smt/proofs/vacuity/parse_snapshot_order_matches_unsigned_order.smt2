@@ -8,7 +8,7 @@
 ;;   increasing in the integer order the Zig and Go binary searches rely on.
 ;; Method  : assert the hypotheses ONLY. Expected `sat`: the hypotheses are jointly satisfiable, so the theorem is not vacuous.
 ;; Modeled source:
-;; --- scripts/chainlist.ts:93 (parseSnapshot)
+;; --- scripts/chainlist.ts::parseSnapshot
 ;;   | export function parseSnapshot(value: unknown): ChainlistSnapshot {
 ;;   |   const snapshot = record(value);
 ;;   |   assertString(snapshot.revision, "revision");

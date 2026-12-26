@@ -47,6 +47,8 @@ import sys
 import tempfile
 import unittest
 
+from audit_summary import metrics, summary_errors
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 REGISTRY_START = "<!-- SAFETY_AUDIT_REGISTRY_START -->"
@@ -63,6 +65,10 @@ SCAN_FILES: dict[str, dict[str, str]] = {
     "index.ts": {"lang": "ts"},
     "scripts/chainlist.ts": {"lang": "ts"},
     "scripts/generate.ts": {"lang": "ts"},
+    "scripts/publish.ts": {"lang": "ts"},
+    "scripts/release-plan.ts": {"lang": "ts"},
+    "scripts/symbols.ts": {"lang": "ts"},
+    "scripts/audit_summary.py": {"lang": "py"},
     "scripts/update-chainlist.ts": {"lang": "ts"},
     "scripts/update-ethereum-lists.ts": {"lang": "ts"},
     "src/chains.ts": {"lang": "ts", "region": r"^export const allChains\b"},
@@ -94,10 +100,10 @@ COLLECTIONS = r"(?:chainById|allChains|all_chains|AllChains|ChainByID)"
 PATTERNS: dict[str, list[tuple[str, str]]] = {
     "ts": [
         ("net", r"\bfetch\("),
-        ("fs-write", r"\bBun\.write\("),
-        ("fs-read", r"\bBun\.file\(|\breaddir\("),
+        ("fs-write", r"\b(?:Bun\.write|writeFileSync|linkSync|renameSync|mkdirSync|new Database)\(|(?<![.\w])replace\("),
+        ("fs-read", r"\b(?:Bun\.file|readdir|readFileSync|existsSync)\("),
         ("fs-temp", r"\bmkdtemp\("),
-        ("fs-delete", r"(?<![.\w])rm\("),
+        ("fs-delete", r"(?<![.\w])(?:rm|rmSync|unlinkSync)\("),
         ("exec", r"\bBun\.spawn(?:Sync)?\("),
         ("parse", r"\bJSON\.parse\(|\.json\(\)|\bts\.transpileModule\(|\bts\.createSourceFile\("),
         ("argv", r"\b(?:Bun|process)\.argv\b"),
@@ -473,11 +479,17 @@ def check(repo: pathlib.Path, safety_md: pathlib.Path) -> tuple[list[str], dict[
     stats["files"] = len(SCAN_FILES)
     stats["files_with_operations"] = len({rel for rel, _ in inventory})
     stats["scopes"] = len(inventory)
-    stats["operations"] = sum(sum(ops.values()) for ops in inventory.values())
+    counts: collections.Counter[str] = collections.Counter()
+    for ops in inventory.values():
+        counts.update(ops)
+    stats["operations"] = sum(counts.values())
+    for op, count in counts.items():
+        stats["op_" + op] = count
 
     if not safety_md.is_file():
         return [f"{safety_md.name} is missing"], stats
-    section = extract_section(safety_md.read_text(encoding="utf-8"), REGISTRY_START, REGISTRY_END)
+    text = safety_md.read_text(encoding="utf-8")
+    section = extract_section(text, REGISTRY_START, REGISTRY_END)
     if section is None:
         return [f"{safety_md.name}: registry markers {REGISTRY_START} / {REGISTRY_END} not found"], stats
 
@@ -503,6 +515,8 @@ def check(repo: pathlib.Path, safety_md: pathlib.Path) -> tuple[list[str], dict[
             errors.append(f"{label}: unknown proof tier(s) {unknown}")
         if not set(tags) & set(TIERS):
             errors.append(f"{label}: no proof tier tag; cite at least one of {list(TIERS)}")
+        if set(tags) & {"TEST", "FV", "FUZZ"}:
+            stats["evidenced"] += 1
         for tier in TIERS:
             if tier in tags:
                 stats[f"tier_{tier}"] += 1
@@ -512,9 +526,12 @@ def check(repo: pathlib.Path, safety_md: pathlib.Path) -> tuple[list[str], dict[
         problem = argument_problem(argument)
         if problem:
             errors.append(f"{label}: {problem}")
+        else:
+            stats["arguments"] += 1
     for key in sorted(set(inventory) - seen):
         errors.append(f"{key[0]} :: {key[1]}: unaudited scope with operations `{format_signature(inventory[key])}`; add a registry row")
     stats["rows"] = len(seen)
+    errors.extend(summary_errors(text, stats, counts))
     return errors, stats
 
 
@@ -628,7 +645,11 @@ class SelfTest(unittest.TestCase):
         (tmp / "tests").mkdir()
         (tmp / "tests/unit.test.ts").write_text("", encoding="utf-8")
         safety = tmp / "SAFETY.md"
-        safety.write_text(f"{REGISTRY_START}\n| File | Scope | Operations | Evidence | Argument |\n| --- | --- | --- | --- | --- |\n{registry_rows}\n{REGISTRY_END}\n", encoding="utf-8")
+        summary = metrics(dict(files=len(SCAN_FILES), files_with_operations=4, scopes=4, operations=4,
+                               tier_TEST=1, evidenced=1, arguments=4))
+        header = "## Summary\n" + "".join(f"| {label} | {value} |\n" for label, value in summary.items())
+        header += "## Operation totals\n| `net` | 1 |\n| `export-mutable` | 3 |\n## Registry\n"
+        safety.write_text(f"{header}{REGISTRY_START}\n| File | Scope | Operations | Evidence | Argument |\n| --- | --- | --- | --- | --- |\n{registry_rows}\n{REGISTRY_END}\n", encoding="utf-8")
         return safety
 
     ROWS = (
@@ -648,6 +669,15 @@ class SelfTest(unittest.TestCase):
 
     def test_clean_registry_passes(self) -> None:
         self.assertEqual(self._check(self.ROWS), [])
+
+    def test_incorrect_summary_fails(self) -> None:
+        def mutate(tmp: pathlib.Path) -> None:
+            path = tmp / "SAFETY.md"
+            text = path.read_text(encoding="utf-8").replace("Tracked operations | 4", "Tracked operations | 6")
+            path.write_text(text.replace("`net` | 1", "`net` | 2"), encoding="utf-8")
+        errors = self._check(self.ROWS, mutate)
+        self.assertTrue(any("Summary: Tracked operations" in e for e in errors), errors)
+        self.assertTrue(any("Operation totals: `net`" in e for e in errors), errors)
 
     def test_new_operation_is_drift(self) -> None:
         def mutate(tmp: pathlib.Path) -> None:
@@ -720,6 +750,8 @@ def main() -> int:
         print(f"safety audit: {stats.get('files', 0)} production files scanned ({stats.get('files_with_operations', 0)} with audited operations), "
               f"{stats.get('scopes', 0)} scopes, {stats.get('operations', 0)} operations, {rows} registry rows")
         print("proof tiers: " + ", ".join(f"[{tier}] {stats.get('tier_' + tier, 0)}/{rows}" for tier in TIERS))
+        if args.stats:
+            print("operations: " + format_signature({k[3:]: v for k, v in stats.items() if k.startswith("op_")}))
     if errors:
         for error in errors:
             print(f"FAIL: {error}")

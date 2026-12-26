@@ -103039,7 +103039,7 @@ export const allChains: Chain[] = [
   dffc2716446429837001,
 ];
 
-export const chainById: Record<number, Chain> = Object.fromEntries(
+export const chainById: Record<number, Chain | undefined> = Object.fromEntries(
   allChains.map((chain) => [chain.chainId, chain])
 );
 

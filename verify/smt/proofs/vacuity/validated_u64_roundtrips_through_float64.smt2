@@ -9,7 +9,7 @@
 ;;   as JavaScript numbers, object keys, and Zig/Go `u64` literals.
 ;; Method  : assert the hypotheses ONLY. Expected `sat`: the hypotheses are jointly satisfiable, so the theorem is not vacuous.
 ;; Modeled source:
-;; --- scripts/chainlist.ts:45 (assertUint)
+;; --- scripts/chainlist.ts::assertUint
 ;;   | function assertUint(
 ;;   |   value: unknown,
 ;;   |   field: string,
@@ -24,7 +24,7 @@
 ;;   |     throw new Error(`Expected an unsigned integer for ${field}`);
 ;;   |   }
 ;;   | }
-;; --- scripts/chainlist.ts:60 (validateChain)
+;; --- scripts/chainlist.ts::validateChain
 ;;   | export function validateChain(value: unknown): ChainData {
 ;;   |   const chain = record(value);
 ;;   |   assertString(chain.name, "name");
@@ -57,7 +57,7 @@
 ;;   |   }
 ;;   |   return chain as ChainData;
 ;;   | }
-;; --- src/chains.ts:103046 (getChainById)
+;; --- src/chains.ts::getChainById
 ;;   | export function getChainById(chainId: number): Chain | undefined {
 ;;   |   if (!Number.isSafeInteger(chainId) || chainId <= 0) return undefined;
 ;;   |   return chainById[chainId];

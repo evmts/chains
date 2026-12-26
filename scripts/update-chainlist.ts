@@ -1,3 +1,4 @@
+import { withWriter } from "./publish";
 import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -23,6 +24,8 @@ const response = await fetch(
 if (!response.ok)
   throw new Error(`Chainlist download failed: HTTP ${response.status}`);
 
+let outputs: Record<string, string>;
+let count: number;
 const scratch = await mkdtemp(join(tmpdir(), "chains-source-"));
 try {
   const extract = Bun.spawnSync(
@@ -54,12 +57,15 @@ try {
   chains.sort((left, right) => left.chainId - right.chainId);
   const snapshot = parseSnapshot({ revision, chains });
   const license = await Bun.file(join(scratch, "LICENCE.md")).text();
-  await Bun.write(join(import.meta.dir, "../LICENSE.chainlist"), license);
-  await Bun.write(
-    join(import.meta.dir, "../data/chainlist.json"),
-    `${JSON.stringify(snapshot, null, 2)}\n`,
-  );
-  console.log(`Recorded ${chains.length} registry entries from ${revision}`);
+  count = chains.length;
+  outputs = {
+    "LICENSE.chainlist": license,
+    "data/chainlist.json": `${JSON.stringify(snapshot, null, 2)}\n`,
+  };
 } finally {
   await rm(scratch, { recursive: true, force: true });
 }
+await withWriter(join(import.meta.dir, ".."), async (publish) => {
+  publish(outputs);
+});
+console.log(`Recorded ${count} registry entries from ${revision}`);

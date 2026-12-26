@@ -10,18 +10,18 @@
 ;;   `u64` chain ID in the validated range, the same key Zig and Go compare.
 ;; Method  : assert hypotheses and NOT(claim). Expected `unsat`: no counterexample exists over the whole input space.
 ;; Modeled source:
-;; --- src/chains.ts:103046 (getChainById)
+;; --- src/chains.ts::getChainById
 ;;   | export function getChainById(chainId: number): Chain | undefined {
 ;;   |   if (!Number.isSafeInteger(chainId) || chainId <= 0) return undefined;
 ;;   |   return chainById[chainId];
 ;;   | }
-;; --- src/chains.js:99750 (getChainById)
+;; --- src/chains.js::getChainById
 ;;   | export function getChainById(chainId) {
 ;;   |     if (!Number.isSafeInteger(chainId) || chainId <= 0)
 ;;   |         return undefined;
 ;;   |     return chainById[chainId];
 ;;   | }
-;; --- scripts/generate.ts:279 (emit:ts:getChainById)
+;; --- scripts/generate.ts::emit:ts:getChainById
 ;;   |   // Generate O(1) lookup function
 ;;   |   ts.push("export function getChainById(chainId: number): Chain | undefined {");
 ;;   |   ts.push(

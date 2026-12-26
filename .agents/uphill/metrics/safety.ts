@@ -41,7 +41,7 @@ for (const file of [...new Glob("data/*.json").scanSync(".")].sort()) {
     chains: { chainId: number; rpc: string[] }[];
   };
   const bad = snapshot.chains.find((chain) =>
-    chain.rpc.some((rpc) => rpc.includes("${")),
+    chain.rpc.some((rpc) => rpc.includes("{")),
   );
   lines.push(
     bad

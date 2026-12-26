@@ -12,7 +12,7 @@
 ;;   for the same comparison outcomes.
 ;; Method  : assert the hypotheses ONLY. Expected `sat`: the hypotheses are jointly satisfiable, so the theorem is not vacuous.
 ;; Modeled source:
-;; --- src/chains.zig:92261 (getChainById)
+;; --- src/chains.zig::getChainById
 ;;   | pub fn getChainById(chain_id: u64) ?Chain {
 ;;   |     var low: usize = 0;
 ;;   |     var high: usize = all_chains.len;
@@ -28,7 +28,7 @@
 ;;   |     }
 ;;   |     return null;
 ;;   | }
-;; --- src/chains.go:82519 (GetChainByID)
+;; --- src/chains.go::GetChainByID
 ;;   | func GetChainByID(chainID uint64) *Chain {
 ;;   | 	low, high := 0, len(AllChains)
 ;;   | 	for low < high {

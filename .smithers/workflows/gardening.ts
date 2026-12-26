@@ -20,15 +20,15 @@ const hygiene = CiJob.make("ts-hygiene", {
   steps: [
     {
       name: "install-deps",
-      run: "if command -v bun >/dev/null 2>&1; then bun install --frozen-lockfile; else echo 'bun unavailable in container'; fi",
+      run: "bun install --frozen-lockfile",
     },
     {
       name: "check-generated-and-lint",
-      run: "if command -v bun >/dev/null 2>&1; then if command -v zig >/dev/null 2>&1 && command -v gofmt >/dev/null 2>&1; then bun run check:generated; else echo 'skipping check:generated (zig/gofmt unavailable)'; fi && bun run lint && bun run typecheck && bun run build; else echo 'skipping bun lint/typecheck'; fi",
+      run: "command -v zig && command -v gofmt && bun run check:generated && bun run lint && bun run typecheck && bun run build",
     },
     {
       name: "unit-property-e2e",
-      run: "if command -v bun >/dev/null 2>&1; then bun run test && bun run test:property && bun run test:e2e; else echo 'skipping bun tests'; fi",
+      run: "bun run test && bun run test:property && bun run test:e2e",
     },
   ],
 })

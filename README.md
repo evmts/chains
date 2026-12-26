@@ -34,7 +34,7 @@ console.log(getChainById(CHAIN_ID_FLR14)?.name); // Flare Mainnet
 console.log(allChains.length);
 ```
 
-`getChainById` performs an `O(1)` lookup in `chainById` and returns `undefined` for unknown or invalid IDs. The package ships ESM and TypeScript declarations.
+`getChainById` performs an `O(1)` lookup in `chainById` and returns `undefined` for unknown or invalid IDs. Direct index reads also have type `Chain | undefined`. The package ships ESM and TypeScript declarations.
 
 ## Zig
 
@@ -96,7 +96,7 @@ TypeScript preserves upstream metadata and all non-template RPC URL schemes. Zig
 
 ## Development
 
-Install Bun 1.4.1, Zig 0.17.1 and Go 1.23.4. CI uses these versions. The formal checks also need Lean 4.35.0 (through `elan`), Z3 and Python 3. The checked-in snapshots make ordinary builds and generation independent of the upstream repositories.
+Install Bun 1.4.5, Zig 0.17.1 and Go 1.23.4. CI uses these versions. The formal checks also need Lean 4.35.0 (through `elan`), Z3 and Python 3. The checked-in snapshots make ordinary builds and generation independent of the upstream repositories.
 
 ```sh
 bun install --frozen-lockfile
@@ -225,3 +225,11 @@ bun run check:generated
 ```
 
 Review the source revisions and generated changes together. If an upstream refresh removes a chain ID or renames a `shortName`, preserve the old record or alias in [data/compatibility.json](data/compatibility.json) before regenerating. `generate` rebuilds the TypeScript, JavaScript, declarations, Zig and Go files. `check:generated` reports any differences without modifying those files.
+
+Append every previous slug to `shortNames` when a chain changes names again. For example, use `"7890": ["pcn", "pc"]` after a second rename. Keep the last generated files in place during a refresh. On a new naming collision the generator consults the previous declarations and records the owner in `data/compatibility.json`. Review that change with the generated files.
+
+The refresh commands and generator serialize local writers and stage replacements under `.chains-publish/`. If a writer stops during replacement, run `bun run generate` before using the files. It restores the previous batch before reading the snapshots. Keep the recovery directory intact until the command succeeds.
+
+### Retry an interrupted release
+
+Rerun the release workflow on the same verified commit. If the version exists, the job skips npm publication only when the registry reports that commit in `gitHead` and its tarball integrity matches a fresh local pack. A mismatch or missing metadata stops the job for manual review.

@@ -52,6 +52,8 @@ import subprocess
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
+from unittest.mock import patch
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -138,7 +140,7 @@ TS_INDEX = SourceRef(CHAINS_TS, "chainById", r"^export const chainById\b", r"^\)
 GEN_ZIG_LOOKUP = SourceRef(GENERATE, "emit:zig:getChainById", r"^  // Generate lookup function$", r"^  return zig\.join", True)
 GEN_GO_LOOKUP = SourceRef(GENERATE, "emit:go:GetChainByID", r"^  // Generate lookup function \(O\(log n\)", r"^  // Generate chain ID map$", True)
 GEN_TS_LOOKUP = SourceRef(GENERATE, "emit:ts:getChainById", r"^  // Generate O\(1\) lookup function$", r"^  return ts\.join", True)
-GEN_MERGE = SourceRef(GENERATE, "merge-and-sort", r"^const byId = new Map\(", r"^const aliases = ", True)
+GEN_MERGE = SourceRef(GENERATE, "merge-and-sort", r"^  const byId = new Map\(", r"^  const \{ symbols, owners \} = ", True)
 GEN_HTTP = SourceRef(GENERATE, "httpRpcs", r"^function httpRpcs\(", r"^\}$")
 # Validators.
 ASSERT_UINT = SourceRef(CHAINLIST, "assertUint", r"^function assertUint\($", r"^\}$")
@@ -190,8 +192,8 @@ class Theorem:
         if self.sources:
             out.append(";; Modeled source:")
         for ref in self.sources:
-            line, body = extract_span(ref)
-            out.append(f";; --- {ref.path}:{line} ({ref.name})")
+            _, body = extract_span(ref)
+            out.append(f";; --- {ref.key}")
             out += [";;   | " + src_line.rstrip() for src_line in body.split("\n")]
         out.append(";; " + "=" * 74)
         return out
@@ -528,18 +530,20 @@ the Zig `decimals: u8` and Go `Decimals uint8` fields without truncation.""",
 # ---------------------------------------------------------------------------
 
 
-def _table_from_records(text: str, const_re: str, id_re: str, list_re: str, item_re: str, label: str) -> List[int]:
+def _table_from_records(text: str, const_re: str, id_re: str, list_re: str, item_re: str, closing: str, label: str) -> List[int]:
     ids: Dict[str, int] = {}
     current: Optional[str] = None
     order: Optional[List[str]] = None
     const_p, id_p, list_p, item_p = (re.compile(p) for p in (const_re, id_re, list_re, item_re))
-    for line in text.split("\n"):
+    for number, line in enumerate(text.split("\n"), 1):
         if order is not None:
-            m = item_p.match(line)
-            if m:
-                order.append(m.group(1))
-                continue
-            break
+            if line == closing:
+                break
+            m = item_p.fullmatch(line)
+            if not m:
+                raise LookupError(f"{label}:{number}: unrecognized registry entry or delimiter")
+            order.append(m.group(1))
+            continue
         if list_p.match(line):
             order = []
             continue
@@ -551,8 +555,10 @@ def _table_from_records(text: str, const_re: str, id_re: str, list_re: str, item
             m = id_p.match(line)
             if m:
                 ids[current] = int(m.group(1))
-    if order is None:
-        raise LookupError(f"{label}: registry array not found")
+    else:
+        if order is None:
+            raise LookupError(f"{label}: registry array not found")
+        raise LookupError(f"{label}: missing registry delimiter {closing!r}")
     missing = [name for name in order if name not in ids]
     if missing:
         raise LookupError(f"{label}: {len(missing)} registry entries without a chain ID, e.g. {missing[0]}")
@@ -563,16 +569,16 @@ def extract_tables(repo: Path = REPO) -> Dict[str, List[int]]:
     tables: Dict[str, List[int]] = {}
     tables[CHAINS_TS] = _table_from_records(
         read_source(CHAINS_TS, repo), r"^export const (\w+): Chain = \{$", r'^  "chainId": (\d+),?$',
-        r"^export const allChains: Chain\[\] = \[$", r"^  (\w+),$", CHAINS_TS)
+        r"^export const allChains: Chain\[\] = \[$", r"^  (\w+),$", "];", CHAINS_TS)
     tables[CHAINS_JS] = _table_from_records(
         read_source(CHAINS_JS, repo), r"^export const (\w+) = \{$", r'^    "chainId": (\d+),?$',
-        r"^export const allChains = \[$", r"^    (\w+),$", CHAINS_JS)
+        r"^export const allChains = \[$", r"^    (\w+),$", "];", CHAINS_JS)
     tables[CHAINS_ZIG] = _table_from_records(
         read_source(CHAINS_ZIG, repo), r"^pub const (\w+) = Chain\{$", r"^    \.chain_id = (\d+),$",
-        r"^pub const all_chains = \[_\]Chain\{$", r"^    (\w+),$", CHAINS_ZIG)
+        r"^pub const all_chains = \[_\]Chain\{$", r"^    (\w+),$", "};", CHAINS_ZIG)
     tables[CHAINS_GO] = _table_from_records(
         read_source(CHAINS_GO, repo), r"^var (\w+) = Chain\{$", r"^\tChainID:\s+(\d+),$",
-        r"^var AllChains = \[\]Chain\{$", r"^\t(\w+),$", CHAINS_GO)
+        r"^var AllChains = \[\]Chain\{$", r"^\t(\w+),$", "}", CHAINS_GO)
     merged: Dict[int, None] = {}
     for layer in ("data/compatibility.json", "data/ethereum-lists.json", "data/chainlist.json"):
         for chain in json.loads(read_source(layer, repo))["chains"]:
@@ -835,10 +841,13 @@ def run_z3(path: Path, timeout: int) -> Tuple[str, float]:
     started = time.monotonic()
     try:
         proc = subprocess.run(["z3", f"-T:{timeout}", str(path)], capture_output=True, text=True, timeout=timeout + 30)
-        lines = proc.stdout.strip().split("\n")
-        answer = lines[0].strip() if lines and lines[0].strip() else f"error: {proc.stderr.strip()[:200]}"
+        answer = proc.stdout.strip()
+        if proc.returncode != 0 or proc.stderr.strip() or answer not in ("sat", "unsat"):
+            answer = f"exit {proc.returncode}, stdout={proc.stdout[:200]!r}, stderr={proc.stderr[:200]!r}"
     except subprocess.TimeoutExpired:
         answer = "timeout"
+    except (OSError, UnicodeError) as exc:
+        answer = f"solver error: {exc}"
     if answer not in ("sat", "unsat"):
         answer = f"inconclusive ({answer})"
     return answer, time.monotonic() - started
@@ -856,7 +865,10 @@ def solve(theorems: Sequence[Theorem], files: Dict[Path, str], timeout: int, vac
             target = path
             if tmp is not None:
                 target = tmp / f"{kind}-{t.name}.smt2"
-                target.write_text(files[path], encoding="utf-8")
+                # Mutants intentionally contradict the original :status.
+                # Avoid a solver diagnostic for that metadata mismatch.
+                query = re.sub(r"^\(set-info :status (?:un)?sat\)\n", "", files[path], flags=re.M)
+                target.write_text(query, encoding="utf-8")
             got, seconds = run_z3(target, max(timeout, t.timeout))
             outcomes.append(Outcome(t.name, kind, expected, got, seconds))
     return outcomes
@@ -903,6 +915,31 @@ def self_test() -> int:
 
     ids, audit_errors = audit_registry()
     expect(audit_errors == [] and len(ids) > 0, "registry audit passes on the shipped tables")
+    for status, stdout, stderr, expected in [
+        (0, "sat\n", "", "sat"), (0, "unsat\n", "", "unsat"),
+        (1, "unsat\n", "", None), (0, "sat\n(error)\n", "", None),
+        (0, "", "", None), (0, "unsat\n", "warning", None),
+        (0, "unsat\nsat\n", "", None), (0, "unknown\n", "", None),
+    ]:
+        result = SimpleNamespace(returncode=status, stdout=stdout, stderr=stderr)
+        with patch.object(subprocess, "run", return_value=result):
+            got, _ = run_z3(Path("fixture.smt2"), 1)
+        expect(got == expected if expected else got.startswith("inconclusive"),
+               f"solver response {status}, {stdout!r}, {stderr!r}")
+
+    ts_source = read_source(CHAINS_TS)
+    before, closing, after = ts_source.rpartition("\n];")
+    expect(bool(closing), "TypeScript registry terminator found")
+    for suffix in ("\n  extra, // trailing comment\n];" + after, "\n};" + after, ""):
+        with patch.dict(_source_cache, {str(REPO / CHAINS_TS): before + suffix}):
+            _, errors = audit_registry()
+        expect(any(CHAINS_TS in e for e in errors), "registry audit rejects malformed or truncated array")
+    shifted = ts_source.replace('  "rpc": [', '  "rpc": [\n    "https://fixture.example",', 1)
+    guard = next(t for t in theorems if TS_LOOKUP in t.sources)
+    original = guard.render()
+    with patch.dict(_source_cache, {str(REPO / CHAINS_TS): shifted}):
+        expect(shifted != ts_source and guard.render() == original, "data-only line shift preserves proof bytes")
+
     if shutil.which("z3") is None:
         expect(False, "z3 is on PATH")
     else:
@@ -939,11 +976,6 @@ def self_test() -> int:
             junk.write_text("(check-sat-what)\n", encoding="utf-8")
             got, _ = run_z3(junk, 10)
             expect(got not in ("sat", "unsat"), "solver error is inconclusive, never a pass")
-
-    table_mutant = list(ids)
-    if table_mutant:
-        table_mutant[-1] += 1
-        expect(table_mutant != ids, "registry table comparison detects a single changed ID")
 
     print(f"self-test: {'PASS' if not failures else 'FAIL'} ({len(failures)} failure(s))")
     return 1 if failures else 0
