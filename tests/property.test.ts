@@ -66,3 +66,17 @@ test("validation accepts the full safe integer range and rejects invalid IDs", (
     validateChain({ ...flr14, chainId: Number.MAX_SAFE_INTEGER }).chainId,
   ).toBe(Number.MAX_SAFE_INTEGER);
 });
+
+test("validation enforces the upper bound for native currency decimals", () => {
+  const chain = {
+    ...flr14,
+    nativeCurrency: { ...flr14.nativeCurrency, decimals: 255 },
+  };
+  expect(validateChain(chain).nativeCurrency.decimals).toBe(255);
+  expect(() =>
+    validateChain({
+      ...chain,
+      nativeCurrency: { ...chain.nativeCurrency, decimals: 256 },
+    }),
+  ).toThrow("nativeCurrency.decimals");
+});
