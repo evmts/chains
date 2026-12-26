@@ -90,7 +90,7 @@ This project has no MCP server. A lookup is one local function call with no netw
 
 ## Data sources and compatibility
 
-[data/ethereum-lists.json](data/ethereum-lists.json) records the pinned `ethereum-lists/chains` commit and base registry snapshot (with `${...}` API-key template RPC URLs stripped). [data/chainlist.json](data/chainlist.json) records the pinned DefiLlama Chainlist commit and additional registry snapshot, which overlays `ethereum-lists/chains` on shared chain IDs (such as HyperEVM `999`, Monad `143`, and MegaETH `4326`). [data/compatibility.json](data/compatibility.json) retains records removed since the first release and aliases for renamed constants. Upstream licenses are included in [LICENSE.ethereum-lists](LICENSE.ethereum-lists) and [LICENSE.chainlist](LICENSE.chainlist); this repository is licensed under [LICENSE](LICENSE).
+[data/ethereum-lists.json](data/ethereum-lists.json) records the pinned `ethereum-lists/chains` commit and base registry snapshot (with `${...}` and `{...}` API-key template RPC URLs stripped). [data/chainlist.json](data/chainlist.json) records the pinned DefiLlama Chainlist commit and additional registry snapshot, which overlays `ethereum-lists/chains` on shared chain IDs (such as HyperEVM `999`, Monad `143`, and MegaETH `4326`). [data/compatibility.json](data/compatibility.json) retains records removed since the first release and aliases for renamed constants. Upstream licenses are included in [LICENSE.ethereum-lists](LICENSE.ethereum-lists) and [LICENSE.chainlist](LICENSE.chainlist); this repository is licensed under [LICENSE](LICENSE).
 
 TypeScript preserves upstream metadata and all non-template RPC URL schemes. Zig and Go expose HTTP and HTTPS RPC URLs and use the chain ID when upstream omits the network ID. The snapshot uses `shortName` when upstream omits `chain` and reads `url` from structured RPC entries. Treat all exported chain records and collections as read-only.
 
@@ -148,7 +148,7 @@ Every number in this table was produced by one run of the listed command in a 4-
 - soundness and completeness of the exact Zig/Go half-open binary search, its equality with the index, an overflow-free midpoint, and a probe bound of `k` for fewer than `2^k` chains (`BinarySearch`);
 - that the TypeScript guard-plus-index lookup equals the Zig/Go binary search on every unsigned chain ID (`TsGuard`, `Parity`);
 - that the three-layer merge is strictly sorted, that the overlay wins on shared IDs, and that every merged record comes from a layer (`Merge`, `Parity`);
-- soundness, completeness and idempotence of `${...}` template-RPC stripping, and that the HTTP(S) filter keeps the result template-free (`TemplateRpc`);
+- soundness, completeness and idempotence of `${...}` and `{...}` template-RPC stripping, and that the HTTP(S) filter keeps the result template-free (`TemplateRpc`);
 - concrete hits, misses and overlays derived from the general theorems, so none of them is vacuous (`Witness`).
 
 `Audit.lean` runs at build time and fails `lake build` if any theorem depends on `sorryAx` or a non-standard axiom, or if a headline theorem is renamed or removed.

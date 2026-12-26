@@ -14,7 +14,7 @@ test("the registry is strictly ordered, free of template RPCs, and round-trips t
     expect(chainById[chain.chainId]).toBe(chain);
     expect(getChainById(chain.chainId)).toBe(chain);
     for (const rpc of chain.rpc) {
-      expect(rpc.includes("${")).toBe(false);
+      expect(rpc.includes("{")).toBe(false);
     }
     previous = chain.chainId;
   }

@@ -10,12 +10,12 @@
 ;;   `u64` chain ID in the validated range, the same key Zig and Go compare.
 ;; Method  : assert the hypotheses ONLY. Expected `sat`: the hypotheses are jointly satisfiable, so the theorem is not vacuous.
 ;; Modeled source:
-;; --- src/chains.ts:103047 (getChainById)
+;; --- src/chains.ts:103046 (getChainById)
 ;;   | export function getChainById(chainId: number): Chain | undefined {
 ;;   |   if (!Number.isSafeInteger(chainId) || chainId <= 0) return undefined;
 ;;   |   return chainById[chainId];
 ;;   | }
-;; --- src/chains.js:99751 (getChainById)
+;; --- src/chains.js:99750 (getChainById)
 ;;   | export function getChainById(chainId) {
 ;;   |     if (!Number.isSafeInteger(chainId) || chainId <= 0)
 ;;   |         return undefined;

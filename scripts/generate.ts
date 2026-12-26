@@ -341,6 +341,14 @@ function sanitizeForGo(name: string, chainId?: number): string {
   return sanitized;
 }
 
+// Preserve existing ChainID names. Record variables must start with an
+// uppercase letter to be visible to Go consumers.
+function goRecordName(identifier: string): string {
+  return /^[A-Z]/.test(identifier)
+    ? identifier
+    : "Chain" + identifier.replace(/^_/, "");
+}
+
 function generateGoCode(chains: ChainData[]): string {
   const go: string[] = [];
 
@@ -401,7 +409,7 @@ function generateGoCode(chains: ChainData[]): string {
       chain.shortName || chain.name,
       chain.chainId,
     );
-    go.push(`var ${constName} = Chain{`);
+    go.push(`var ${goRecordName(constName)} = Chain{`);
     go.push(`\tName:      "${escapeString(chain.name)}",`);
     go.push(`\tChain:     "${escapeString(chain.chain)}",`);
     go.push(`\tChainID:   ${chain.chainId},`);
@@ -460,7 +468,7 @@ function generateGoCode(chains: ChainData[]): string {
     go.push(
       `const ChainID${screamingSnakeCase(oldSymbol)} = ChainID${screamingSnakeCase(newSymbol)}`,
     );
-    go.push(`var ${oldSymbol} = ${newSymbol}`);
+    go.push(`var ${goRecordName(oldSymbol)} = ${goRecordName(newSymbol)}`);
   }
   go.push("");
 
@@ -472,7 +480,7 @@ function generateGoCode(chains: ChainData[]): string {
       chain.shortName || chain.name,
       chain.chainId,
     );
-    go.push(`\t${constName},`);
+    go.push(`\t${goRecordName(constName)},`);
   }
   go.push("}");
   go.push("");

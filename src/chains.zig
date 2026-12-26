@@ -50347,7 +50347,6 @@ pub const garnet_17069 = Chain{
 
 pub const pop_17071_rpcs = [_][]const u8{
     "https://rpc.onchainpoints.xyz",
-    "https://rpc-onchain-points-8n0qkkpr2j.t.conduit.xyz/{CONDUIT_API_KEY}",
 };
 
 pub const pop_17071_explorers = [_]Explorer{

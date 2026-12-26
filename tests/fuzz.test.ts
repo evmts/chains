@@ -160,6 +160,8 @@ test("fuzz: malformed and ${...} template RPC URLs are strictly sanitized or rej
   const prng = makePrng(SEED ^ 0x3333);
   const total = Math.max(Math.floor(ITERATIONS * 0.75), 1500);
   const templates = [
+    "{CONDUIT_API_KEY}",
+    "{",
     "${INFURA_API_KEY}",
     "${ALCHEMY_API_KEY}",
     "${API_KEY}",
@@ -189,8 +191,8 @@ test("fuzz: malformed and ${...} template RPC URLs are strictly sanitized or rej
         const pos = prng.nextRange(url.length + 1);
         url = url.slice(0, pos) + tpl + url.slice(pos);
       } else {
-        // Ensure no accidental "${"
-        url = url.replaceAll("${", "");
+        // Ensure no accidental "{"
+        url = url.replaceAll("{", "");
         expectedClean.push(url);
       }
       // Randomly wrap in structured RPC object { url }
@@ -210,9 +212,9 @@ test("fuzz: malformed and ${...} template RPC URLs are strictly sanitized or rej
       `eip155-${chainId}.json`,
     );
 
-    // Soundness: zero "${" template URLs survive
+    // Soundness: zero "{" template URLs survive
     for (const rpc of normalized.rpc) {
-      expect(rpc.includes("${")).toBe(false);
+      expect(rpc.includes("{")).toBe(false);
     }
     // Completeness: every non-template RPC URL is preserved in order
     expect(normalized.rpc).toEqual(expectedClean);

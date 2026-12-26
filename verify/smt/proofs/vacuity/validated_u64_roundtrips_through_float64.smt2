@@ -57,7 +57,7 @@
 ;;   |   }
 ;;   |   return chain as ChainData;
 ;;   | }
-;; --- src/chains.ts:103047 (getChainById)
+;; --- src/chains.ts:103046 (getChainById)
 ;;   | export function getChainById(chainId: number): Chain | undefined {
 ;;   |   if (!Number.isSafeInteger(chainId) || chainId <= 0) return undefined;
 ;;   |   return chainById[chainId];

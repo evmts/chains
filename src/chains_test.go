@@ -203,3 +203,15 @@ func BenchmarkLookup(b *testing.B) {
 		}
 	})
 }
+
+func TestDigitPrefixedRecordsAreExported(t *testing.T) {
+	for id, record := range map[uint64]chains.Chain{
+		chains.ChainID5IRE995:     chains.Chain5ire995,
+		chains.ChainID0G16661:     chains.Chain0g16661,
+		chains.ChainID1MONEY21210: chains.Chain1money21210,
+	} {
+		if got := chains.GetChainByID(id); got == nil || !reflect.DeepEqual(*got, record) {
+			t.Errorf("exported record differs from lookup for %d", id)
+		}
+	}
+}

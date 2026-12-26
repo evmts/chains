@@ -55725,8 +55725,7 @@ export const pop17071: Chain = {
   "name": "Onchain Points",
   "chain": "POP",
   "rpc": [
-    "https://rpc.onchainpoints.xyz",
-    "https://rpc-onchain-points-8n0qkkpr2j.t.conduit.xyz/{CONDUIT_API_KEY}"
+    "https://rpc.onchainpoints.xyz"
   ],
   "faucets": [],
   "nativeCurrency": {

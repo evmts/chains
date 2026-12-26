@@ -1,5 +1,5 @@
 /-
-  ChainsFormal.TemplateRpc: `${...}` API-key template rejection
+  ChainsFormal.TemplateRpc: Bare and dollar-prefixed API-key template rejection
   (`normalizeEthereumListsEntry` in scripts/chainlist.ts) and the HTTP(S) scheme
   filter (`httpRpcs` in scripts/generate.ts) applied to the Zig and Go targets.
 -/
@@ -7,16 +7,15 @@ import ChainsFormal.Registry
 
 namespace ChainsFormal
 
-/-! ## 4. `${...}` Template-RPC Rejection Soundness -/
+/-! ## 4. Bare and dollar-prefixed Template-RPC Rejection Soundness -/
 
-/-- Decidable check for the `"${"` API-key template marker in a character list,
-    matching `rpc.includes("${")` in `scripts/chainlist.ts`. -/
+/-- Match the raw opening brace in both bare and dollar-prefixed templates,
+    as in rpc.includes("{") in scripts/chainlist.ts. -/
 def hasTemplateChars : List Char → Bool
   | [] => false
-  | [_] => false
-  | a :: b :: rest => (a == '$' && b == '{') || hasTemplateChars (b :: rest)
+  | a :: rest => a == '{' || hasTemplateChars rest
 
-/-- Predicate indicating an RPC URL contains no `${` placeholder template. -/
+/-- Predicate indicating an RPC URL contains no `{` placeholder template. -/
 def isSafeRpc (url : String) : Bool :=
   !hasTemplateChars url.toList
 
@@ -24,27 +23,26 @@ def isSafeRpc (url : String) : Bool :=
 def stripTemplateRpcs (rpcs : List String) : List String :=
   rpcs.filter isSafeRpc
 
-/-- Key structural lemma: any character sequence containing `'$'` immediately followed by `'{'`
-    anywhere is detected by `hasTemplateChars`. -/
-theorem hasTemplateChars_of_contains
-    (pfx sfx : List Char) :
-    hasTemplateChars (pfx ++ '$' :: '{' :: sfx) = true := by
+/-- Every raw opening brace is detected, including a trailing one. -/
+theorem hasTemplateChars_of_brace (pfx sfx : List Char) :
+    hasTemplateChars (pfx ++ '{' :: sfx) = true := by
   induction pfx with
-  | nil =>
-    simp [hasTemplateChars]
-  | cons ch rest ih =>
-    cases rest with
-    | nil => simp [hasTemplateChars]
-    | cons ch2 rest2 =>
-      simp only [List.cons_append, hasTemplateChars, Bool.or_eq_true]
-      exact Or.inr (by simpa [List.cons_append] using ih)
+  | nil => simp [hasTemplateChars]
+  | cons ch rest ih => simp [hasTemplateChars, ih]
 
-/-- Template rejection soundness: every RPC string containing `"${"` anywhere is rejected. -/
+theorem hasTemplateChars_of_contains (pfx sfx : List Char) :
+    hasTemplateChars (pfx ++ '$' :: '{' :: sfx) = true := by
+  simpa using hasTemplateChars_of_brace (pfx ++ ['$']) sfx
+
+theorem isSafeRpc_false_of_brace (pfx sfx : List Char) :
+    isSafeRpc (String.ofList (pfx ++ '{' :: sfx)) = false := by
+  simp [isSafeRpc, hasTemplateChars_of_brace]
+
 theorem isSafeRpc_false_of_template (pfx sfx : List Char) :
     isSafeRpc (String.ofList (pfx ++ '$' :: '{' :: sfx)) = false := by
   simp [isSafeRpc, hasTemplateChars_of_contains]
 
-/-- Filter soundness: NO RPC URL surviving `stripTemplateRpcs` contains `"${"`. -/
+/-- Filter soundness: NO RPC URL surviving `stripTemplateRpcs` contains `"{"`. -/
 theorem stripTemplateRpcs_sound (rpcs : List String) :
     ∀ url ∈ stripTemplateRpcs rpcs, hasTemplateChars url.toList = false := by
   intro url hmem

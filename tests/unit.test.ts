@@ -10,6 +10,7 @@ import {
 } from "../scripts/chainlist";
 // `bun run test` and CI run this file only, so the refresh command tests load here.
 import "./update-snapshots.test";
+import "./registry.test";
 
 const revision = "0".repeat(40);
 
@@ -203,4 +204,22 @@ test("rejects invalid catalogs and records", () => {
       nativeCurrency: { ...chain.nativeCurrency, decimals: 256 },
     }),
   ).toThrow("decimals");
+});
+
+test("bare placeholders are removed from both sources and rejected by generation", () => {
+  const url = "https://example.org/{KEY}";
+  const encoded = "https://example.org/%7BKEY%7D";
+  const record = () => ({ ...flare(), rpc: [url, encoded, { url }] });
+  expect(normalizeEthereumListsEntry(record(), "eip155-14.json").rpc).toEqual([
+    encoded,
+  ]);
+  expect(normalizeRegistryEntry(record(), "chainid-14.js").rpc).toEqual([
+    encoded,
+  ]);
+  expect(() => assertNoTemplateRpcs([{ ...flare(), rpc: [url] }])).toThrow(
+    "Template RPC",
+  );
+  expect(chains.getChainById(17071)?.rpc).toEqual([
+    "https://rpc.onchainpoints.xyz",
+  ]);
 });

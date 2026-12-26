@@ -8,7 +8,7 @@
 ;;   most k probes, for every target, in both the Zig and the Go loop.
 ;; Method  : assert hypotheses and NOT(claim). Expected `unsat`: no counterexample exists over the whole input space.
 ;; Modeled source:
-;; --- src/chains.zig:92262 (getChainById)
+;; --- src/chains.zig:92261 (getChainById)
 ;;   | pub fn getChainById(chain_id: u64) ?Chain {
 ;;   |     var low: usize = 0;
 ;;   |     var high: usize = all_chains.len;
@@ -24,7 +24,7 @@
 ;;   |     }
 ;;   |     return null;
 ;;   | }
-;; --- src/chains.go:82520 (GetChainByID)
+;; --- src/chains.go:82519 (GetChainByID)
 ;;   | func GetChainByID(chainID uint64) *Chain {
 ;;   | 	low, high := 0, len(AllChains)
 ;;   | 	for low < high {

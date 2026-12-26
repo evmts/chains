@@ -124,6 +124,8 @@ if base != nil {
 
 `GetChainByID` takes a `uint64` and returns `*Chain`, or `nil` for an unknown ID. `chains.ChainByID` is the map index and `chains.AllChains` is the registry.
 
+Go prefixes record names that start with a digit with `Chain`. For example, `chains.Chain5ire995` has ID `chains.ChainID5IRE995`.
+
 ## Differences between languages
 
 | Behavior            | TypeScript                           | Zig and Go                        |

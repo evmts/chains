@@ -16421,7 +16421,7 @@ var Banteng993 = Chain{
 	},
 }
 
-var _5ire995 = Chain{
+var Chain5ire995 = Chain{
 	Name:      "5ireChain Mainnet",
 	Chain:     "5ireChain",
 	ChainID:   995,
@@ -26229,7 +26229,7 @@ var Hrc2468 = Chain{
 	},
 }
 
-var _6do2477 = Chain{
+var Chain6do2477 = Chain{
 	Name:      "6Degree of Outreach",
 	Chain:     "6DO",
 	ChainID:   2477,
@@ -27650,7 +27650,7 @@ var Bgg3005 = Chain{
 	},
 }
 
-var _3ULL3011 = Chain{
+var Chain3ULL3011 = Chain{
 	Name:      "PLAYA3ULL GAMES",
 	Chain:     "3ULL",
 	ChainID:   3011,
@@ -35450,7 +35450,7 @@ var Nume7100 = Chain{
 	},
 }
 
-var _0xl37117 = Chain{
+var Chain0xl37117 = Chain{
 	Name:      "0XL3",
 	Chain:     "0XL3",
 	ChainID:   7117,
@@ -41628,7 +41628,7 @@ var Aat10243 = Chain{
 	},
 }
 
-var _0xt10248 = Chain{
+var Chain0xt10248 = Chain{
 	Name:      "0XTade",
 	Chain:     "0XTade Chain",
 	ChainID:   10248,
@@ -44667,7 +44667,7 @@ var TIncentiv16350 = Chain{
 	InfoURL: &[]string{"https://incentiv.net"}[0],
 }
 
-var _16ane16463 = Chain{
+var Chain16ane16463 = Chain{
 	Name:      "16ane Mainnet",
 	Chain:     "ETH",
 	ChainID:   16463,
@@ -44730,7 +44730,7 @@ var Genesys16507 = Chain{
 	},
 }
 
-var _0gaiTestnet16600 = Chain{
+var Chain0gaiTestnet16600 = Chain{
 	Name:      "0G-Newton-Testnet",
 	Chain:     "0G-Testnet",
 	ChainID:   16600,
@@ -44745,7 +44745,7 @@ var _0gaiTestnet16600 = Chain{
 	InfoURL: &[]string{"https://0g.ai"}[0],
 }
 
-var _0gGalileo16601 = Chain{
+var Chain0gGalileo16601 = Chain{
 	Name:      "0G-Galileo-Testnet",
 	Chain:     "0G",
 	ChainID:   16601,
@@ -44769,7 +44769,7 @@ var _0gGalileo16601 = Chain{
 	},
 }
 
-var _0gGalileoTestnet16602 = Chain{
+var Chain0gGalileoTestnet16602 = Chain{
 	Name:      "0G Galileo Testnet",
 	Chain:     "0G",
 	ChainID:   16602,
@@ -44793,7 +44793,7 @@ var _0gGalileoTestnet16602 = Chain{
 	},
 }
 
-var _0g16661 = Chain{
+var Chain0g16661 = Chain{
 	Name:      "0G Mainnet",
 	Chain:     "0G",
 	ChainID:   16661,
@@ -45038,7 +45038,6 @@ var Pop17071 = Chain{
 	ShortName: "pop",
 	RPC: []string{
 		"https://rpc.onchainpoints.xyz",
-		"https://rpc-onchain-points-8n0qkkpr2j.t.conduit.xyz/{CONDUIT_API_KEY}",
 	},
 	NativeCurrency: NativeCurrency{
 		Name:     "OnchainPoints.xyz",
@@ -46802,7 +46801,7 @@ var Aah21133 = Chain{
 	},
 }
 
-var _1money21210 = Chain{
+var Chain1money21210 = Chain{
 	Name:      "1Money Network Mainnet",
 	Chain:     "1MoneyNetwork",
 	ChainID:   21210,
@@ -46829,7 +46828,7 @@ var _1money21210 = Chain{
 	},
 }
 
-var _1moneySc21211 = Chain{
+var Chain1moneySc21211 = Chain{
 	Name:      "1Money Sidechain Mainnet",
 	Chain:     "1MoneySidechain",
 	ChainID:   21211,
@@ -61926,7 +61925,7 @@ var Eventum161803 = Chain{
 	},
 }
 
-var _16aneSep164632 = Chain{
+var Chain16aneSep164632 = Chain{
 	Name:      "16ane Sepolia Testnet",
 	Chain:     "ETH",
 	ChainID:   164632,
@@ -70352,7 +70351,7 @@ var Tiltyard1127469 = Chain{
 	},
 }
 
-var _1moneyTestnet1212101 = Chain{
+var Chain1moneyTestnet1212101 = Chain{
 	Name:      "1Money Network Testnet",
 	Chain:     "1MoneyNetwork",
 	ChainID:   1212101,
@@ -70379,7 +70378,7 @@ var _1moneyTestnet1212101 = Chain{
 	},
 }
 
-var _1moneyScTestnet1212111 = Chain{
+var Chain1moneyScTestnet1212111 = Chain{
 	Name:      "1Money Sidechain Testnet",
 	Chain:     "1MoneySidechain",
 	ChainID:   1212111,
@@ -74377,7 +74376,7 @@ var Xmtp24132016 = Chain{
 	InfoURL: &[]string{"https://xmtp.org"}[0],
 }
 
-var _6dotest24772477 = Chain{
+var Chain6dotest24772477 = Chain{
 	Name:      "6Degree of Outreach - Testnet",
 	Chain:     "6DO",
 	ChainID:   24772477,
@@ -79807,7 +79806,7 @@ var AllChains = []Chain{
 	Top989,
 	ELm990,
 	Banteng993,
-	_5ire995,
+	Chain5ire995,
 	Bnc996,
 	T5ire997,
 	HypeEvmTestnet998,
@@ -80227,7 +80226,7 @@ var AllChains = []Chain{
 	THaus2443,
 	Thrc2458,
 	Hrc2468,
-	_6do2477,
+	Chain6do2477,
 	U2uNebulas2484,
 	Now2488,
 	Ccc2500,
@@ -80289,7 +80288,7 @@ var AllChains = []Chain{
 	CennzN3001,
 	Cau3003,
 	Bgg3005,
-	_3ULL3011,
+	Chain3ULL3011,
 	Aic3018,
 	BCHYPER3030,
 	ORL3031,
@@ -80622,7 +80621,7 @@ var AllChains = []Chain{
 	GrowfitterMainnet7084,
 	Bbnt7099,
 	Nume7100,
-	_0xl37117,
+	Chain0xl37117,
 	Hth7118,
 	Srx7119,
 	SrxTestnet7120,
@@ -80894,7 +80893,7 @@ var AllChains = []Chain{
 	Glc10222,
 	Aa10242,
 	Aat10243,
-	_0xt10248,
+	Chain0xt10248,
 	TAOm10321,
 	Mova10323,
 	TAOt10324,
@@ -81022,13 +81021,13 @@ var AllChains = []Chain{
 	PlyrPhi16180,
 	EventumTestnet16182,
 	TIncentiv16350,
-	_16ane16463,
+	Chain16ane16463,
 	PivotalSepolia16481,
 	Genesys16507,
-	_0gaiTestnet16600,
-	_0gGalileo16601,
-	_0gGalileoTestnet16602,
-	_0g16661,
+	Chain0gaiTestnet16600,
+	Chain0gGalileo16601,
+	Chain0gGalileoTestnet16602,
+	Chain0g16661,
 	Nyancat16688,
 	Airdao16718,
 	Ngrx16868,
@@ -81113,8 +81112,8 @@ var AllChains = []Chain{
 	FlashnetTestnet21022,
 	RivestTestnet21097,
 	Aah21133,
-	_1money21210,
-	_1moneySc21211,
+	Chain1money21210,
+	Chain1moneySc21211,
 	DCPm21223,
 	DCPt21224,
 	AutheoTestnet21270,
@@ -81766,7 +81765,7 @@ var AllChains = []Chain{
 	Openledgertest161201,
 	Playfi161212,
 	Eventum161803,
-	_16aneSep164632,
+	Chain16aneSep164632,
 	ECLAT165279,
 	TkoMainnet167000,
 	TaikoA2167004,
@@ -82129,8 +82128,8 @@ var AllChains = []Chain{
 	NmtTest1100789,
 	Dogeos1122005,
 	Tiltyard1127469,
-	_1moneyTestnet1212101,
-	_1moneyScTestnet1212111,
+	Chain1moneyTestnet1212101,
+	Chain1moneyScTestnet1212111,
 	Shr1234567,
 	PrimiumTestnet1234571,
 	Azktn1261120,
@@ -82302,7 +82301,7 @@ var AllChains = []Chain{
 	Xlon22052002,
 	NowaTestnet22052010,
 	Xmtp24132016,
-	_6dotest24772477,
+	Chain6dotest24772477,
 	Exlvolta27082017,
 	Exl27082022,
 	Pecu27272727,

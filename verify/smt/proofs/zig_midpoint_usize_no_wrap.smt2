@@ -9,7 +9,7 @@
 ;;   so `all_chains[middle]` is always in bounds while `high <= all_chains.len`.
 ;; Method  : assert hypotheses and NOT(claim). Expected `unsat`: no counterexample exists over the whole input space.
 ;; Modeled source:
-;; --- src/chains.zig:92262 (getChainById)
+;; --- src/chains.zig:92261 (getChainById)
 ;;   | pub fn getChainById(chain_id: u64) ?Chain {
 ;;   |     var low: usize = 0;
 ;;   |     var high: usize = all_chains.len;

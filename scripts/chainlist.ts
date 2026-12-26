@@ -197,13 +197,13 @@ export function readRegistryEntry(source: string, file: string): unknown {
 }
 
 // Unwraps structured `{ url }` RPC entries and drops every RPC URL that carries a
-// `${...}` API-key placeholder. An entry that is neither a string nor an object
+// raw opening brace (both `${KEY}` and `{KEY}` placeholders). An entry that is neither a string nor an object
 // throws here; a non-string `url` is kept so `validateChain` rejects it instead of
 // this filter hiding it.
 function sanitizeRpcs(rpcs: unknown[]): unknown[] {
   return rpcs
     .map((rpc: unknown) => (typeof rpc === "string" ? rpc : record(rpc).url))
-    .filter((rpc) => typeof rpc !== "string" || !rpc.includes("${"));
+    .filter((rpc) => typeof rpc !== "string" || !rpc.includes("{"));
 }
 
 export function normalizeRegistryEntry(
@@ -233,10 +233,10 @@ export function normalizeEthereumListsEntry(
 }
 
 // Generation-time guard: no layer, including hand-edited compatibility records,
-// may hand a `${...}` template RPC to the code generators.
+// may hand a template RPC to the code generators.
 export function assertNoTemplateRpcs(chains: readonly ChainData[]): void {
   for (const chain of chains) {
-    const template = chain.rpc.find((rpc) => rpc.includes("${"));
+    const template = chain.rpc.find((rpc) => rpc.includes("{"));
     if (template !== undefined)
       throw new Error(
         `Template RPC ${template} in chain ${chain.chainId}; strip it from the snapshot`,

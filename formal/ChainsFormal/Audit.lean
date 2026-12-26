@@ -39,6 +39,7 @@ def requiredTheorems : List Name := [
   ``ChainsFormal.binarySearch_eq_lookupLinear,
   ``ChainsFormal.midpoint_no_overflow,
   ``ChainsFormal.binarySearch_probes_le,
+  ``ChainsFormal.isSafeRpc_false_of_brace,
   ``ChainsFormal.isSafeRpc_false_of_template,
   ``ChainsFormal.stripTemplateRpcs_sound,
   ``ChainsFormal.stripTemplateRpcs_complete,
