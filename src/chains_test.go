@@ -132,14 +132,33 @@ func TestRecordsMatchSourceLayers(t *testing.T) {
 	}
 }
 
+func linearLookup(id uint64) *chains.Chain {
+	for i := range chains.AllChains {
+		if chains.AllChains[i].ChainID == id {
+			return &chains.AllChains[i]
+		}
+	}
+	return nil
+}
+
 func FuzzGetChainByID(f *testing.F) {
 	for _, chain := range chains.AllChains {
 		f.Add(chain.ChainID)
+		if chain.ChainID > 0 {
+			f.Add(chain.ChainID - 1)
+		}
+		if chain.ChainID < math.MaxUint64 {
+			f.Add(chain.ChainID + 1)
+		}
 	}
 	f.Add(uint64(0))
 	f.Add(uint64(math.MaxUint64))
 	f.Fuzz(func(t *testing.T, id uint64) {
-		if got, want := chains.GetChainByID(id), chains.ChainByID[id]; got != want {
+		want := linearLookup(id)
+		if got := chains.ChainByID[id]; got != want {
+			t.Fatalf("ChainByID[%d] = %p, linear scan = %p", id, got, want)
+		}
+		if got := chains.GetChainByID(id); got != want {
 			t.Fatalf("lookup(%d) = %p, want %p", id, got, want)
 		}
 	})
@@ -149,17 +168,9 @@ func FuzzGetChainByID(f *testing.F) {
 // search, the map index and a linear scan must agree on every registered ID, on
 // both neighbors of every registered ID, and on the benchmark's miss IDs.
 func lookupParity(index map[uint64]*chains.Chain) error {
-	linear := func(id uint64) *chains.Chain {
-		for i := range chains.AllChains {
-			if chains.AllChains[i].ChainID == id {
-				return &chains.AllChains[i]
-			}
-		}
-		return nil
-	}
 	for i, chain := range chains.AllChains {
 		for _, id := range []uint64{chain.ChainID - 1, chain.ChainID, chain.ChainID + 1, math.MaxUint64 - uint64(i)} {
-			want := linear(id)
+			want := linearLookup(id)
 			if got := chains.GetChainByID(id); got != want {
 				return fmt.Errorf("GetChainByID(%d) = %p, linear scan = %p", id, got, want)
 			}

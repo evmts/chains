@@ -105,4 +105,10 @@ theorem httpRpcs_stripTemplateRpcs_sound (rpcs : List String) :
   exact ⟨httpRpcs_sound _ url hmem,
     httpRpcs_preserves_template_free _ (stripTemplateRpcs_sound rpcs) url hmem⟩
 
+/-- The two filters keep exactly the template-free HTTP(S) URLs from the input. -/
+theorem httpRpcs_stripTemplateRpcs_mem_iff (rpcs : List String) (url : String) :
+    url ∈ httpRpcs (stripTemplateRpcs rpcs) ↔
+      url ∈ rpcs ∧ isSafeRpc url = true ∧ isHttpRpc url = true := by
+  simp only [httpRpcs, stripTemplateRpcs, List.mem_filter, and_assoc]
+
 end ChainsFormal
