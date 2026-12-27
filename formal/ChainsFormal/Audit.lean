@@ -53,6 +53,7 @@ def requiredTheorems : List Name := [
   ``ChainsFormal.ts_eq_binarySearch,
   ``ChainsFormal.buildRegistry_unique_ids,
   ``ChainsFormal.registry_cross_language_parity,
+  ``ChainsFormal.registry_chainlist_lookup,
   ``ChainsFormal.Witness.demo_hit,
   ``ChainsFormal.Witness.demo_miss,
   ``ChainsFormal.Witness.demo_overlay_wins

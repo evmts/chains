@@ -136,4 +136,25 @@ theorem registry_cross_language_parity (compat ethereumLists chainlist : List Ch
   exact ⟨ts_eq_binarySearch _ hsorted hpos hsafe target,
     binarySearch_eq_lookupLinear _ hsorted target⟩
 
+/-- The highest-priority record is the actual result of both lookup models,
+    even when either lower layer contains a different record at that ID. -/
+theorem registry_chainlist_lookup (compat ethereumLists chainlist : List ChainRecord)
+    (hcompat : ∀ c ∈ compat, ValidId c) (heth : ∀ c ∈ ethereumLists, ValidId c)
+    (hchainlist : ∀ c ∈ chainlist, ValidId c)
+    (hdistinct : chainlist.Pairwise (fun a b => a.chainId ≠ b.chainId))
+    (c : ChainRecord) (hc : c ∈ chainlist) :
+    tsGetChainById (buildRegistry compat ethereumLists chainlist) (.int (c.chainId : Int)) =
+        some c ∧
+      binarySearch (buildRegistry compat ethereumLists chainlist) c.chainId = some c := by
+  obtain ⟨hts, hbinary⟩ := registry_cross_language_parity compat ethereumLists chainlist
+    hcompat heth hchainlist c.chainId
+  have hmem : c ∈ buildRegistry compat ethereumLists chainlist := by
+    simpa only [buildRegistry, List.mem_toArray] using
+      buildRegistryList_chainlist_wins compat ethereumLists chainlist hdistinct c hc
+  obtain ⟨i, hi, hget⟩ := Array.getElem_of_mem hmem
+  have hlookup := (lookupLinear_bijection _
+    (buildRegistry_strictlySorted compat ethereumLists chainlist) c.chainId c).mpr
+      ⟨i, hi, hget, rfl⟩
+  exact ⟨hts.trans (hbinary.trans hlookup), hbinary.trans hlookup⟩
+
 end ChainsFormal
