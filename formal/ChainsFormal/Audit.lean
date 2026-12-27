@@ -43,6 +43,7 @@ def requiredTheorems : List Name := [
   ``ChainsFormal.isSafeRpc_false_of_template,
   ``ChainsFormal.stripTemplateRpcs_sound,
   ``ChainsFormal.stripTemplateRpcs_complete,
+  ``ChainsFormal.stripTemplateRpcs_eq_self_iff,
   ``ChainsFormal.stripTemplateRpcs_idempotent,
   ``ChainsFormal.httpRpcs_stripTemplateRpcs_sound,
   ``ChainsFormal.mergeOverlay_preserves_sorted,

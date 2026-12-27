@@ -92,6 +92,16 @@ theorem demo_template_rejected :
 theorem demo_plain_accepted : hasTemplateChars ['h', 't', 't', 'p', 's', ':', '/', '/', 'x'] = false := by
   decide
 
+/-- The generation guard allows literal dollars and closing braces.
+    The repeated endpoint also keeps its position. -/
+theorem demo_literal_rpc_list :
+    stripTemplateRpcs ["https://fixture/$", "https://fixture/}", "https://fixture/$"] =
+      ["https://fixture/$", "https://fixture/}", "https://fixture/$"] := by
+  apply (stripTemplateRpcs_eq_self_iff _).mpr
+  intro url mem
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at mem
+  rcases mem with rfl | rfl | rfl <;> decide
+
 /-- Overlay precedence on a shared chain ID: the overlay record is present and the
     base record it replaced is not. -/
 theorem demo_overlay_wins :

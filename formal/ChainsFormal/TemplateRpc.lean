@@ -58,6 +58,33 @@ theorem stripTemplateRpcs_complete (rpcs : List String) (url : String)
   rw [stripTemplateRpcs, List.mem_filter]
   exact ⟨hmem, by simp [isSafeRpc, hclean]⟩
 
+/-- The character scanner is exact, including for non-ASCII strings. -/
+theorem hasTemplateChars_false_iff (cs : List Char) :
+    hasTemplateChars cs = false ↔ '{' ∉ cs := by
+  induction cs with
+  | nil => simp [hasTemplateChars]
+  | cons ch rest ih =>
+    by_cases h : ch = '{'
+    · simp [hasTemplateChars, h]
+    · simp [hasTemplateChars, h, Ne.symm h, ih]
+
+/-- The generation guard accepts exactly the lists left unchanged by
+    normalization. This preserves order and duplicates, not just membership. -/
+theorem stripTemplateRpcs_eq_self_iff (urls : List String) :
+    stripTemplateRpcs urls = urls ↔ ∀ url ∈ urls, '{' ∉ url.toList := by
+  constructor
+  · intro h url mem
+    exact (hasTemplateChars_false_iff _).mp
+      (stripTemplateRpcs_sound urls url (by rw [h]; exact mem))
+  · intro clean
+    induction urls with
+    | nil => rfl
+    | cons url rest ih =>
+      have keep := (hasTemplateChars_false_iff _).mpr (clean url (by simp))
+      have tail := ih (fun u hu => clean u (List.mem_cons_of_mem _ hu))
+      simp only [stripTemplateRpcs] at tail ⊢
+      rw [List.filter_cons_of_pos (by simp [isSafeRpc, keep]), tail]
+
 /-- Filter idempotence: stripping template RPCs twice yields the exact same list. -/
 theorem stripTemplateRpcs_idempotent (rpcs : List String) :
     stripTemplateRpcs (stripTemplateRpcs rpcs) = stripTemplateRpcs rpcs := by

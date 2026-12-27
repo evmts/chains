@@ -131,7 +131,7 @@ Every number in this table was produced by one run of the listed command in a 4-
 
 | Layer                 | Command                                           | Result                                                                                                                                                                           |
 | --------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Lean 4 proofs         | `cd formal && lake build`                         | 77 theorems in 10 modules; build-time audit checks 104 theorem constants: 0 `sorry`, axioms limited to `propext`, `Classical.choice`, `Quot.sound`                               |
+| Lean 4 proofs         | `cd formal && lake build`                         | 98 theorems in 10 modules; build-time audit checks 125 theorem constants: 0 `sorry`, axioms limited to `propext`, `Classical.choice`, `Quot.sound`                               |
 | SMT proofs (Z3)       | `python3 verify/smt/run_smt_suite.py --check`     | 17 theorems `unsat` (13 source-pinned, 4 over the shipped 3,262-ID table), 16 vacuity checks `sat`, 15 source pins, ID tables identical across TS, JS, Zig, Go and `data/*.json` |
 | SMT fail-closed test  | `python3 verify/smt/run_smt_suite.py --self-test` | 16 of 16 mutation checks pass (mutated pin, drifted source, overflowing midpoint, vacuous hypotheses, duplicate ID, unsorted table, solver error)                                |
 | Differential oracle   | `bun run test:differential`                       | 200,000 queries x 4 implementations (Lean model, TypeScript, Zig, Go): 43,405 hits, 156,595 misses, 0 divergences                                                                |
@@ -150,7 +150,7 @@ Every number in this table was produced by one run of the listed command in a 4-
 - soundness and completeness of the exact Zig/Go half-open binary search, its equality with the index, an overflow-free midpoint, and a probe bound of `k` for fewer than `2^k` chains (`BinarySearch`);
 - that the TypeScript guard-plus-index lookup equals the Zig/Go binary search on every unsigned chain ID (`TsGuard`, `Parity`);
 - that the three-layer merge is strictly sorted, that the overlay wins on shared IDs, and that every merged record comes from a layer (`Merge`, `Parity`);
-- soundness, completeness and idempotence of `${...}` and `{...}` template-RPC stripping, and that the HTTP(S) filter keeps the result template-free (`TemplateRpc`);
+- that template-RPC stripping leaves the entire list unchanged exactly when no URL contains an opening brace, and that the HTTP(S) filter keeps the result template-free (`TemplateRpc`);
 - concrete hits, misses and overlays derived from the general theorems, so none of them is vacuous (`Witness`).
 
 `Audit.lean` runs at build time and fails `lake build` if any theorem depends on `sorryAx` or a non-standard axiom, or if a headline theorem is renamed or removed.
