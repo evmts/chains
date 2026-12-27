@@ -1,6 +1,8 @@
 # VibeLang Zig pilot for chains
 
-The [manifest](../vibelang-zig.json) describes 1 regions on [the baseline](https://github.com/evmts/chains/tree/c36f29f0f624390407e11a0487cd75ec4fefe687). Each declaration expands into the existing Zig at the specified lines. This is an opt-in experiment. The ordinary build still uses the tracked Zig directly.
+The [manifest](../vibelang-zig.json) describes one region on [the baseline](https://github.com/evmts/chains/tree/c36f29f0f624390407e11a0487cd75ec4fefe687). Each declaration expands into the existing Zig at the specified lines. This is an opt-in experiment. The ordinary build still uses the tracked Zig directly.
+
+The first declaration in [chain.vzig](chain.vzig) is `chain ETH 1`. Its layout and field checks come from the form in the manifest.
 
 ## Reproduce
 
