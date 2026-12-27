@@ -360,7 +360,8 @@ test("generator rejects unsupported argument combinations before catalog access"
 
 test("quoted names and control characters survive generated string literals", async () => {
   await withCatalog(async ({ write, generate, dir, read }) => {
-    const name = 'A "quoted" label\nwith\ttabs\\and\u0001controls';
+    const name =
+      'A "quoted" label\nwith\ttabs\\and\u0001controls\u2028line\u2029end';
     await write("chainlist", { revision, chains: [{ ...row(5), name }] });
     generate();
     await Bun.write(
@@ -373,5 +374,27 @@ test("quoted names and control characters survive generated string literals", as
         String.raw`A \"quoted\" label\nwith\ttabs\\and\x01controls`,
       );
     }
+    // Compare UTF-8 bytes without relying on either target's literal escaping.
+    const bytes = new TextEncoder().encode(name).join(", ");
+    await Bun.write(
+      join(dir, "src", "consumer_test.go"),
+      `package chains
+import "testing"
+func TestName(t *testing.T) {
+    if got := GetChainByID(5).Name; got != string([]byte{${bytes}}) {
+        t.Fatalf("unexpected name: %q", got)
+    }
+}`,
+    );
+    run(dir, "go", "test", "src/chains.go", "src/consumer_test.go");
+    await Bun.write(
+      join(dir, "consumer.zig"),
+      `const chains = @import("src/chains.zig");
+test "generated name" {
+    const expected = [_]u8{ ${bytes} };
+    try @import("std").testing.expectEqualStrings(&expected, chains.getChainById(5).?.name);
+}`,
+    );
+    run(dir, "zig", "test", "consumer.zig");
   });
 }, 120000);
