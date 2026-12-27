@@ -24,7 +24,7 @@ See [docs/architecture.md](docs/architecture.md) for the complete dataflow, merg
 
 ## Toolchains
 
-- **Bun**: `1.4.1` (all TS scripts, tests, fuzzing, benchmarks, formatting).
+- **Bun**: `1.4.5` (all TS scripts, tests, fuzzing, benchmarks, formatting).
 - **Zig**: `0.17.1` (`zig fmt`, `zig build`, `zig build test`, `zig build fuzz`, `zig build bench`).
 - **Go**: `1.23.4+` (`gofmt`, `go vet`, `go test`, Go native fuzzing & benchmarks).
 - **Lean 4**: `leanprover/lean4:v4.35.0` (`formal/` proofs and the `chains_oracle` executable, `-DwarningAsError=true`, zero `sorry`, zero custom axioms, enforced at build time by `formal/ChainsFormal/Audit.lean`).
@@ -48,7 +48,7 @@ go vet ./...
 go build ./...
 
 # 2. Unit, property, and e2e tests
-bun run test
+bun run test # Unit, registry, snapshot, workflow and oracle diagnostics.
 bun run test:property
 bun run test:skill
 bun run test:e2e

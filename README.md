@@ -111,7 +111,7 @@ go vet ./...
 ```
 
 ```sh
-bun run test
+bun run test # Unit, registry, snapshot, workflow and oracle diagnostics.
 bun run test:property
 bun run test:fuzz
 bun run test:skill # Runs the examples in skills/tevm-chains/SKILL.md.
@@ -124,6 +124,8 @@ zig build run    # Runs the Zig example against the public module.
 ```
 
 ### Verification, testing, safety audit and benchmarks
+
+The table records historical results. For current counts, use `python3 scripts/check-safety-audit.py --stats` and `go test -v ./src -run "^FuzzGetChainByID$"`. The current build requires Zig 0.17.1 or later.
 
 Every number in this table was produced by one run of the listed command in a 4-vCPU Linux x86-64 container on 2026-12-06 (Bun 1.4.4, Zig 0.15.2, Go 1.26.10, Lean 4.35.0, Z3 4.8.12).
 

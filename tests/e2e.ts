@@ -140,10 +140,13 @@ const id: 8453 = CHAIN_ID_BASE8453;
 export const supportedChains: Record<typeof id, Chain> = { [id]: base8453 };
 `,
   );
-  run(
-    [process.execPath, "install", "--ignore-scripts", "--omit=peer"],
-    consumer,
-  );
+  run([process.execPath, "install", "--ignore-scripts"], consumer);
+  if (
+    await Bun.file(
+      join(consumer, "node_modules/typescript/package.json"),
+    ).exists()
+  )
+    throw new Error("A runtime install unexpectedly installed TypeScript");
   const tsc = [
     process.execPath,
     join(root, "node_modules/typescript/bin/tsc"),
