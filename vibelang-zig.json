@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "forms": {
+    "chain": {
+      "fields": {
+        "slug": "word",
+        "id": "u64"
+      },
+      "key": "id",
+      "emit": "pub const CHAIN_ID_${slug}_$id: u64 = $id;\n"
+    }
+  },
+  "regions": [
+    {
+      "source": "vibelang-zig/chain.vzig",
+      "file": "src/chains.zig",
+      "form": "chain",
+      "start": 28,
+      "lines": 3258
+    }
+  ]
+}
