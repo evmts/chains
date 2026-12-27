@@ -170,6 +170,12 @@ try {
     [ORACLE, compatPath, ethPath, chainlistPath, queriesPath],
     "Lean oracle",
   );
+  if (lean.length === 0)
+    throw new Error("Lean oracle returned no registry header");
+  if (lean.length !== queries.length + 1)
+    throw new Error(
+      `Lean answered ${lean.length - 1} of ${queries.length} queries`,
+    );
   run(["zig", "build"], "zig build");
   const zig = run(
     [join(root, "zig-out/bin/chains-lookup"), queriesPath],
@@ -208,8 +214,6 @@ try {
         `${label} answered ${lines.length - 1} of ${queries.length} queries`,
       );
   }
-  if (lean.length !== queries.length + 1)
-    fail(`Lean answered ${lean.length - 1} of ${queries.length} queries`);
 
   let hits = 0;
   let misses = 0;

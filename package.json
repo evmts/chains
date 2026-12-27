@@ -35,7 +35,7 @@
     "lint": "prettier --check README.md AGENTS.md CLAUDE.md SAFETY.md docs skills index.ts package.json \"tsconfig*.json\" .github/workflows .agents/uphill/uphill.yaml .agents/uphill/metrics scripts tests bench",
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",
-    "test": "bun test tests/unit.test.ts",
+    "test": "bun test tests/unit.test.ts tests/registry.test.ts tests/update-snapshots.test.ts tests/workflows.test.ts tests/differential.test.ts",
     "test:property": "bun test tests/property.test.ts",
     "test:fuzz": "bun test tests/fuzz.test.ts",
     "test:skill": "bun test tests/skill.test.ts",
@@ -50,9 +50,6 @@
     "@types/bun": "1.4.5",
     "prettier": "3.10.3",
     "typescript": "6.0.3"
-  },
-  "peerDependencies": {
-    "typescript": "^5 || ^6"
   },
   "packageManager": "bun@1.4.5"
 }
