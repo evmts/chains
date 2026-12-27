@@ -111,4 +111,40 @@ theorem httpRpcs_stripTemplateRpcs_mem_iff (rpcs : List String) (url : String) :
       url ∈ rpcs ∧ isSafeRpc url = true ∧ isHttpRpc url = true := by
   simp only [httpRpcs, stripTemplateRpcs, List.mem_filter, and_assoc]
 
+/-- Sanitizing chunks independently preserves order across chunk boundaries. -/
+theorem stripTemplateRpcs_append (a b : List String) :
+    stripTemplateRpcs (a ++ b) = stripTemplateRpcs a ++ stripTemplateRpcs b := by
+  simp [stripTemplateRpcs]
+
+/-- The HTTP projection may run before sanitization without changing order
+    or multiplicity, including repeated endpoints. -/
+theorem httpRpcs_strip_commute (urls : List String) :
+    httpRpcs (stripTemplateRpcs urls) = stripTemplateRpcs (httpRpcs urls) := by
+  unfold httpRpcs stripTemplateRpcs
+  simp only [List.filter_filter]
+  congr 1
+  funext url
+  exact Bool.and_comm _ _
+
+theorem httpRpcs_idempotent (urls : List String) :
+    httpRpcs (httpRpcs urls) = httpRpcs urls := by
+  unfold httpRpcs
+  induction urls with
+  | nil => rfl
+  | cons url rest ih =>
+    cases h : isHttpRpc url <;> simp [h, ih]
+
+/-- A second generation pass over already projected RPCs is a no-op. -/
+theorem projected_rpcs_fixed (urls : List String) :
+    httpRpcs (stripTemplateRpcs (httpRpcs (stripTemplateRpcs urls))) =
+      httpRpcs (stripTemplateRpcs urls) := by
+  rw [← httpRpcs_strip_commute (stripTemplateRpcs urls),
+    stripTemplateRpcs_idempotent, httpRpcs_idempotent]
+
+/-- Endpoint selection can only shorten a record's RPC list. -/
+theorem projected_rpcs_length (urls : List String) :
+    (httpRpcs (stripTemplateRpcs urls)).length ≤ urls.length := by
+  unfold httpRpcs stripTemplateRpcs
+  exact Nat.le_trans (List.length_filter_le isHttpRpc _) (List.length_filter_le isSafeRpc urls)
+
 end ChainsFormal

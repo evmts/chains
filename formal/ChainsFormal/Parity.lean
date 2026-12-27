@@ -157,4 +157,72 @@ theorem registry_chainlist_lookup (compat ethereumLists chainlist : List ChainRe
       ⟨i, hi, hget, rfl⟩
   exact ⟨hts.trans (hbinary.trans hlookup), hbinary.trans hlookup⟩
 
+/-- A successful lookup cannot synthesize a hybrid record from two layers. -/
+theorem registry_lookup_provenance (compat eth top : List ChainRecord) (id : Nat)
+    (c : ChainRecord) (hit : binarySearch (buildRegistry compat eth top) id = some c) :
+    c ∈ compat ∨ c ∈ eth ∨ c ∈ top := by
+  obtain ⟨i, hi, hget, _⟩ := binarySearch_sound _ _ hit
+  have hmem : c ∈ buildRegistry compat eth top := by
+    rw [← hget]
+    exact Array.getElem_mem hi
+  have hlist : c ∈ buildRegistryList compat eth top := by
+    simpa only [buildRegistry, List.mem_toArray] using hmem
+  exact buildRegistryList_forall (fun x => x ∈ compat ∨ x ∈ eth ∨ x ∈ top)
+    compat eth top (fun _ h => Or.inl h) (fun _ h => Or.inr (Or.inl h))
+    (fun _ h => Or.inr (Or.inr h)) c hlist
+
+/-- Absence from all three inputs proves a miss in the generated registry. -/
+theorem registry_lookup_missing (compat eth top : List ChainRecord) (id : Nat)
+    (absent : ∀ c : ChainRecord, (c ∈ compat ∨ c ∈ eth ∨ c ∈ top) → c.chainId ≠ id) :
+    binarySearch (buildRegistry compat eth top) id = none := by
+  cases h : binarySearch (buildRegistry compat eth top) id with
+  | none => rfl
+  | some c =>
+    obtain ⟨_, _, _, hid⟩ := binarySearch_sound _ _ h
+    exact False.elim (absent c (registry_lookup_provenance compat eth top id c h) hid)
+
+/-- A surviving member is returned in full by both implementations. -/
+theorem registry_member_lookup (compat eth top : List ChainRecord)
+    (hc : ∀ c ∈ compat, ValidId c) (he : ∀ c ∈ eth, ValidId c) (ht : ∀ c ∈ top, ValidId c)
+    (c : ChainRecord) (mem : c ∈ buildRegistryList compat eth top) :
+    tsGetChainById (buildRegistry compat eth top) (.int (c.chainId : Int)) = some c ∧
+      binarySearch (buildRegistry compat eth top) c.chainId = some c := by
+  obtain ⟨hts, hbinary⟩ := registry_cross_language_parity compat eth top hc he ht c.chainId
+  have hmem : c ∈ buildRegistry compat eth top := by
+    simpa only [buildRegistry, List.mem_toArray] using mem
+  obtain ⟨i, hi, hget⟩ := Array.getElem_of_mem hmem
+  have hit := (lookupLinear_bijection _ (buildRegistry_strictlySorted compat eth top)
+    c.chainId c).mpr ⟨i, hi, hget, rfl⟩
+  exact ⟨hts.trans (hbinary.trans hit), hbinary.trans hit⟩
+
+/-- With no top-layer override, the middle layer is the actual lookup result. -/
+theorem registry_ethereum_lookup (compat eth top : List ChainRecord)
+    (hc : ∀ c ∈ compat, ValidId c) (he : ∀ c ∈ eth, ValidId c) (ht : ∀ c ∈ top, ValidId c)
+    (distinct : eth.Pairwise (fun a b => a.chainId ≠ b.chainId)) (c : ChainRecord)
+    (mem : c ∈ eth) (fresh : ∀ x ∈ top, x.chainId ≠ c.chainId) :
+    tsGetChainById (buildRegistry compat eth top) (.int (c.chainId : Int)) = some c ∧
+      binarySearch (buildRegistry compat eth top) c.chainId = some c :=
+  registry_member_lookup compat eth top hc he ht c
+    (buildRegistryList_ethereumLists_kept compat eth top distinct c mem fresh)
+
+/-- Removed upstream records can still be looked up by their original IDs. -/
+theorem registry_compat_lookup (compat eth top : List ChainRecord)
+    (hc : ∀ c ∈ compat, ValidId c) (he : ∀ c ∈ eth, ValidId c) (ht : ∀ c ∈ top, ValidId c)
+    (distinct : compat.Pairwise (fun a b => a.chainId ≠ b.chainId)) (c : ChainRecord)
+    (mem : c ∈ compat) (fe : ∀ x ∈ eth, x.chainId ≠ c.chainId)
+    (ft : ∀ x ∈ top, x.chainId ≠ c.chainId) :
+    tsGetChainById (buildRegistry compat eth top) (.int (c.chainId : Int)) = some c ∧
+      binarySearch (buildRegistry compat eth top) c.chainId = some c :=
+  registry_member_lookup compat eth top hc he ht c
+    (buildRegistryList_compat_kept compat eth top distinct c mem fe ft)
+
+/-- A different low-priority record at the winning ID cannot remain in the table. -/
+theorem registry_shadowed_record_absent (compat eth top : List ChainRecord)
+    (distinct : top.Pairwise (fun a b => a.chainId ≠ b.chainId)) (winner old : ChainRecord)
+    (mem : winner ∈ top) (same : old.chainId = winner.chainId) (different : old ≠ winner) :
+    old ∉ buildRegistryList compat eth top := by
+  intro hold
+  exact different (listStrictlySorted_unique _ (buildRegistryList_sorted compat eth top)
+    old winner hold (buildRegistryList_chainlist_wins compat eth top distinct winner mem) same)
+
 end ChainsFormal

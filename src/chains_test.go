@@ -8,6 +8,7 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"github.com/evmts/chains/src"
 )
@@ -236,6 +237,63 @@ func BenchmarkLookup(b *testing.B) {
 			b.Fatal("miss benchmark returned a chain")
 		}
 	})
+	// Query patterns typical of consumer code. Validate every query against
+	// the linear oracle before timing, including gaps not in the smoke gate.
+	var gaps, wide, mixed []uint64
+	for i, row := range chains.AllChains {
+		if row.ChainID > math.MaxUint32 {
+			wide = append(wide, row.ChainID)
+		}
+		if i == 0 {
+			continue
+		}
+		lower := chains.AllChains[i-1].ChainID
+		if row.ChainID-lower > 1 {
+			gap := lower + (row.ChainID-lower)/2
+			gaps = append(gaps, gap)
+			mixed = append(mixed, lower, gap, row.ChainID)
+		}
+	}
+	for _, workload := range []struct {
+		name    string
+		ids     []uint64
+		indexed bool
+	}{
+		{"MapMiss", gaps, true},
+		{"BinaryInteriorMiss", gaps, false},
+		{"BinaryMixed", mixed, false},
+		{"MapMixed", mixed, true},
+		{"BinaryWideID", wide, false},
+		{"BinaryHotSet", []uint64{chains.ChainIDETH1, chains.ChainIDBASE8453, chains.ChainIDOETH10, chains.ChainIDARB142161}, false},
+	} {
+		b.Run(workload.name, func(b *testing.B) {
+			ids := workload.ids
+			if len(ids) == 0 {
+				b.Fatal("empty query workload")
+			}
+			lookup := chains.GetChainByID
+			if workload.indexed {
+				lookup = func(id uint64) *chains.Chain { return chains.ChainByID[id] }
+			}
+			want := make([]*chains.Chain, len(ids))
+			for i, id := range ids {
+				want[i] = linearLookup(id)
+				if lookup(id) != want[i] {
+					b.Fatalf("lookup mismatch for %d", id)
+				}
+			}
+			b.ReportAllocs()
+			b.ResetTimer()
+			for i := 0; i < b.N; i++ {
+				lookupResult = lookup(ids[i%len(ids)])
+			}
+			b.StopTimer()
+			if lookupResult != want[(b.N-1)%len(ids)] {
+				b.Fatal("final lookup diverged")
+			}
+		})
+	}
+
 }
 
 func TestDigitPrefixedRecordsAreExported(t *testing.T) {
@@ -248,4 +306,118 @@ func TestDigitPrefixedRecordsAreExported(t *testing.T) {
 			t.Errorf("exported record differs from lookup for %d", id)
 		}
 	}
+}
+
+func TestChainJSONUsesDocumentedConsumerKeys(t *testing.T) {
+	value := chains.Chain{Name: "Test", Chain: "TEST", ChainID: 23, NetworkID: 0, ShortName: "t", RPC: []string{}, NativeCurrency: chains.NativeCurrency{Name: "Coin", Symbol: "C", Decimals: 0}}
+	data, err := json.Marshal(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got map[string]any
+	if err := json.Unmarshal(data, &got); err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]any{"name": "Test", "chain": "TEST", "chainId": float64(23), "networkId": float64(0), "shortName": "t", "rpc": []any{}, "nativeCurrency": map[string]any{"name": "Coin", "symbol": "C", "decimals": float64(0)}}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("unexpected consumer JSON %s", data)
+	}
+}
+
+func TestExplorerJSONDistinguishesAbsentAndExplicitStandard(t *testing.T) {
+	empty := ""
+	got, err := json.Marshal([]chains.Explorer{{Name: "a", URL: "a"}, {Name: "b", URL: "b", Standard: &empty}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != `[{"name":"a","url":"a"},{"name":"b","url":"b","standard":""}]` {
+		t.Fatalf("unexpected explorer JSON %s", got)
+	}
+}
+
+func TestConsumerJSONRetainsMaximumNumericFields(t *testing.T) {
+	const data = `{"chainId":9007199254740991,"networkId":9007199254740990,"nativeCurrency":{"decimals":255}}`
+	var value chains.Chain
+	if err := json.Unmarshal([]byte(data), &value); err != nil {
+		t.Fatal(err)
+	}
+	if value.ChainID != 9007199254740991 || value.NetworkID != 9007199254740990 || value.NativeCurrency.Decimals != 255 {
+		t.Fatalf("numeric field loss: %#v", value)
+	}
+}
+
+func TestConsumerJSONRejectsDecimalOverflow(t *testing.T) {
+	var value chains.Chain
+	if err := json.Unmarshal([]byte(`{"nativeCurrency":{"decimals":256}}`), &value); err == nil {
+		t.Fatal("expected overflow error")
+	}
+}
+
+func TestChainIndexSerializesAsDecimalKeyedObject(t *testing.T) {
+	data, err := json.Marshal(chains.ChainByID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var index map[string]chains.Chain
+	if err := json.Unmarshal(data, &index); err != nil {
+		t.Fatal(err)
+	}
+	if len(index) != len(chains.AllChains) {
+		t.Fatalf("wrong index size %d", len(index))
+	}
+	for _, row := range chains.AllChains {
+		key := fmt.Sprint(row.ChainID)
+		if index[key].ChainID != row.ChainID {
+			t.Fatalf("missing decimal key %s", key)
+		}
+	}
+}
+
+func TestParityGateRejectsValueCopyAtCanonicalPointer(t *testing.T) {
+	index := make(map[uint64]*chains.Chain, len(chains.ChainByID))
+	for id, chain := range chains.ChainByID {
+		index[id] = chain
+	}
+	clone := chains.AllChains[0]
+	index[clone.ChainID] = &clone
+	if err := lookupParity(index); err == nil {
+		t.Fatal("detached equivalent record should fail the pointer parity check")
+	}
+}
+
+func TestParityGateRejectsSpuriousHitAtUpperMiss(t *testing.T) {
+	index := make(map[uint64]*chains.Chain, len(chains.ChainByID))
+	for id, chain := range chains.ChainByID {
+		index[id] = chain
+	}
+	index[math.MaxUint64] = &chains.AllChains[0]
+	if err := lookupParity(index); err == nil {
+		t.Fatal("unregistered ID should be a miss")
+	}
+}
+
+func FuzzChainJSONRoundTrip(f *testing.F) {
+	f.Add(uint64(1), uint64(0), uint8(18), "Ethereum", "ETH", true)
+	f.Add(uint64(9007199254740991), uint64(42), uint8(255), "⚡", "币", false)
+	f.Fuzz(func(t *testing.T, id, network uint64, decimals uint8, name, symbol string, info bool) {
+		if !utf8.ValidString(name) || !utf8.ValidString(symbol) {
+			return
+		}
+		row := chains.Chain{ChainID: id, NetworkID: network, Name: name, RPC: []string{}, NativeCurrency: chains.NativeCurrency{Decimals: decimals, Symbol: symbol}}
+		if info {
+			row.InfoURL = &name
+			row.Explorers = []chains.Explorer{{Name: name, Standard: &symbol}}
+		}
+		data, err := json.Marshal(row)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var result chains.Chain
+		if err := json.Unmarshal(data, &result); err != nil {
+			t.Fatal(err)
+		}
+		if !reflect.DeepEqual(result, row) {
+			t.Fatalf("round trip changed record %#v to %#v", row, result)
+		}
+	})
 }

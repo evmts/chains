@@ -1,7 +1,9 @@
+import { missingIds } from "../bench/misses";
 import { planSymbols } from "../scripts/symbols";
 import { expect, setDefaultTimeout, test } from "bun:test";
 import { allChains, chainById, getChainById } from "../index";
 import {
+  parseSnapshot,
   normalizeEthereumListsEntry,
   normalizeRegistryEntry,
   readRegistryEntry,
@@ -283,5 +285,145 @@ test("fuzz: readRegistryEntry rejects non-literals, prototype pollution, and inv
         readRegistryEntry(`export const data = { ${garbage}`, `bad-${i}.js`),
       ).toThrow();
     }
+  }
+});
+
+test("fuzz: persisted symbol ownership is stable across permutations of colliding primaries", () => {
+  const rng = makePrng(SEED ^ 0x67);
+  for (let i = 0; i < Math.max(100, Math.floor(ITERATIONS / 10)); i++) {
+    const stem = "slug" + rng.nextRange(100000);
+    const tail = 1 + rng.nextRange(9);
+    const records = [
+      { ...allChains[0]!, chainId: tail, shortName: stem + "12" },
+      { ...allChains[0]!, chainId: 20 + tail, shortName: stem + "1" },
+      { ...allChains[0]!, chainId: 120 + tail, shortName: stem },
+    ];
+    const entries = records.map((row) => [row.chainId, row] as const);
+    const first = planSymbols(import.meta.dir, new Map(entries), {
+      shortNames: {},
+    });
+    const second = planSymbols(import.meta.dir, new Map(entries.reverse()), {
+      shortNames: {},
+      symbolOwners: first.owners,
+    });
+    expect(first.owners).toBeDefined();
+    expect(second.owners).toBeUndefined();
+    for (const lang of ["go", "ts", "zig"] as const) {
+      const symbols = first.symbols(lang);
+      const replay = second.symbols(lang);
+      const names = new Set<string>();
+      for (const row of records) {
+        const pair = symbols.get(row);
+        expect(replay.get(row)).toEqual(pair);
+        names.add(pair.record);
+        names.add(pair.id);
+      }
+      expect(names.size).toBe(2 * records.length);
+    }
+  }
+});
+
+test("fuzz: historical aliases are unique within a language and never shadow a primary", () => {
+  const rng = makePrng(SEED ^ 0x77);
+  for (let i = 0; i < Math.max(200, Math.floor(ITERATIONS / 5)); i++) {
+    const chain = rng.pick(allChains);
+    const name = randomString(rng, 20);
+    const shortNames = {
+      [chain.chainId]: [
+        name,
+        name.toUpperCase(),
+        name,
+        chain.shortName,
+        name.toLowerCase(),
+      ],
+    };
+    const p = planSymbols(import.meta.dir, new Map([[chain.chainId, chain]]), {
+      shortNames,
+    });
+    for (const lang of ["ts", "go", "zig"] as const) {
+      const s = p.symbols(lang);
+      const names = new Set(Object.values(s.get(chain)));
+      for (const alias of s.aliases) {
+        expect(alias.target).toEqual(s.get(chain));
+        for (const token of [alias.id, alias.record]) {
+          if (token === undefined) continue;
+          expect(names.has(token)).toBe(false);
+          names.add(token);
+        }
+      }
+    }
+  }
+});
+
+test("fuzz: normalization is idempotent and independent of which source supplied the same RPC data", () => {
+  const rng = makePrng(SEED ^ 0x87);
+  for (let i = 0; i < Math.max(200, Math.floor(ITERATIONS / 4)); i++) {
+    const chainId = rng.nextRange(10000000) + 1;
+    const shortName = randomString(rng, 12);
+    const rpc = Array.from({ length: rng.nextRange(10) }, () => {
+      const url = "https://example.org/" + randomString(rng, 18, "abc$%{}09");
+      return rng.nextRange(2) ? url : { url, tracking: "none" };
+    });
+    const entry = {
+      name: "fixture",
+      shortName,
+      chainId,
+      rpc,
+      nativeCurrency: {
+        name: "Coin",
+        symbol: "C",
+        decimals: rng.nextRange(256),
+      },
+    };
+    const file = "chainid-" + chainId + ".js";
+    const normalized = normalizeRegistryEntry(structuredClone(entry), file);
+    const eth = normalizeEthereumListsEntry(
+      structuredClone(entry),
+      "eip155-" + chainId + ".json",
+    );
+    expect(normalized).toEqual(eth);
+    expect(normalizeRegistryEntry(structuredClone(normalized), file)).toEqual(
+      normalized,
+    );
+  }
+});
+
+test("fuzz: accepted snapshots round-trip through JSON and reject a planted interior duplicate", () => {
+  const rng = makePrng(SEED ^ 0x97);
+  for (let i = 0; i < Math.max(100, Math.floor(ITERATIONS / 10)); i++) {
+    const rows = Array.from(
+      { length: 3 + rng.nextRange(6) },
+      (_, position) => ({
+        ...allChains[0]!,
+        chainId: position * 1000 + rng.nextRange(999) + 1,
+        shortName: randomString(rng, 10),
+        rpc: [],
+      }),
+    );
+    const snapshot = { revision: "a".repeat(40), chains: rows };
+    expect(parseSnapshot(JSON.parse(JSON.stringify(snapshot)))).toEqual(
+      snapshot,
+    );
+    const k = 1 + rng.nextRange(rows.length - 1);
+    rows[k]!.chainId = rows[k - 1]!.chainId;
+    expect(() => parseSnapshot(snapshot)).toThrow(
+      "Duplicate or out-of-order chain ID " + rows[k]!.chainId,
+    );
+  }
+});
+
+test("fuzz: generated misses stay disjoint from occupied IDs in dense and sparse ranges", () => {
+  const rng = makePrng(SEED ^ 0xa7);
+  for (let i = 0; i < Math.max(100, Math.floor(ITERATIONS / 5)); i++) {
+    const ids = Array.from({ length: 1 + rng.nextRange(32) }, () =>
+      rng.nextRange(2)
+        ? rng.nextRange(50) + 1
+        : Number.MAX_SAFE_INTEGER - rng.nextRange(50),
+    );
+    const size = rng.nextRange(64);
+    const misses = missingIds(ids, size);
+    expect(new Set([...ids, ...misses]).size).toBe(new Set(ids).size + size);
+    expect(misses.every((id) => Number.isSafeInteger(id) && id > 0)).toBe(true);
+    expect(misses).toEqual(missingIds(ids, size + 1).slice(0, size));
   }
 });
