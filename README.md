@@ -235,3 +235,14 @@ The refresh commands and generator serialize local writers and stage replacement
 ### Retry an interrupted release
 
 Rerun the release workflow on the same verified commit. If the version exists, the job skips npm publication only when the registry reports that commit in `gitHead` and its tarball integrity matches a fresh local pack. A mismatch or missing metadata stops the job for manual review.
+
+## Checking the documented behavior
+
+The example tests run the skill’s TypeScript blocks and compare the printed lines with their comments.
+They check the constants table against the generated TypeScript, Zig and Go sources.
+The unit tests check that looking up `CHAIN_ID_FLR14` returns `flr14` and that ID zero returns `undefined`.
+
+After installing dependencies, run `bun test tests/skill.test.ts tests/unit.test.ts` from the repository root.
+
+See [skill.test.ts](tests/skill.test.ts) and [unit.test.ts](tests/unit.test.ts).
+Update this page in the same change as a [linked test](.smithers/doc-tests.json).

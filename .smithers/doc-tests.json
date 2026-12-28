@@ -1,0 +1,10 @@
+{
+  "README.md": [
+    "tests/skill.test.ts",
+    "tests/unit.test.ts"
+  ],
+  "skills/tevm-chains/SKILL.md": [
+    "tests/skill.test.ts",
+    "tests/unit.test.ts"
+  ]
+}

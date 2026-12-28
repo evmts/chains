@@ -144,3 +144,14 @@ Go prefixes record names that start with a digit with `Chain`. For example, `cha
 ## No MCP server
 
 This project ships no MCP server. A lookup is one local function call, and a server would add a process and tool schemas to do the same thing.
+
+## Checking the documented behavior
+
+The example tests run the skill’s TypeScript blocks and compare the printed lines with their comments.
+They check the constants table against the generated TypeScript, Zig and Go sources.
+The unit tests check that looking up `CHAIN_ID_FLR14` returns `flr14` and that ID zero returns `undefined`.
+
+After installing dependencies, run `bun test tests/skill.test.ts tests/unit.test.ts` from the repository root.
+
+See [skill.test.ts](https://github.com/evmts/chains/blob/main/tests/skill.test.ts) and [unit.test.ts](https://github.com/evmts/chains/blob/main/tests/unit.test.ts).
+Update this page in the same change as a [linked test](https://github.com/evmts/chains/blob/main/.smithers/doc-tests.json).
