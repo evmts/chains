@@ -28,10 +28,17 @@ const fuzzTargets =
   count("tests/differential.ts", /^function buildQueries\(/gm);
 lines.push(`fuzz-targets ${fuzzTargets}`);
 
-// 3. Parity gates in the benchmarks
+// 3. Parity gates in the benchmarks: the code that runs one, not its messages
+//    or a function nothing calls.
 const gates: [string, RegExp][] = [
-  ["bench/run.ts", /Parity gate:/],
-  ["src/bench.zig", /fn parityGate\(/],
+  [
+    "bench/run.ts",
+    /^for \(const workload of workloads\) \{(?:(?!^\})[\s\S])*?viaFunction !== viaLinear(?:(?!^\})[\s\S])*?throw new Error\(/m,
+  ],
+  [
+    "src/bench.zig",
+    /^pub fn main\([^\n]*\n(?:(?!^\})[^\n]*\n)*?\s*const \w+ = try parityGate\(\);/m,
+  ],
   [
     "src/chains_test.go",
     /func BenchmarkLookup\(b \*testing\.B\) \{\s+requireLookupParity\(b\)/,
@@ -39,7 +46,7 @@ const gates: [string, RegExp][] = [
 ];
 for (const [file, pattern] of gates) {
   lines.push(
-    pattern.test(readFileSync(file, "utf8"))
+    pattern.test(readFileSync(file, "utf8").replace(/^\s*\/\/.*$/gm, ""))
       ? `bench-parity-gate ${file} pass`
       : `bench-parity-gate ${file} fail note ${q("parity gate missing")}`,
   );

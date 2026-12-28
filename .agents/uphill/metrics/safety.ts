@@ -57,8 +57,10 @@ const production = [
 ].sort();
 for (const file of production) {
   const code = readFileSync(file, "utf8")
-    .replace(/\/\/.*$/gm, "")
-    .replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, '""');
+    // One pass, so the `//` in a URL does not hide the rest of its line.
+    .replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/.*$/gm, (match) =>
+      match.startsWith("/") ? "" : '""',
+    );
   const match = code.match(/\beval\(|\bnew Function\(|(?<![.\w])import\(/);
   lines.push(
     match

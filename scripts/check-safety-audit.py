@@ -165,6 +165,12 @@ def _blank(buf: list[str], start: int, end: int) -> None:
             buf[k] = " "
 
 
+# After one of these words a `/` starts a regex; after any other word it divides.
+REGEX_KEYWORDS = frozenset(
+    "await case delete do else extends in instanceof new of return throw typeof void yield".split()
+)
+
+
 def blank_ts(text: str) -> str:
     """Blank comments, string literals, template literal text and regex literals."""
     buf = list(text)
@@ -229,7 +235,9 @@ def blank_ts(text: str) -> str:
             i = skip_template(i + 1)
             last_significant = '"'
             continue
-        if ch == "/" and (last_significant == "" or last_significant in "(,=:[!&|?{};"):
+        word = re.search(r"(?<![\w$.])[a-z]+\s*$", "".join(buf[max(0, i - 32) : i])) if ch == "/" else None
+        after_keyword = word is not None and word.group().strip() in REGEX_KEYWORDS
+        if ch == "/" and (after_keyword or last_significant == "" or last_significant in "(,=:[!&|?{};"):
             # Regex literal: runs to the next unescaped `/` outside a character class.
             j = i + 1
             in_class = False
@@ -567,6 +575,14 @@ class SelfTest(unittest.TestCase):
         )
         ops = scan_source(source, "ts")[MODULE_SCOPE]
         self.assertEqual(ops, {"net": 2})
+
+    def test_ts_regex_after_a_keyword_does_not_hide_the_rest_of_the_line(self) -> None:
+        for before in ("return ", "return", "typeof ", "case "):
+            blanked = blank_ts(f"{before}/['\"]/.test(s) && load(s as Chain); // '\n")
+            self.assertIn("load(s as Chain)", blanked, before)
+        # After a value or a property, the same character divides.
+        self.assertIn("load(b / c)", blank_ts("x = total / 2 + load(b / c);\n"))
+        self.assertIn("load(b / c)", blank_ts("x = o.return / 2 + load(b / c);\n"))
 
     def test_ts_scopes_casts_and_throws(self) -> None:
         source = (

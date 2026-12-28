@@ -1067,7 +1067,10 @@ def main() -> int:
     if bad:
         print(f"FAIL: {len(bad)} quer{'y' if len(bad) == 1 else 'ies'} did not return the expected answer")
         return 1
-    print("OK: every theorem is unsat and every hypothesis set is sat")
+    if args.no_vacuity:
+        print("OK: every selected theorem is unsat (hypothesis sets not checked)")
+    else:
+        print("OK: every theorem is unsat and every hypothesis set is sat")
     return 0
 
 
