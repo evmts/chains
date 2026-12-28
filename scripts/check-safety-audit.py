@@ -88,6 +88,8 @@ SCAN_FILES: dict[str, dict[str, str]] = {
 EXCLUDED_FILES: dict[str, str] = {
     "src/chains.d.ts": "type declarations only; no executable statements",
     "src/chains_test.go": "Go test, fuzz and benchmark code",
+    "cmd/chains-lookup/stream_test.go": "Go CLI subprocess and failure-path tests",
+    "cmd/chains-lookup/stream_fuzz_test.go": "Go CLI stream fuzz harness",
     "src/fuzz.zig": "Zig fuzz harness",
     "src/records_test.zig": "Zig test code",
     "src/bench.zig": "Zig benchmark harness",
