@@ -176,6 +176,21 @@ try {
     throw new Error(
       `Lean answered ${lean.length - 1} of ${queries.length} queries`,
     );
+  const fields = lean[0]!.split("\t");
+  const [tag, leanSize, leanSorted, leanTemplates] = fields;
+  if (fields.length !== 4 || tag !== "#registry")
+    throw new Error(`Lean header malformed: ${lean[0]}`);
+  if (leanSize !== String(allChains.length))
+    throw new Error(
+      `Lean registry has ${leanSize} chains, TypeScript ${allChains.length}`,
+    );
+  if (leanSorted !== "1")
+    throw new Error("Lean reports the merged registry is not sorted");
+  if (leanTemplates !== "0")
+    throw new Error(
+      `Lean found ${leanTemplates} template RPC URLs in the data layers`,
+    );
+
   run(["zig", "build"], "zig build");
   const zig = run(
     [join(root, "zig-out/bin/chains-lookup"), queriesPath],
@@ -192,17 +207,6 @@ try {
     else if (failures.length === 20) failures.push("...");
   };
 
-  const [, leanSize, leanSorted, leanTemplates] = lean[0]!.split("\t");
-  if (lean[0]!.split("\t")[0] !== "#registry")
-    fail(`Lean header malformed: ${lean[0]}`);
-  if (Number(leanSize) !== allChains.length)
-    fail(
-      `Lean registry has ${leanSize} chains, TypeScript ${allChains.length}`,
-    );
-  if (leanSorted !== "1")
-    fail("Lean reports the merged registry is not sorted");
-  if (leanTemplates !== "0")
-    fail(`Lean found ${leanTemplates} template RPC URLs in the data layers`);
   for (const [label, lines] of [
     ["Zig", zig],
     ["Go", go],
