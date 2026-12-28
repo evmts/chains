@@ -156,3 +156,58 @@ test("Uphill counts nested tests and checks overridden raw templates", async () 
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+for (const name of ["ci", "verify", "fuzz"]) {
+  for (const mode of ["partial", "empty", "failed", "missing", "success"]) {
+    test(`${name} elan installation: ${mode}`, async () => {
+      const text = await workflow(name);
+      const step = text.split(
+        "Install elan and the pinned Lean toolchain\n",
+      )[1]!;
+      const script = step.split("run: |\n")[1]!.split(/\n(?= {0,8}\S)/)[0]!;
+      const dir = await mkdtemp(join(tmpdir(), "chains-elan-"));
+      try {
+        const githubPath = join(dir, "path");
+        await Bun.write(githubPath, "");
+        const curl = `curl() {
+  while [ "$#" -gt 0 ]; do
+    if [ "$1" = --output ]; then exec >"$2"; break; fi
+    shift
+  done
+  if [ "$MODE" = empty ]; then return 0; fi
+  cat <<'INSTALLER'
+touch "$HOME/ran"
+if [ "$MODE" = failed ]; then exit 31; fi
+if [ "$MODE" != missing ]; then
+  mkdir -p "$HOME/.elan/bin"
+  touch "$HOME/.elan/bin/lake"
+  chmod +x "$HOME/.elan/bin/lake"
+fi
+INSTALLER
+  if [ "$MODE" = partial ]; then return 18; fi
+}`;
+        const result = Bun.spawnSync(["bash", "-ec", curl + "\n" + script], {
+          env: {
+            PATH: "/usr/bin:/bin",
+            HOME: dir,
+            RUNNER_TEMP: dir,
+            GITHUB_PATH: githubPath,
+            MODE: mode,
+          },
+        });
+        expect({ mode, ok: result.exitCode === 0 }).toEqual({
+          mode,
+          ok: mode === "success",
+        });
+        expect(await Bun.file(join(dir, "ran")).exists()).toBe(
+          !["partial", "empty"].includes(mode),
+        );
+        expect(await Bun.file(githubPath).text()).toBe(
+          mode === "success" ? join(dir, ".elan/bin") + "\n" : "",
+        );
+      } finally {
+        await rm(dir, { recursive: true, force: true });
+      }
+    });
+  }
+}

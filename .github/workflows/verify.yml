@@ -42,7 +42,13 @@ jobs:
           ! grep -REn --include='*.lean' --exclude-dir=.lake '(^|[^A-Za-z_.])(sorry|admit|native_decide)([^A-Za-z_]|$)|^[[:space:]]*axiom[[:space:]]' formal
       - name: Install elan and the pinned Lean toolchain
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          installer="$RUNNER_TEMP/elan-init.sh"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+            --connect-timeout 10 --max-time 60 --output "$installer" \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+          test -s "$installer"
+          sh "$installer" -y --default-toolchain none
+          test -x "$HOME/.elan/bin/lake"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build and kernel-check the proofs, the axiom audit, and the oracle
         working-directory: formal
