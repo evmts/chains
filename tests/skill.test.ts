@@ -1,6 +1,5 @@
-// Holds skills/tevm-chains/SKILL.md to the library it documents. Every
-// TypeScript example in the skill runs against the entry point the package
-// exports, and every constant the skill names must exist in the generated
+// Run every TypeScript example in the README and skill against the entry
+// point the package exports. Each skill constant must exist in the generated
 // TypeScript, Zig and Go sources with the chain ID the skill gives.
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
@@ -41,10 +40,16 @@ test("skill front matter names the skill after its directory", () => {
   expect(description.length).toBeLessThanOrEqual(1024);
 });
 
-test("every TypeScript example in the skill prints what its comments say", async () => {
+test("every TypeScript example in the skill prints what its comments say", () =>
+  checkExamples(skill, 4));
+
+test("the README TypeScript examples print their documented results", () =>
+  checkExamples(readme, 1));
+
+async function checkExamples(page: string, minimum: number) {
   const entry = join(root, manifest.exports["."].default);
-  const blocks = codeBlocks(skill, "ts");
-  expect(blocks.length).toBeGreaterThanOrEqual(4);
+  const blocks = codeBlocks(page, "ts");
+  expect(blocks.length).toBeGreaterThanOrEqual(minimum);
 
   const scratch = await mkdtemp(join(tmpdir(), "chains-skill-"));
   try {
@@ -77,7 +82,7 @@ test("every TypeScript example in the skill prints what its comments say", async
   } finally {
     await rm(scratch, { recursive: true, force: true });
   }
-});
+}
 
 test("the constants table matches the TypeScript, Zig and Go sources", () => {
   const rows = [

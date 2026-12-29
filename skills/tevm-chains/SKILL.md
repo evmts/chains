@@ -32,6 +32,8 @@ console.log(base?.nativeCurrency.symbol); // ETH
 console.log(base?.nativeCurrency.decimals); // 18
 console.log(base?.explorers?.[0]?.url); // https://basescan.org
 console.log(getChainById(0)); // undefined
+console.log(getChainById(Number.NaN)); // undefined
+console.log(getChainById(Number.MAX_SAFE_INTEGER + 1)); // undefined
 ```
 
 `getChainById` returns `undefined` for an unknown ID and for any value that is not a positive safe integer. Direct indexing with `chainById[id]` also returns `Chain | undefined` and skips the input guard. `allChains` is the whole registry in ascending chain ID order.

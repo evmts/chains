@@ -1,10 +1,17 @@
 {
   "README.md": [
     "tests/skill.test.ts",
-    "tests/unit.test.ts"
+    "tests/unit.test.ts",
+    "tests/property.test.ts"
   ],
   "skills/tevm-chains/SKILL.md": [
     "tests/skill.test.ts",
+    "tests/unit.test.ts",
+    "tests/property.test.ts"
+  ],
+  "docs/architecture.md": [
+    "tests/generation.test.ts",
+    "tests/property.test.ts",
     "tests/unit.test.ts"
   ]
 }

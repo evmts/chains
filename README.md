@@ -15,7 +15,7 @@ See [docs/architecture.md](docs/architecture.md) for the data pipeline, merge pr
 bun add github:evmts/chains
 ```
 
-The npm `latest` tag is still `0.0.1`. It has 163 chains and no constant for Ethereum or Base, so the example below fails against `bun add @tevm/chains` until [the next release is published](https://github.com/evmts/chains/issues/1). Check with `npm view @tevm/chains version`.
+The example uses the GitHub version. Check `npm view @tevm/chains version` before installing from npm. Version `0.0.1` [lacks the Ethereum and Base constants](https://github.com/evmts/chains/issues/1) used below.
 
 ```ts
 import {
@@ -31,10 +31,12 @@ const ethereum = getChainById(CHAIN_ID_ETH1);
 console.log(ethereum?.nativeCurrency.symbol); // ETH
 console.log(chainById[CHAIN_ID_BASE8453]?.name); // Base
 console.log(getChainById(CHAIN_ID_FLR14)?.name); // Flare Mainnet
-console.log(allChains.length);
+console.log(allChains[0]?.chainId); // 1
+console.log(getChainById(-1)); // undefined
+console.log(getChainById(1.5)); // undefined
 ```
 
-`getChainById` performs an `O(1)` lookup in `chainById` and returns `undefined` for unknown or invalid IDs. Direct index reads also have type `Chain | undefined`. The package ships ESM and TypeScript declarations.
+`getChainById` performs an `O(1)` lookup in `chainById` and returns `undefined` for unknown IDs and for values that are not positive safe integers. Direct index reads also have type `Chain | undefined`. The package ships ESM and TypeScript declarations.
 
 ## Zig
 
