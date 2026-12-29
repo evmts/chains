@@ -87,7 +87,7 @@ All three targets store chains in strictly ascending `chainId` order (`allChains
   - Go: `go test ./src -run '^$' -fuzz '^FuzzGetChainByID$' -fuzztime 5s -parallel 2`.
   - All three plus Lean: `bun run test:differential`.
 - **Benchmarks with parity gates**:
-  - TypeScript: `bun run bench` (`bench/run.ts`: four-path parity gate, cold pass, interleaved warm samples with min/p50/p95/p99/IQR, registry-size scaling table with the binary-search probe bound).
-  - Zig: `zig build bench` (`src/bench.zig`: linear-scan parity gate, interleaved hit and miss batches).
-  - Go: `go test ./src -run '^$' -bench '^BenchmarkLookup$' -benchtime 200ms`, with `TestLookupParityGate` in `go test ./...`.
+  - TypeScript: `bun run bench` (`bench/run.ts`: four-path parity gate, first timed pass over the same IDs, interleaved warm samples with min/p50/p95/p99/IQR, registry-size scaling table with the binary-search probe bound).
+  - Zig: `zig build bench` (`src/bench.zig`: linear-scan parity gate, interleaved hit and miss batches, with the benchmark and the `chains` module both compiled in `ReleaseFast`).
+  - Go: `go test ./src -run '^$' -bench '^BenchmarkLookup$' -benchtime 200ms`. Both `BenchmarkLookup` and `TestLookupParityGate` call `requireLookupParity` before timing or reporting success.
 - **Continuous metrics**: `.agents/uphill/uphill.yaml` defines the Uphill metrics; `.github/workflows/uphill.yml` compares each run with `.agents/uphill/uphill.baseline.yaml`.

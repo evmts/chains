@@ -10,7 +10,9 @@
 //      TypeScript port of the Zig/Go binary search. Any difference aborts the run
 //      before a single timing is taken. The binary search must also stay within
 //      the probe bound ceil(log2(n + 1)) proved in formal/ and verify/smt/.
-//   2. Cold pass. One untimed-warmup-free batch per workload, reported separately.
+//   2. First timed pass. Measure one batch per workload before warmup. The
+//      parity gate already called getChainById on these IDs. The JSON field
+//      keeps its original name, coldNsPerOp.
 //   3. Warm passes. Workloads are interleaved batch by batch so drift in machine
 //      state (frequency scaling, GC, neighbors) spreads across all of them.
 //   4. Scaling. The same hit workload against indexes built from registry
@@ -32,6 +34,7 @@ interface BenchmarkStats {
   batches: number;
   opsPerBatch: number;
   totalOps: number;
+  // First timed batch. The parity gate has already resolved the same IDs.
   coldNsPerOp: number;
   minNsPerOp: number;
   meanNsPerOp: number;
@@ -181,7 +184,7 @@ for (const workload of workloads) {
 }
 
 // ---------------------------------------------------------------------------
-// 2 and 3. Cold pass, then interleaved warm sampling
+// 2 and 3. First timed pass, then interleaved warm sampling
 // ---------------------------------------------------------------------------
 
 function execBatch(workload: Workload, repeats: number): number {
@@ -342,7 +345,7 @@ if (jsonOut) {
   );
   console.log(
     "workload (ns/op)".padEnd(30) +
-      ["cold", "min", "p50", "p95", "p99", "IQR"]
+      ["first", "min", "p50", "p95", "p99", "IQR"]
         .map((label) => label.padStart(10))
         .join("") +
       "ops/sec".padStart(16) +

@@ -180,13 +180,20 @@ pub fn build(b: *std.Build) void {
     });
     b.installArtifact(lookup_exe);
 
+    // Optimization is set per module, so the benchmark needs its own ReleaseFast
+    // `chains` module. Importing `mod` would time lookups in the requested mode.
+    const bench_chains_mod = b.createModule(.{
+        .root_source_file = b.path("src/root.zig"),
+        .target = target,
+        .optimize = .ReleaseFast,
+    });
     const bench = b.addExecutable(.{
         .name = "chains-bench",
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/bench.zig"),
             .target = target,
             .optimize = .ReleaseFast,
-            .imports = &.{.{ .name = "chains", .module = mod }},
+            .imports = &.{.{ .name = "chains", .module = bench_chains_mod }},
         }),
     });
     const bench_step = b.step("bench", "Benchmark chain ID lookup");

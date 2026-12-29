@@ -187,15 +187,19 @@ python3 scripts/check-safety-audit.py --stats
 #### Benchmarks
 
 ```sh
-bun run bench        # TS: parity gate, cold pass, interleaved warm samples, scaling table
+bun run bench        # TS: parity gate, first timed pass, interleaved warm samples, scaling table
 bun run bench -- --smoke
 zig build bench      # Zig: parity gate, interleaved hit/miss batches
 go test ./src -run '^$' -bench '^BenchmarkLookup$' -benchtime 200ms
 ```
 
-Each benchmark first runs a parity gate and aborts on any disagreement between lookup paths. Timings are reported, never gated, because thresholds are machine-specific. One run in the container described above:
+Each benchmark first runs a parity gate and aborts on any disagreement between lookup paths. Timings are reported, never gated, because thresholds are machine-specific.
 
-| TypeScript workload (ns/op) |  cold |   min |   p50 |   p95 |   p99 |  IQR |
+The TypeScript `first` column measures the first timed batch before warmup. The parity check has already looked up the same IDs. The JSON field keeps its original name, `coldNsPerOp`.
+
+The following tables show one run in the container described above.
+
+| TypeScript workload (ns/op) | first |   min |   p50 |   p95 |   p99 |  IQR |
 | --------------------------- | ----: | ----: | ----: | ----: | ----: | ---: |
 | hit (all 3,262 chains)      | 77.40 |  9.44 | 10.70 | 18.79 | 19.90 | 2.51 |
 | miss (3,262 unknown IDs)    | 73.47 | 25.01 | 28.20 | 45.10 | 47.94 | 7.47 |
@@ -212,6 +216,8 @@ Each benchmark first runs a parity gate and aborts on any disagreement between l
 | -------------------- | --: | ---: | ---: | ---: | --: |
 | hit                  | 8.7 | 14.8 | 30.5 | 34.1 | 8.9 |
 | miss                 | 8.3 |  9.0 | 12.4 | 13.1 | 1.3 |
+
+The Zig timings above predate the change to compile the lookup module in `ReleaseFast`. Rerun `zig build bench` before comparing results.
 
 The index does one keyed read at every registry size; its cost rises with the memory footprint of the index, not with a probe count. The binary search probe count is exact and matches the proved bound.
 
