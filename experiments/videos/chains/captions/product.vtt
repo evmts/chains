@@ -1,0 +1,55 @@
+WEBVTT
+
+NOTE @tevm/chains: look up a chain and check the answer
+
+1
+00:00:00.300 --> 00:00:05.600
+You have a chain ID, 143, and need its currency, an RPC URL and an explorer.
+
+2
+00:00:06.300 --> 00:00:11.400
+Install from a commit. The npm release is too old to include this chain.
+
+3
+00:00:11.600 --> 00:00:16.600
+The README has a shorter command. It could not run in this sandbox.
+
+4
+00:00:17.300 --> 00:00:20.200
+Search the type declarations for the ID.
+
+5
+00:00:20.400 --> 00:00:25.600
+The match is CHAIN_ID_MONAD143: a short name followed by the chain ID.
+
+6
+00:00:26.300 --> 00:00:31.400
+Pass the constant to getChainById, then read fields from the record.
+
+7
+00:00:31.600 --> 00:00:36.600
+Add three checks: the registry size, an unknown ID and an invalid ID.
+
+8
+00:00:37.300 --> 00:00:42.000
+The first three lines answer the question: Monad, MON, an RPC URL and an explorer.
+
+9
+00:00:42.200 --> 00:00:46.600
+The last three lines are the checks. All of this is recorded output.
+
+10
+00:00:47.300 --> 00:00:52.600
+3262 confirms the full registry. Both bad IDs return undefined.
+
+11
+00:00:52.800 --> 00:00:58.600
+A correct lookup does not prove that an RPC endpoint is online. Test that separately.
+
+12
+00:00:59.300 --> 00:01:03.400
+In Go, call GetChainByID with the matching constant.
+
+13
+00:01:03.600 --> 00:01:09.800
+It gives the same answer. Unknown IDs return nil instead of undefined.
