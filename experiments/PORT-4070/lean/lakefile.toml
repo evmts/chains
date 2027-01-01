@@ -1,0 +1,15 @@
+name = "chains_pack"
+version = "0.1.0"
+defaultTargets = ["ChainsPack", "pack_oracle"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "chains_formal"
+path = "../../../formal"
+
+[[lean_lib]]
+name = "ChainsPack"
+
+[[lean_exe]]
+name = "pack_oracle"
+root = "PackOracle"
